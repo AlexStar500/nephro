@@ -42,7 +42,7 @@
 ## Сайт на GitHub Pages и curl API
 
 **Сайт-студия (работает в браузере, ничего не нужно устанавливать):**
-**https://alexstar500.github.io/nephro/** · страница API: https://alexstar500.github.io/nephro/#/api
+**https://nephro.rb-o.ru/** · страница API: https://nephro.rb-o.ru/#/api
 
 Веб-версия повторяет все разделы десктопной студии на JavaScript — ASCL (компилятор и декодер работают пиксель-в-пиксель как Python-версия), текст, сглаживание картинок и 20 фильтров, 3D (экспорт OBJ/STL/PLY/GLTF и PNG-рендер), нейро-чат, кухня инструментов. Всё считается локально в браузере, картинки и текст никуда не отправляются.
 
@@ -51,14 +51,14 @@
 GitHub Pages — статический хостинг, поэтому здесь доступны готовые GET-файлы с CORS `*`:
 
 ```bash
-curl https://alexstar500.github.io/nephro/api/health.json
-curl https://alexstar500.github.io/nephro/api/catalog.json
-curl https://alexstar500.github.io/nephro/api/ascl/prompt.txt
-curl https://alexstar500.github.io/nephro/api/ascl/examples/heart.asc
-curl https://alexstar500.github.io/nephro/api/ascl/examples/index.json
-curl -o demo.png   https://alexstar500.github.io/nephro/api/image/demo.png
-curl -o knot.gltf  https://alexstar500.github.io/nephro/api/samples/torus_knot.gltf
-curl -o terrain.png https://alexstar500.github.io/nephro/api/samples/terrain.png
+curl https://nephro.rb-o.ru/api/health.json
+curl https://nephro.rb-o.ru/api/catalog.json
+curl https://nephro.rb-o.ru/api/ascl/prompt.txt
+curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc
+curl https://nephro.rb-o.ru/api/ascl/examples/index.json
+curl -o demo.png   https://nephro.rb-o.ru/api/image/demo.png
+curl -o knot.gltf  https://nephro.rb-o.ru/api/samples/torus_knot.gltf
+curl -o terrain.png https://nephro.rb-o.ru/api/samples/terrain.png
 ```
 
 ### curl: все операции через REST-сервер
@@ -248,7 +248,7 @@ Nephro/
 ├─ Nephro.bat                запуск двойным кликом в Windows
 ├─ requirements.txt
 ├─ README.md
-├─ docs/                     сайт для GitHub Pages (https://alexstar500.github.io/nephro/)
+├─ docs/                     сайт для GitHub Pages (https://nephro.rb-o.ru/)
 │  ├─ index.html             SPA-оболочка
 │  ├─ css/style.css          тема «неоновая кора» для веба
 │  ├─ img/logo.svg           логотип

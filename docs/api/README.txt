@@ -1,16 +1,16 @@
 NEPHRO STUDIO — API
 ====================
 
-Сайт (GitHub Pages): https://alexstar500.github.io/nephro/
-Базовый URL статических GET-ресурсов: https://alexstar500.github.io/nephro/api/
+Сайт (GitHub Pages): https://nephro.rb-o.ru/
+Базовый URL статических GET-ресурсов: https://nephro.rb-o.ru/api/
 
 GitHub Pages — статический хостинг, поэтому здесь доступны только GET-файлы:
-  curl https://alexstar500.github.io/nephro/api/health.json
-  curl https://alexstar500.github.io/nephro/api/catalog.json
-  curl https://alexstar500.github.io/nephro/api/ascl/prompt.txt
-  curl https://alexstar500.github.io/nephro/api/ascl/examples/heart.asc
-  curl -o demo.png https://alexstar500.github.io/nephro/api/image/demo.png
-  curl -o knot.gltf https://alexstar500.github.io/nephro/api/samples/torus_knot.gltf
+  curl https://nephro.rb-o.ru/api/health.json
+  curl https://nephro.rb-o.ru/api/catalog.json
+  curl https://nephro.rb-o.ru/api/ascl/prompt.txt
+  curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc
+  curl -o demo.png https://nephro.rb-o.ru/api/image/demo.png
+  curl -o knot.gltf https://nephro.rb-o.ru/api/samples/torus_knot.gltf
 
 Все POST-операции (компиляция ASCL, декодирование картинок, сглаживание, 3D,
 генерация текста, утилиты, чат) выполняет локальный/свой REST-сервер из этого же репозитория:

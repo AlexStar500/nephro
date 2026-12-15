@@ -3,7 +3,7 @@
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;
 
-  const PAGES = 'https://alexstar500.github.io/nephro/api';
+  const PAGES = 'https://nephro.rb-o.ru/api';
   const LOCAL = 'http://localhost:8765';
 
   const ENDPOINTS = [

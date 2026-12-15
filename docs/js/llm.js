@@ -59,7 +59,7 @@
   function headersFor(cfg, stream) {
     const h = { 'Content-Type': 'application/json', 'Accept': stream ? 'text/event-stream' : 'application/json' };
     if (cfg.apiKey) h['Authorization'] = 'Bearer ' + cfg.apiKey;
-    if (/openrouter/i.test(cfg.baseUrl || '')) { h['HTTP-Referer'] = 'https://alexstar500.github.io/nephro/'; h['X-Title'] = 'NEPHRO STUDIO'; }
+    if (/openrouter/i.test(cfg.baseUrl || '')) { h['HTTP-Referer'] = 'https://nephro.rb-o.ru/'; h['X-Title'] = 'NEPHRO STUDIO'; }
     return h;
   }
 

@@ -157,7 +157,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
     _write_json(os.path.join(api, "catalog.json"), catalog)
     _write_json(os.path.join(api, "index.json"), {"ok": True, "static": [e for e in _api_endpoints() if e["static"]],
                                                   "dynamic": [e for e in _api_endpoints() if not e["static"]],
-                                                  "site": "https://alexstar500.github.io/nephro/"})
+                                                  "site": "https://nephro.rb-o.ru/"})
 
     # ---------- ASCL ----------
     _write_text(os.path.join(api, "ascl", "prompt.txt"), A.ASCL_SYSTEM_PROMPT + "\n")
@@ -232,15 +232,15 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
     _write_text(os.path.join(api, "README.txt"), (
         "NEPHRO STUDIO — API\n"
         "====================\n\n"
-        "Сайт (GitHub Pages): https://alexstar500.github.io/nephro/\n"
-        "Базовый URL статических GET-ресурсов: https://alexstar500.github.io/nephro/api/\n\n"
+        "Сайт (GitHub Pages): https://nephro.rb-o.ru/\n"
+        "Базовый URL статических GET-ресурсов: https://nephro.rb-o.ru/api/\n\n"
         "GitHub Pages — статический хостинг, поэтому здесь доступны только GET-файлы:\n"
-        "  curl https://alexstar500.github.io/nephro/api/health.json\n"
-        "  curl https://alexstar500.github.io/nephro/api/catalog.json\n"
-        "  curl https://alexstar500.github.io/nephro/api/ascl/prompt.txt\n"
-        "  curl https://alexstar500.github.io/nephro/api/ascl/examples/heart.asc\n"
-        "  curl -o demo.png https://alexstar500.github.io/nephro/api/image/demo.png\n"
-        "  curl -o knot.gltf https://alexstar500.github.io/nephro/api/samples/torus_knot.gltf\n\n"
+        "  curl https://nephro.rb-o.ru/api/health.json\n"
+        "  curl https://nephro.rb-o.ru/api/catalog.json\n"
+        "  curl https://nephro.rb-o.ru/api/ascl/prompt.txt\n"
+        "  curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc\n"
+        "  curl -o demo.png https://nephro.rb-o.ru/api/image/demo.png\n"
+        "  curl -o knot.gltf https://nephro.rb-o.ru/api/samples/torus_knot.gltf\n\n"
         "Все POST-операции (компиляция ASCL, декодирование картинок, сглаживание, 3D,\n"
         "генерация текста, утилиты, чат) выполняет локальный/свой REST-сервер из этого же репозитория:\n\n"
         "  python main.py serve --port 8765\n"

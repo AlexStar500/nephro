@@ -4,6 +4,6 @@
   "codename": "Cortex",
   "version": "1.0.0",
   "mode": "static-github-pages",
-  "time": "2026-12-15 15:17:15",
+  "time": "2026-12-15 15:37:13",
   "note": "GitHub Pages — статический хостинг: здесь доступны GET-ресурсы и браузерное приложение. Для POST-вычислений через curl запустите `python main.py serve`."
 }

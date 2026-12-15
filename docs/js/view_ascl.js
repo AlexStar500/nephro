@@ -83,7 +83,7 @@
         fieldWrap('Лимит исходника (0=нет)', numInput('maxSource', 0, 1000000, 256)),
         h('label', { class: 'check', style: { alignSelf: 'end', paddingBottom: '8px' } }, (() => { const cb = h('input', { type: 'checkbox', checked: !!st.header }); cb.addEventListener('change', () => { st.header = cb.checked; saveOpts(); }); return cb; })(), h('span', {}, 'Шапка-комментарий в коде')),
       ),
-      h('div', { class: 'hint mt8' }, 'Параметры используются кнопкой «Картинка → Код». В браузере LANCZOS ≈ BICUBIC/BOX; полный набор фильтров — в Python-версии.'));
+      h('div', { class: 'hint mt8' }, 'Параметры используются кнопкой «Картинка → Код». В браузере LANCZOS работает как BICUBIC/BOX; полный набор фильтров есть в Python-версии.'));
 
     // ---------------- панель инструментов ----------------
     const exNames = A.exampleNames();
@@ -99,16 +99,16 @@
       h('button', { class: 'btn small', onclick: showPrompt }, 'Промпт для LLM'),
       h('button', { class: 'btn small', onclick: () => UI.openDocModal('ASCL — инструкция (instruct.md)', NS.DATA.instruct || '') }, 'Инструкция ASCL'));
     const toolbar2 = h('div', { class: 'toolbar' },
-      h('button', { class: 'btn primary', onclick: () => decodeImage() }, '◈ Картинка → Код'),
-      h('button', { class: 'btn primary', onclick: () => compile(false) }, '▣ Код → Картинка · Ctrl+Enter'),
+      h('button', { class: 'btn primary', onclick: () => decodeImage() }, 'Картинка → Код'),
+      h('button', { class: 'btn primary', onclick: () => compile(false) }, 'Код → Картинка · Ctrl+Enter'),
       h('button', { class: 'btn', onclick: () => validate() }, 'Проверить код'),
       h('button', { class: 'btn small', onclick: clearAll }, 'Очистить'),
       h('span', { style: { marginLeft: 'auto' } }, pill));
 
     const editorCard = h('div', { class: 'card' },
-      h('div', { class: 'row between mb8' }, h('h3', { style: { margin: 0 } }, 'Код ASCL'), h('span', { class: 'small muted' }, 'живое превью · ошибки с номером строки · F5 / Ctrl+Enter')),
+      h('div', { class: 'row between mb8' }, h('h3', { style: { margin: 0 } }, 'Код ASCL'), h('span', { class: 'small muted' }, 'превью обновляется автоматически')),
       editor,
-      h('div', { class: 'hint mt8' }, 'Подсказка: перетащи картинку прямо на превью слева — она автоматически превратится в ASCL-код. Примеры: heart, gem, roblox_noob, features, spec_example.'));
+      h('div', { class: 'hint mt8' }, 'Картинку можно перетащить на превью слева — она превратится в ASCL-код. Примеры: heart, gem, roblox_noob, features, spec_example.'));
 
     const layout = h('div', { class: 'ascl-layout' },
       h('div', { class: 'control-stack' }, previewBox, optsCard),
@@ -294,14 +294,14 @@
       const ta = h('textarea', { class: 'editor', readonly: true, style: { height: '46vh', minHeight: '260px', whiteSpace: 'pre-wrap' } });
       ta.value = A.prompt;
       const body = h('div', {},
-        h('p', { class: 'hint', style: { marginBottom: '10px' } }, 'Вставь это в системный промпт чата — и нейросеть начнёт рисовать картинки кодом ASCL. Потом нажми в чате «ASCL из ответа → в лабораторию».'),
+        h('p', { class: 'hint', style: { marginBottom: '10px' } }, 'Вставьте этот текст в системный промпт чата — модель начнёт рисовать картинки кодом ASCL. Готовый код из ответа можно открыть кнопкой «ASCL из ответа».'),
         ta);
       UI.openModal({ title: 'ASCL-промпт для нейросети', body, actions: [
         h('button', { class: 'btn small', onclick: () => UI.copyText(A.prompt, 'ASCL-промпт скопирован') }, 'Скопировать'),
         h('button', { class: 'btn small cyan', onclick: () => {
           const cfg = NS.App.getLLMConfig(); cfg.systemPrompt = A.prompt; NS.App.saveLLMConfig(cfg);
-          UI.closeModal(); NS.App.navigate('neural'); UI.toast('ASCL-промпт установлен в системный промпт Нейро-чата', 'good');
-        } }, 'Отправить в Нейро-чат'),
+          UI.closeModal(); NS.App.navigate('neural'); UI.toast('ASCL-промпт добавлен в системный промпт', 'good');
+        } }, 'Открыть чат'),
         h('button', { class: 'btn small primary', onclick: UI.closeModal }, 'Закрыть')
       ] });
     }
@@ -323,8 +323,7 @@
 
     UI.observeResize(previewBox, redraw);
     redraw();
-    // стартовый пример, если редактор пуст
     loadExample('heart.asc');
-    UI.setStatus('ASCL-лаборатория: пример heart.asc собран · Ctrl+Enter / F5 — пересобрать', 'good');
+    UI.setStatus('Загружен пример heart.asc', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

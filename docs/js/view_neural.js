@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — Нейро-чат в браузере: OpenAI-совместимый API, стриминг, ASCL-режим. */
+﻿/* NEPHRO STUDIO — Нейро-чат в браузере: OpenAI-совместимый API, стриминг, ASCL-режим. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;
@@ -68,7 +68,7 @@
     // ---------------- чат ----------------
     const chatLog = h('div', { class: 'chat-log' });
     const chatStatus = h('span', { class: 'small muted' }, 'Готов к диалогу · Ctrl+Enter — отправить');
-    const input = h('textarea', { class: 'editor', placeholder: 'Напиши сообщение… Например: «Нарисуй домик 16×16 в формате ASCL»', spellcheck: 'false' });
+    const input = h('textarea', { class: 'editor', placeholder: 'Сообщение… Например: «Нарисуй домик 16×16 в формате ASCL»', spellcheck: 'false' });
     const sendBtn = h('button', { class: 'btn primary', onclick: sendMessage }, 'Отправить');
     const stopBtn = h('button', { class: 'btn danger', disabled: true, onclick: stopStream }, '■ Стоп');
 
@@ -76,7 +76,7 @@
       h('button', { class: 'btn small', onclick: newDialog }, 'Новый диалог'),
       h('button', { class: 'btn small', onclick: copyLast }, 'Копировать ответ'),
       h('button', { class: 'btn small', onclick: saveChat }, 'В .md'),
-      h('button', { class: 'btn cyan small', onclick: sendAsclFromAnswer }, '◈ ASCL из ответа → в лабораторию'),
+      h('button', { class: 'btn cyan small', onclick: sendAsclFromAnswer }, 'ASCL из ответа → открыть'),
       h('button', { class: 'btn small', onclick: attachImageAscl }, 'Картинка → ASCL'));
     const chatCard = h('div', { class: 'chat-card' }, bar, chatLog,
       h('div', { class: 'chat-input-row' }, input, h('div', { class: 'chat-btns' }, sendBtn, stopBtn)),
@@ -105,7 +105,7 @@
       return txt;
     }
     function msgEl(m) {
-      const who = m.role === 'user' ? '▸ Ты' : m.role === 'assistant' ? '◆ Нейросеть' + (cfg.model ? ' · ' + cfg.model : '') : '⚠ Ошибка';
+      const who = m.role === 'user' ? 'Вы' : m.role === 'assistant' ? 'Нейросеть' + (cfg.model ? ' · ' + cfg.model : '') : 'Ошибка';
       const cls = m.role === 'user' ? 'user' : m.role === 'assistant' ? 'bot' : 'error';
       const body = h('div', { class: 'body' });
       if (m.role === 'assistant' && m.streaming) body.textContent = m.content || ''; else body.innerHTML = richHtml(m.content);
@@ -115,8 +115,7 @@
       UI.clear(chatLog);
       if (!persist.messages.length) {
         chatLog.appendChild(h('div', { class: 'msg welcome' },
-          h('div', { class: 'who' }, '◆ Добро пожаловать в Нейро-чат'),
-          h('div', { class: 'body' }, 'Здесь можно поговорить с нейросетью. Подключи любой OpenAI-совместимый сервер:\n  •  Ollama или LM Studio — локально, без ключа и интернета\n  •  OpenAI, OpenRouter, Groq, DeepSeek, Gemini — по API-ключу\n\nПодсказки:\n  •  «ASCL-промпт» в системном промпте — и модель начнёт рисовать картинки кодом ASCL.\n  •  «ASCL из ответа → в лабораторию» соберёт из найденного кода настоящий PNG.\n  •  «Картинка → ASCL» превратит изображение в текст для модели.\n  •  Ctrl+Enter — отправить сообщение, Enter — новая строка.')));
+          h('div', { class: 'body' }, 'Выберите провайдера слева и напишите сообщение. Для локальных моделей подойдут Ollama или LM Studio, для облачных — API-ключ.\n\nКнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL. Готовый код из ответа открывается кнопкой «ASCL из ответа». Ctrl+Enter — отправить.')));
       } else {
         for (const m of persist.messages) chatLog.appendChild(msgEl(m));
       }
@@ -167,7 +166,7 @@
       renderChat();
       activeAssistantEl = chatLog.lastElementChild ? chatLog.lastElementChild.querySelector('.body') : null;
       setStreamingUI(true); setChatStatus('Нейросеть думает… (' + cfg.provider + ' · ' + cfg.model + ')', 'var(--warn)');
-      UI.setStatus('Нейро-чат: запрос к ' + cfg.model + '…', 'busy');
+      UI.setStatus('Запрос к ' + cfg.model + '…', 'busy');
       abortCtrl = new AbortController();
       const history = persist.messages.slice(0, -1).map(m => ({ role: m.role, content: m.content }));
       // индикатор печати
@@ -206,7 +205,7 @@
         const msg = String(err && err.message || err);
         persist.messages.push({ role: 'error', content: msg });
         setChatStatus('Ошибка: ' + msg.split('\n')[0], 'var(--err)');
-        UI.setStatus('Нейро-чат: ошибка — ' + msg.split('\n')[0], 'err');
+        UI.setStatus('Ошибка: ' + msg.split('\n')[0], 'err');
         UI.toast('Ошибка нейросети: ' + msg.split('\n')[0], 'err');
       } finally {
         setStreamingUI(false); abortCtrl = null; renderChat(); input.focus();
@@ -222,7 +221,7 @@
     function newDialog() {
       if (streaming) { UI.toast('Нельзя начать новый диалог, пока идёт ответ. Нажми «Стоп».', 'warn'); return; }
       persist.messages.length = 0; renderChat(); setChatStatus('Новый диалог. Ctrl+Enter — отправить.', '');
-      UI.setStatus('Нейро-чат: начат новый диалог', 'info');
+      UI.setStatus('Начат новый диалог', '');
     }
     function copyLast() {
       let text = '';
@@ -247,7 +246,7 @@
       const code = blocks[blocks.length - 1];
       NS.App.navigate('ascl');
       setTimeout(() => { if (NS.ViewActions.loadCode) NS.ViewActions.loadCode(code, 'из ответа нейросети'); }, 120);
-      setChatStatus(`ASCL-код из ответа (${code.length} символов) отправлен в лабораторию`, 'var(--good)');
+      setChatStatus(`ASCL-код из ответа (${code.length} символов) открыт в разделе ASCL`, 'var(--good)');
     }
     async function attachImageAscl() {
       if (streaming) { UI.toast('Дождись конца ответа или нажми «Стоп»', 'warn'); return; }
@@ -274,6 +273,6 @@
 
     UI.onCleanup(() => { if (abortCtrl) { try { abortCtrl.abort(); } catch (e) { /* ignore */ } } });
     renderChat();
-    UI.setStatus('Нейро-чат: выбери пресет и нажми «Проверить связь» или сразу пиши сообщение', 'info');
+    UI.setStatus('Готово', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

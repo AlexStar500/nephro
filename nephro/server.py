@@ -386,18 +386,18 @@ class NephroHandler(BaseHTTPRequestHandler):
     #  GET /api/*
     # ====================================================================== #
     def _handle_get_api(self, path: str) -> None:
-        from . import APP_CODENAME, APP_NAME, __version__
+        from . import APP_NAME, __version__
         from . import ascl as A
         from .build_site import _api_endpoints, make_catalog
 
         if path == "/api":
-            self._json({"ok": True, "name": APP_NAME, "version": __version__, "codename": APP_CODENAME,
+            self._json({"ok": True, "name": APP_NAME, "version": __version__,
                         "mode": "python-rest-server", "base": "/api",
                         "static": [e for e in _api_endpoints() if e["static"]],
                         "dynamic": [e for e in _api_endpoints() if not e["static"]]})
             return
         if path == "/api/health":
-            self._json({"ok": True, "name": APP_NAME, "version": __version__, "codename": APP_CODENAME,
+            self._json({"ok": True, "name": APP_NAME, "version": __version__,
                         "mode": "python-rest-server", "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                         "endpoints": len(_api_endpoints()), "python": sys.version.split()[0]})
             return
@@ -1018,7 +1018,7 @@ class NephroServer(ThreadingHTTPServer):
 
 
 def run_server(host: str = "127.0.0.1", port: int = 8765, verbose: bool = False, docs_dir: str = DOCS_DIR) -> int:
-    from . import APP_CODENAME, APP_NAME, __version__
+    from . import APP_NAME, __version__
     try:
         httpd = NephroServer((host, port), docs_dir=docs_dir, verbose=verbose)
     except OSError as exc:
@@ -1026,7 +1026,7 @@ def run_server(host: str = "127.0.0.1", port: int = 8765, verbose: bool = False,
         return 1
     actual_port = httpd.server_address[1]
     base = f"http://{host}:{actual_port}"
-    print(f"{APP_NAME} {__version__} ({APP_CODENAME}) — REST API сервер")
+    print(f"{APP_NAME} {__version__} — REST API сервер")
     print(f"  Сайт:   {base}/")
     print(f"  API:    {base}/api")
     print(f"  Health: {base}/api/health")

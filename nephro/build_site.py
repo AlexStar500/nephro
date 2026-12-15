@@ -72,20 +72,20 @@ def _api_endpoints() -> list:
 
 def make_catalog(now: str = None) -> dict:
     """Каталог всех возможностей — общий для /api/catalog на сервере и в статике."""
-    from . import APP_CODENAME, APP_NAME, __version__
+    from . import APP_NAME, __version__
     from . import ascl as A
     from .engines import imglab, llm, mesh3d, textgen
 
     now = now or datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     return {
-        "name": APP_NAME, "codename": APP_CODENAME, "version": __version__, "time": now,
+        "name": APP_NAME, "version": __version__, "time": now,
         "modules": [
-            {"route": "ascl", "title": "ASCL-лаборатория", "icon": "◈", "desc": "Картинка ⇄ код: компилятор и декодер ASCL"},
-            {"route": "text", "title": "Текст-лаборатория", "icon": "✦", "desc": "Цепь Маркова, промпт-кузница, текстовые операции"},
-            {"route": "image", "title": "Сглаживание и фильтры", "icon": "◐", "desc": "Пиксель-арт → гладкая картинка, 20 фильтров, ASCII, палитра"},
-            {"route": "model", "title": "3D-лаборатория", "icon": "⬢", "desc": "10 генераторов, экспорт OBJ/STL/PLY/GLTF, PNG-рендер"},
-            {"route": "neural", "title": "Нейро-чат", "icon": "✹", "desc": "OpenAI-совместимый чат в браузере"},
-            {"route": "tools", "title": "Кухня инструментов", "icon": "⚙", "desc": "Цвет, палитры, кодировки, JSON, хеши, пароли"},
+            {"route": "ascl", "title": "ASCL", "desc": "Компилятор и декодер: картинка ⇄ код"},
+            {"route": "text", "title": "Текст", "desc": "Цепь Маркова, шаблоны промптов, операции"},
+            {"route": "image", "title": "Изображения", "desc": "Сглаживание пиксель-арта, 20 фильтров, ASCII, палитра"},
+            {"route": "model", "title": "3D", "desc": "10 генераторов, экспорт OBJ/STL/PLY/GLTF, PNG-рендер"},
+            {"route": "neural", "title": "Нейросеть", "desc": "Чат с OpenAI-совместимым API"},
+            {"route": "tools", "title": "Утилиты", "desc": "Цвет, палитры, кодировки, JSON, хеши, пароли"},
         ],
         "ascl": {
             "examples": sorted(A.list_examples()),
@@ -116,7 +116,7 @@ def make_catalog(now: str = None) -> dict:
 
 
 def build_site(root: str = ROOT, verbose: bool = True) -> dict:
-    from . import APP_CODENAME, APP_NAME, __version__
+    from . import APP_NAME, __version__
     from PIL import Image
     from . import ascl as A
     from .engines import imglab, llm, mesh3d, palette, textgen, tools
@@ -147,10 +147,10 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
     # ---------- статические GET-эндпоинты ----------
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     _write_json(os.path.join(api, "health.json"), {
-        "ok": True, "name": APP_NAME, "codename": APP_CODENAME, "version": __version__,
+        "ok": True, "name": APP_NAME, "version": __version__,
         "mode": "static-github-pages", "time": now,
-        "note": "GitHub Pages — статический хостинг: здесь доступны GET-ресурсы и браузерное приложение. "
-                "Для POST-вычислений через curl запустите `python main.py serve`.",
+        "note": "Статический хостинг GitHub Pages: доступны GET-файлы и браузерное приложение. "
+                "Для POST-запросов запустите `python main.py serve`.",
     })
 
     catalog = make_catalog(now)

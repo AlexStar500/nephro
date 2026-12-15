@@ -173,6 +173,28 @@ label.check { display: inline-flex; align-items: center; gap: 7px; font-size: 13
 .split.wide-right { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 
+/* ---------------- home ---------------- */
+.home-page { max-width: 860px; }
+.home-intro { margin-bottom: 16px; }
+.home-intro h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.2px; }
+.home-intro p { color: var(--text-soft); margin-bottom: 8px; }
+.home-intro p:last-child { margin-bottom: 0; }
+.home-intro code, .home-page code { font-family: var(--mono); font-size: 12.5px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; color: #cfe3ff; }
+.home-tools { padding-bottom: 8px; }
+.tool-list { display: flex; flex-direction: column; }
+.tool-row {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr) 22px; gap: 16px; align-items: baseline;
+  padding: 12px 6px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text);
+  text-align: left; cursor: pointer; font-family: inherit; font-size: 14px; width: 100%;
+}
+.tool-row:last-child { border-bottom: 0; }
+.tool-row:hover { background: rgba(139, 92, 246, .06); }
+.tool-name { font-weight: 700; color: #fff; font-size: 14.5px; }
+.tool-desc { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.tool-arrow { color: var(--dim); text-align: right; }
+.tool-row:hover .tool-arrow { color: var(--cyan); }
+.home-foot { margin-top: 14px; }
+
 /* ---------------- hero / home ---------------- */
 .hero {
   position: relative; overflow: hidden; border: 1px solid var(--line-hi); border-radius: 24px; padding: 34px 34px 30px;
@@ -403,6 +425,9 @@ label.check { display: inline-flex; align-items: center; gap: 7px; font-size: 13
   .api-hero { grid-template-columns: 1fr; }
   .params-grid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topbar h1 { font-size: 26px; }
+  .tool-row { grid-template-columns: 1fr 22px; gap: 4px 12px; }
+  .tool-desc { grid-column: 1 / -1; grid-row: 2; }
+  .tool-arrow { grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 1180px) {
   .split { grid-template-columns: 1fr; }

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NEPHRO STUDIO · Cortex edition — нейро-мастерская</title>
-  <meta name="description" content="NEPHRO STUDIO — нейро-мастерская в браузере: ASCL (картинка ⇄ код), генерация текста, сглаживание пиксель-арта, 3D-модели (OBJ/STL/PLY/GLTF), нейро-чат и curl API.">
+  <title>NEPHRO STUDIO</title>
+  <meta name="description" content="Nephro Studio: ASCL, текст, изображения, 3D-модели и HTTP API. Работает в браузере.">
   <meta name="theme-color" content="#080b14">
-  <meta property="og:title" content="NEPHRO STUDIO · Cortex edition">
-  <meta property="og:description" content="ASCL, текст, сглаженные картинки, 3D-модели и нейро-чат — всё в браузере и через curl API.">
+  <meta property="og:title" content="NEPHRO STUDIO">
+  <meta property="og:description" content="ASCL, текст, изображения, 3D и API для curl.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nephro.rb-o.ru/">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
@@ -18,17 +18,13 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#/home" aria-label="NEPHRO STUDIO — на главную">
         <img src="img/logo.svg" alt="">
-        <span>
-          <span class="brand-name">NEPHRO STUDIO</span>
-          <span class="brand-sub" style="display:block">CORTEX EDITION</span>
-        </span>
+        <span class="brand-name">NEPHRO STUDIO</span>
       </a>
       <div class="side-label">РАЗДЕЛЫ</div>
       <nav id="nav" aria-label="Разделы"></nav>
       <div class="side-bottom">
-        <div id="llmStatus" class="llm-dot">○ нейросеть не настроена</div>
-        <div class="muted small">v1.0.0 · Cortex</div>
-        <div class="muted small" style="margin-top:4px">Ctrl+K — команды · F1 — справка</div>
+        <div id="llmStatus" class="llm-dot">нейросеть не настроена</div>
+        <div class="muted small" style="margin-top:8px">v1.0.0</div>
       </div>
     </aside>
     <div class="main">
@@ -38,14 +34,14 @@
           <p id="pageSub" class="muted"></p>
         </div>
         <div class="top-actions">
-          <button class="btn ghost" id="paletteBtn" title="Палитра команд (Ctrl+K)">⌘ Команды · Ctrl+K</button>
-          <a class="btn ghost" href="https://github.com/AlexStar500/nephro" target="_blank" rel="noopener" title="Исходники на GitHub">GitHub ↗</a>
+          <button class="btn ghost" id="paletteBtn" title="Команды (Ctrl+K)">Команды</button>
+          <a class="btn ghost" href="https://github.com/AlexStar500/nephro" target="_blank" rel="noopener" title="Исходники на GitHub">GitHub</a>
         </div>
       </header>
       <main id="view" class="view"></main>
       <footer class="statusbar">
         <span id="statusText">Готово</span>
-        <span class="status-right">NEPHRO STUDIO 1.0.0 · Cortex · <a href="#/api" style="color:inherit">curl API</a></span>
+        <span class="status-right">NEPHRO STUDIO 1.0.0 · <a href="#/api" style="color:inherit">API</a></span>
       </footer>
     </div>
   </div>
@@ -53,8 +49,8 @@
   <div id="modalRoot"></div>
   <div id="dropOverlay">Отпусти картинку здесь</div>
   <noscript>
-    <div style="padding:24px;color:#fff">NEPHRO STUDIO работает полностью в браузере и требует включённого JavaScript.
-      Для curl-доступа к статическим ресурсам: <a href="api/catalog.json">api/catalog.json</a>, <a href="api/ascl/prompt.txt">api/ascl/prompt.txt</a>.</div>
+    <div style="padding:24px;color:#fff">Для работы сайта нужен JavaScript.
+      Статические файлы доступны напрямую: <a href="api/catalog.json">api/catalog.json</a>, <a href="api/ascl/prompt.txt">api/ascl/prompt.txt</a>.</div>
   </noscript>
 
   <script src="js/tools.js?v=1.0.0"></script>

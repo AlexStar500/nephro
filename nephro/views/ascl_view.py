@@ -35,8 +35,8 @@ STYLE_LIST = list(COLOR_STYLES)
 class AsclView(BaseView):
     route = "ascl"
     icon = "◈"
-    title = "ASCL-лаборатория"
-    subtitle = "A Script Capture Language: картинка ⇄ код, компилятор и декодер"
+    title = "ASCL"
+    subtitle = "Компилятор и декодер: картинка ⇄ код"
 
     # ------------------------------------------------------------------ build
     def build(self) -> None:
@@ -732,7 +732,7 @@ class AsclView(BaseView):
         bar = tk.Frame(win, bg=BG)
         bar.pack(fill="x", padx=16, pady=(0, 14))
         make_button(bar, "Скопировать", copy, kind="accent").pack(side="left")
-        make_button(bar, "Отправить в Нейро-чат", self._send_prompt_to_chat).pack(side="left", padx=8)
+        make_button(bar, "Отправить в чат", self._send_prompt_to_chat).pack(side="left", padx=8)
         make_button(bar, "Закрыть", win.destroy).pack(side="right")
 
     def _send_prompt_to_chat(self) -> None:
@@ -740,7 +740,7 @@ class AsclView(BaseView):
             neural = self.app.get_view("neural")
             neural.set_system_prompt(ascl_mod.ASCL_SYSTEM_PROMPT)
             self.app.show("neural")
-            self.app.set_status("ASCL-промпт установлен в системный промпт Нейро-чата", "good")
+            self.app.set_status("ASCL-промпт добавлен в системный промпт", "good")
         except Exception as exc:  # noqa: BLE001
             self.app.set_status(f"Не удалось передать промпт: {exc}", "err")
 

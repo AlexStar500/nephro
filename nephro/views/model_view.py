@@ -33,7 +33,7 @@ EXPORT_TYPES = {
 class ModelView(BaseView):
     route = "model"
     icon = "⬢"
-    title = "3D-лаборатория"
+    title = "3D"
     subtitle = "Процедурные модели, рельеф из картинки, экспорт OBJ / STL / PLY / GLTF"
 
     def build(self) -> None:
@@ -93,7 +93,7 @@ class ModelView(BaseView):
 
         brow = tk.Frame(g_in, bg=CARD)
         brow.pack(fill="x", pady=(10, 0))
-        make_button(brow, "⬢  Сгенерировать", self.generate, kind="accent").pack(side="left", fill="x", expand=True, padx=(0, 6))
+        make_button(brow, "Сгенерировать", self.generate, kind="accent").pack(side="left", fill="x", expand=True, padx=(0, 6))
         make_button(brow, "Случайно", self.randomize, kind="small").pack(side="left")
 
         # --- статистика --- #

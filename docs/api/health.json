@@ -1,9 +1,8 @@
 {
   "ok": true,
   "name": "NEPHRO STUDIO",
-  "codename": "Cortex",
   "version": "1.0.0",
   "mode": "static-github-pages",
-  "time": "2026-12-15 15:37:13",
-  "note": "GitHub Pages — статический хостинг: здесь доступны GET-ресурсы и браузерное приложение. Для POST-вычислений через curl запустите `python main.py serve`."
+  "time": "2026-12-15 23:23:00",
+  "note": "Статический хостинг GitHub Pages: доступны GET-файлы и браузерное приложение. Для POST-запросов запустите `python main.py serve`."
 }

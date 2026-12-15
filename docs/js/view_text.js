@@ -8,7 +8,7 @@
     let activeTab = 'gen';
     const tabContent = h('div', {});
     const tabs = [
-      ['gen', '✦  Генератор текста'], ['prompt', '✎  Промпт-кузница'], ['tools', '⚙  Текст-инструменты']
+      ['gen', 'Генератор'], ['prompt', 'Шаблоны промптов'], ['tools', 'Операции']
     ];
     const tabBar = h('div', { class: 'tabs' }, tabs.map(([key, label]) => h('button', { class: 'tab', dataset: { tab: key }, onclick: () => selectTab(key) }, label)));
 
@@ -35,7 +35,7 @@
       corpusEl = h('textarea', { class: 'editor', placeholder: 'Вставь сюда свой текст для обучения цепи Маркова…\nИли оставь пустым — возьмётся встроенный русский корпус.', style: { height: '300px', whiteSpace: 'pre-wrap' } });
       resultEl = h('textarea', { class: 'editor', placeholder: 'Здесь появится сгенерированный текст…', style: { height: '300px', whiteSpace: 'pre-wrap' } });
       seedLbl = h('span', { class: 'mono small cyan' }, 'seed появится здесь');
-      genStats = h('div', { class: 'stats-line' }, 'Генератор использует цепь Маркова: слова подбираются по вероятностям из корпуса. Одинаковый seed даёт одинаковый текст.');
+      genStats = h('div', { class: 'stats-line' }, 'Слова подбираются по вероятностям из корпуса. Одинаковый seed даёт одинаковый текст.');
       corpusInfo = h('span', { class: 'small muted' }, '');
       corpusEl.addEventListener('input', updateCorpusInfo);
       corpusEl.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); generate(); } });
@@ -45,7 +45,7 @@
         h('label', { class: 'row', style: { gap: '6px' } }, h('span', { class: 'small muted' }, 'Слов'), genWords),
         h('label', { class: 'row', style: { gap: '6px' } }, h('span', { class: 'small muted' }, 'Предложений'), genSentences),
         h('label', { class: 'row', style: { gap: '6px' } }, h('span', { class: 'small muted' }, 'Seed'), genSeed),
-        h('button', { class: 'btn primary', style: { marginLeft: 'auto' }, onclick: generate }, '✦  Сгенерировать текст'));
+        h('button', { class: 'btn primary', style: { marginLeft: 'auto' }, onclick: generate }, 'Сгенерировать текст'));
 
       return h('div', {},
         bar,
@@ -127,13 +127,13 @@
         h('div', { class: 'split' },
           h('div', { class: 'card' }, h('div', { class: 'card-title' }, 'Поля промпта'), fieldsBox),
           h('div', { class: 'card' },
-            h('div', { class: 'card-title', style: { justifyContent: 'space-between' } }, h('span', {}, 'Готовый промпт (Markdown — можно править)'), h('span', { class: 'small muted' }, 'пустые разделы не попадут')),
+            h('div', { class: 'card-title', style: { justifyContent: 'space-between' } }, h('span', {}, 'Промпт'), h('span', { class: 'small muted' }, 'можно править')),
             promptOut,
             h('div', { class: 'row mt8' },
               h('button', { class: 'btn small', onclick: () => UI.copyText(promptOut.value, 'Промпт скопирован') }, 'Скопировать'),
               h('button', { class: 'btn small', onclick: () => saveText(promptOut.value, 'prompt.md', 'text/markdown;charset=utf-8') }, 'Сохранить .md'),
               h('button', { class: 'btn small', onclick: clearPromptFields }, 'Очистить поля')))),
-        h('div', { class: 'stats-line' }, 'Промпт состоит из разделов: роль → задача → контекст → ограничения → формат → стиль → примеры. Выбери шаблон, поправь поля и нажми «Собрать промпт».'));
+        h('div', { class: 'stats-line' }, 'Разделы: роль, задача, контекст, ограничения, формат, стиль, примеры. Пустые поля в промпт не попадают.'));
       templateChanged();
       return body;
     }
@@ -211,6 +211,6 @@
     NS.ViewActions.fillBuiltinCorpus = () => { if (activeTab !== 'gen') selectTab('gen'); fillBuiltinCorpus(); };
     NS.ViewActions.tab = (key) => selectTab(key);
     selectTab('gen');
-    UI.setStatus('Текст-лаборатория готова', 'info');
+    UI.setStatus('Готово', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

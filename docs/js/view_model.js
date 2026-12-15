@@ -42,7 +42,7 @@
       h('div', { class: 'card-title' }, 'Генератор формы'),
       genSelect, genDesc, genParamsBox, reliefRow,
       h('div', { class: 'row', style: { marginTop: '12px' } },
-        h('button', { class: 'btn primary grow', onclick: () => generate() }, '⬢  Сгенерировать'),
+        h('button', { class: 'btn primary grow', onclick: () => generate() }, 'Сгенерировать'),
         h('button', { class: 'btn small', onclick: randomize }, 'Случайно')));
     const statsCard = h('div', { class: 'card' }, h('div', { class: 'card-title' }, 'Модель'), statGrid);
     const viewCard = h('div', { class: 'card' },
@@ -228,6 +228,6 @@
     UI.observeResize(stage, () => renderPreview(false));
     renderParams(); updateCamLbl(); generate();
     UI.onCleanup(() => { rotateOn = false; cancelAnimationFrame(animId); cancelAnimationFrame(rafId); clearTimeout(hqTimer); });
-    UI.setStatus('3D-лаборатория: покрути модель мышью, выбери форму слева или экспортируй в GLTF', 'info');
+    UI.setStatus('Готово', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,7 +6,7 @@ import os
 import sys
 from typing import Any, Dict, List, Optional
 
-from . import APP_CODENAME, APP_NAME, __version__
+from . import APP_NAME, __version__
 
 
 def _eprint(*args: Any, **kw: Any) -> None:
@@ -426,8 +426,7 @@ def _cmd_tool(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="nephro",
-        description=f"{APP_NAME} ({APP_CODENAME}) v{__version__} — нейро-мастерская: ASCL, текст, "
-                    "сглаженные картинки, 3D-модели и чат с нейросетью.\n"
+        description=f"{APP_NAME} v{__version__} — ASCL, текст, изображения, 3D-модели и REST API.\n"
                     "Без аргументов открывается графическое окно.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
@@ -447,7 +446,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  python main.py --self                                              самопроверка\n"
         ),
     )
-    ap.add_argument("--version", action="version", version=f"{APP_NAME} {__version__} ({APP_CODENAME})")
+    ap.add_argument("--version", action="version", version=f"{APP_NAME} {__version__}")
     ap.add_argument("--self", action="store_true", help="самопроверка всех модулей")
     sub = ap.add_subparsers(dest="cmd")
 

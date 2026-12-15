@@ -7,7 +7,7 @@
   const LOCAL = 'http://localhost:8765';
 
   const ENDPOINTS = [
-    ['Статические GET — доступны прямо на GitHub Pages', [
+    ['Статические файлы (GET)', [
       ['GET', '/api/health', 'Статус и версия', true],
       ['GET', '/api/catalog', 'Каталог: модули, фильтры, генераторы, шаблоны, пресеты, примеры', true],
       ['GET', '/api/ascl/prompt', 'ASCL-промпт для нейросети (text/plain; есть и prompt.json)', true],
@@ -20,7 +20,7 @@
       ['GET', '/api/text/templates', 'Шаблоны промптов', true],
       ['GET', '/api/text/operations', 'Список текстовых операций', true],
     ]],
-    ['REST-сервер (python main.py serve) — вычисления по POST', [
+    ['REST-сервер (POST, python main.py serve)', [
       ['POST', '/api/ascl/compile', 'ASCL-код → PNG/JPG/WebP (тело — код или JSON {code})'],
       ['POST', '/api/ascl/decode', 'Картинка → .asc (тело — картинка или JSON {image: base64|dataURL})'],
       ['POST', '/api/ascl/validate', 'Проверка ASCL-кода: {valid, cells, error}'],
@@ -52,7 +52,7 @@
 
   const RECIPES = [
     {
-      title: 'ASCL: код → картинка, картинка → код', icon: '◈',
+      title: 'ASCL: код → картинка, картинка → код', icon: '',
       code: [
         ['# 1. Скомпилировать .asc в PNG (тело — сам текст кода)',
          `curl -X POST --data-binary @nephro/ascl/examples/heart.asc \\\n  "${LOCAL}/api/ascl/compile?format=png" -o heart.png`],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      title: 'Текст: Марков, промпты, операции, статистика', icon: '✦',
+      title: 'Текст: Марков, промпты, операции, статистика', icon: '',
       code: [
         ['# Генерация текста (seed для повтора)',
          `curl -X POST "${LOCAL}/api/text/generate" -H "Content-Type: application/json" \\\n  -d '{"words":70,"order":2,"sentences":2,"seed":42}'`],
@@ -82,7 +82,7 @@
       ]
     },
     {
-      title: 'Картинки: сглаживание, фильтры, ASCII, палитра', icon: '◐',
+      title: 'Изображения: сглаживание, фильтры, ASCII, палитра', icon: '',
       code: [
         ['# Сгладить пиксель-арт: авто-сетка, увеличение ×8, мягкость 0.6',
          `curl -X POST --data-binary @pixel_art.png \\\n  "${LOCAL}/api/image/smooth?cell=0&scale=8&softness=0.6&format=png" -o smooth.png`],
@@ -97,7 +97,7 @@
       ]
     },
     {
-      title: '3D: генерация, рендер, экспорт', icon: '⬢',
+      title: '3D: генерация, рендер, экспорт', icon: '',
       code: [
         ['# Список генераторов и параметров',
          `curl ${LOCAL}/api/model/generators`],
@@ -112,7 +112,7 @@
       ]
     },
     {
-      title: 'Утилиты и чат с нейросетью', icon: '⚙',
+      title: 'Утилиты и чат с нейросетью', icon: '',
       code: [
         ['# Цвет и гармония',
          `curl "${LOCAL}/api/tool/color?value=%238b5cf6&scheme=triadic"`],
@@ -135,8 +135,8 @@
         const res = await fetch(LOCAL + '/api/health', { signal: ctrl.signal }); clearTimeout(t);
         const obj = await res.json();
         checkLbl.style.color = 'var(--good)';
-        checkLbl.textContent = `✓ Сервер отвечает: ${obj.name} v${obj.version} · эндпоинтов: ${(obj.endpoints || []).length || 'ок'}`;
-        UI.setStatus('Локальный REST API доступен: ' + LOCAL, 'good');
+        checkLbl.textContent = `Сервер отвечает: ${obj.name} ${obj.version}, эндпоинтов: ${(obj.endpoints || []).length || 'ок'}`;
+        UI.setStatus('Локальный API доступен: ' + LOCAL, 'good');
       } catch (e) {
         checkLbl.style.color = 'var(--warn)';
         checkLbl.textContent = 'Локальный сервер не запущен (или другой порт). Запусти: python main.py serve --port 8765';
@@ -146,22 +146,19 @@
 
     const hero = h('div', { class: 'api-hero' },
       h('div', { class: 'card' },
-        h('div', { class: 'card-title' }, '⌘ Статический API на GitHub Pages'),
-        h('p', { class: 'hint' }, 'Сайт лежит на GitHub Pages — это статический хостинг, поэтому здесь доступны GET-файлы (каталог, промпт ASCL, примеры, демо-картинка, 3D-сэмплы). Их можно забирать обычным curl:'),
+        h('div', { class: 'card-title' }, 'Статические файлы'),
+        h('p', { class: 'hint' }, 'Сайт размещён на GitHub Pages, поэтому с него доступны готовые файлы: каталог, промпт ASCL, примеры, демо-картинка и 3D-сэмплы. Забираются обычным GET-запросом.'),
         UI.codeBlock(`curl ${PAGES}/health.json\ncurl ${PAGES}/catalog.json\ncurl ${PAGES}/ascl/prompt.txt\ncurl ${PAGES}/ascl/examples/heart.asc\ncurl -o demo.png ${PAGES}/image/demo.png\ncurl -o knot.gltf ${PAGES}/samples/torus_knot.gltf`),
-        h('div', { class: 'chips', style: { marginTop: '10px' } },
-          h('span', { class: 'chip cyan' }, 'base: ' + PAGES + '/'),
-          h('span', { class: 'chip green' }, 'CORS: *'),
-          h('span', { class: 'chip' }, 'без ключей и регистрации'))),
+        h('p', { class: 'hint', style: { marginTop: '8px' } }, 'Базовый адрес: ', h('code', {}, PAGES + '/'), '. Ответы отдаются с заголовком ', h('code', {}, 'Access-Control-Allow-Origin: *'), '.')),
       h('div', { class: 'card' },
-        h('div', { class: 'card-title' }, '⚡ REST-сервер: все операции через curl'),
-        h('p', { class: 'hint' }, 'Компиляция ASCL, декодирование картинок, сглаживание, 3D, генерация текста, утилиты и чат выполняются тем же Python-ядром, что и десктопная студия. Запусти сервер одной командой из папки проекта:'),
+        h('div', { class: 'card-title' }, 'REST-сервер'),
+        h('p', { class: 'hint' }, 'Операции с входными данными — компиляция ASCL, декодирование картинок, фильтры, 3D, генерация текста, утилиты и чат — выполняет Python-сервер из репозитория:'),
         UI.codeBlock(`python main.py serve --port 8765\n# или: python -m nephro.server --port 8765\n\ncurl ${LOCAL}/api/health`),
         h('div', { class: 'row', style: { marginTop: '8px' } },
           h('button', { class: 'btn primary small', onclick: checkLocal }, 'Проверить локальный API'),
-          h('span', { class: 'small muted' }, 'Сервер также отдаёт этот сайт на http://localhost:8765/')),
+          h('span', { class: 'small muted' }, 'Сайт также открывается на http://localhost:8765/')),
         checkLbl,
-        h('div', { class: 'hint', style: { marginTop: '10px' } }, 'Развернуть на своём сервере: ', h('span', { class: 'kbd' }, 'python main.py serve --host 0.0.0.0 --port 8765'), ' (нужны только pillow и numpy; OpenCV — по желанию).')));
+        h('div', { class: 'hint', style: { marginTop: '10px' } }, 'Для другого хоста: ', h('span', { class: 'kbd' }, 'python main.py serve --host 0.0.0.0 --port 8765'), '. Нужны pillow и numpy; OpenCV подключается по желанию.')));
 
     const epSections = ENDPOINTS.map(([title, items]) => h('div', { class: 'endpoint-group' },
       h('h3', { style: { marginTop: '4px' } }, title),
@@ -172,7 +169,7 @@
           h('div', { class: 'desc' }, desc))))));
 
     const recipes = h('div', { class: 'stack' }, RECIPES.map(r => h('div', { class: 'card' },
-      h('div', { class: 'card-title' }, h('span', { class: 'ic' }, r.icon), r.title),
+      h('div', { class: 'card-title' }, r.title),
       r.code.map(([comment, cmd]) => h('div', {}, h('div', { class: 'small muted', style: { marginTop: '6px' } }, comment), UI.codeBlock(cmd))))));
 
     mount.appendChild(hero);
@@ -180,8 +177,8 @@
       h('div', { class: 'card-title' }, 'Эндпоинты'),
       h('p', { class: 'hint', style: { marginBottom: '10px' } }, 'Ответ по умолчанию — «нативный»: картинка приходит как image/png, код ASCL — как text/plain, модель — файлом. Добавь ?response=json (или заголовок Accept: application/json), чтобы получить JSON с base64 и метаданными. CORS открыт: Access-Control-Allow-Origin: *.'),
       epSections));
-    mount.appendChild(h('h2', {}, 'Рецепты для curl'));
+    mount.appendChild(h('h2', {}, 'Примеры запросов'));
     mount.appendChild(recipes);
-    UI.setStatus('API для curl: статические GET доступны на GitHub Pages, POST — через python main.py serve', 'info');
+    UI.setStatus('API: статические файлы отдаются с сайта, POST-запросы — через python main.py serve', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

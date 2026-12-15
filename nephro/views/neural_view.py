@@ -22,22 +22,18 @@ from .base import BaseView
 
 IMAGE_TYPES = [("Картинки", "*.png *.jpg *.jpeg *.bmp *.gif *.webp"), ("Все файлы", "*.*")]
 WELCOME = (
-    "Здесь можно поговорить с нейросетью. Подключи любой OpenAI-совместимый сервер:\n"
-    "  •  Ollama или LM Studio — локально, без ключа и интернета\n"
-    "  •  OpenAI, OpenRouter, Groq, DeepSeek, Gemini — по API-ключу\n\n"
-    "Подсказки:\n"
-    "  •  «ASCL-промпт» в системном промпте — и модель начнёт рисовать картинки кодом ASCL.\n"
-    "  •  «ASCL из ответа → в лабораторию» соберёт из найденного кода настоящий PNG.\n"
-    "  •  «Вложить картинку как ASCL» превратит изображение в текст для модели.\n"
-    "  •  Ctrl+Enter — отправить сообщение, Enter — новая строка.\n"
+    "Выберите провайдера слева и напишите сообщение. Для локальных моделей подходят Ollama и LM Studio,\n"
+    "для облачных сервисов нужен API-ключ.\n\n"
+    "Кнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL.\n"
+    "Готовый код из ответа открывается кнопкой «ASCL из ответа → в ASCL». Ctrl+Enter — отправить сообщение.\n"
 )
 
 
 class NeuralView(BaseView):
     route = "neural"
     icon = "✹"
-    title = "Нейро-чат"
-    subtitle = "Чат с любой нейросетью по OpenAI-совместимому API + ASCL-режим"
+    title = "Чат с нейросетью"
+    subtitle = "OpenAI-совместимый API: Ollama, LM Studio, OpenRouter, OpenAI…"
 
     # ------------------------------------------------------------------ build
     def build(self) -> None:
@@ -151,7 +147,7 @@ class NeuralView(BaseView):
         make_button(bar, "Новый диалог", self.new_dialog, kind="small").pack(side="left", padx=(0, 6))
         make_button(bar, "Копировать ответ", self.copy_last, kind="small").pack(side="left", padx=(0, 6))
         make_button(bar, "В .md", self.save_chat, kind="small").pack(side="left", padx=(0, 6))
-        make_button(bar, "◈ ASCL из ответа → в лабораторию", self.send_ascl_from_answer, kind="cyan_small").pack(
+        make_button(bar, "ASCL из ответа → в ASCL", self.send_ascl_from_answer, kind="cyan_small").pack(
             side="left", padx=(0, 6))
         make_button(bar, "Картинка → ASCL", self.attach_image_ascl, kind="small").pack(side="left")
 
@@ -242,7 +238,7 @@ class NeuralView(BaseView):
 
     def inject_ascl_prompt(self) -> None:
         self.set_system_prompt(ascl_mod.ASCL_SYSTEM_PROMPT)
-        self.app.set_status("ASCL-промпт установлен в системный промпт — модель будет рисовать картинки кодом", "good")
+        self.app.set_status("ASCL-промпт добавлен в системный промпт", "good")
 
     def test_connection(self) -> None:
         cfg = self._collect_cfg(save=True)
@@ -284,15 +280,15 @@ class NeuralView(BaseView):
         t.delete("1.0", "end")
         if not self.messages:
             t.insert("end", WELCOME, "welcome")
-            t.insert("end", "\nПодсказка: нажми «ASCL-промпт», напиши «нарисуй домик 16×16», затем «ASCL из ответа → в лабораторию».", "hint")
+            t.insert("end", "\nСовет: нажмите «ASCL-промпт», попросите нарисовать картинку, затем «ASCL из ответа → в ASCL».", "hint")
         for i, m in enumerate(self.messages):
             role = m.get("role", "user")
             content = m.get("content", "")
             if role == "user":
-                t.insert("end", ("\n" if i else "") + "▸ Ты\n", "h_user")
+                t.insert("end", ("\n" if i else "") + "Вы\n", "h_user")
                 self._insert_rich(content + "\n")
             else:
-                t.insert("end", ("\n" if i else "") + f"◆ Нейросеть · {self.model_var.get() or self.cfg.model}\n", "h_bot")
+                t.insert("end", ("\n" if i else "") + f"Нейросеть · {self.model_var.get() or self.cfg.model}\n", "h_bot")
                 self._insert_rich(content)
                 t.insert("end", "\n")
         t.configure(state="disabled")
@@ -341,7 +337,7 @@ class NeuralView(BaseView):
         self._render_transcript()
         # заголовок ответа
         self._stream_model = cfg.model
-        self._text_widget_append(f"\n◆ Нейросеть · {cfg.model}\n", "h_bot")
+        self._text_widget_append(f"\nНейросеть · {cfg.model}\n", "h_bot")
         self._assistant_text = ""
         self._stream_stopped = False
         self.stop_event.clear()
@@ -350,7 +346,7 @@ class NeuralView(BaseView):
         self.send_btn.configure(state="disabled")
         self.stop_btn.configure(state="normal")
         self.set_status_chat(f"Нейросеть думает… ({cfg.provider} · {cfg.model})", WARN)
-        self.app.set_status(f"Нейро-чат: запрос к {cfg.model}…", "busy")
+        self.app.set_status(f"Чат: запрос к {cfg.model}…", "busy")
         history = [dict(m) for m in self.messages]
         worker = threading.Thread(target=self._worker, args=(cfg, history), daemon=True)
         worker.start()
@@ -409,7 +405,7 @@ class NeuralView(BaseView):
             self._render_transcript()
             self._text_widget_append(f"\n⚠ Ошибка: {error}\n", "err")
             self.set_status_chat(f"Ошибка: {str(error).splitlines()[0]}", ERR)
-            self.app.set_status(f"Нейро-чат: ошибка — {str(error).splitlines()[0]}", "err")
+            self.app.set_status(f"Чат: ошибка — {str(error).splitlines()[0]}", "err")
             return
         if text:
             self.messages.append({"role": "assistant", "content": self._assistant_text})
@@ -455,7 +451,7 @@ class NeuralView(BaseView):
         self.messages.clear()
         self._render_transcript()
         self.set_status_chat("Новый диалог. Ctrl+Enter — отправить.", MUTED)
-        self.app.set_status("Нейро-чат: начат новый диалог", "info")
+        self.app.set_status("Чат: начат новый диалог", "info")
 
     def _last_assistant(self) -> str:
         for m in reversed(self.messages):
@@ -486,7 +482,7 @@ class NeuralView(BaseView):
         lines = ["# Диалог с нейросетью — NEPHRO STUDIO", "",
                  f"- Провайдер: {self.cfg.provider}", f"- Модель: {self.cfg.model}", ""]
         for m in self.messages:
-            who = "## ▸ Ты" if m.get("role") == "user" else "## ◆ Нейросеть"
+            who = "## Вы" if m.get("role") == "user" else "## Нейросеть"
             lines += [who, "", m.get("content", ""), ""]
         try:
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -515,7 +511,7 @@ class NeuralView(BaseView):
             ascl_view = self.app.get_view("ascl")
             self.app.show("ascl")
             ascl_view.load_code(code, "из ответа нейросети")
-            self.app.set_status(f"ASCL-код из ответа открыт в лаборатории ({len(code)} символов)", "good")
+            self.app.set_status(f"ASCL-код из ответа открыт в ASCL ({len(code)} символов)", "good")
         except Exception as exc:  # noqa: BLE001
             self.set_status_chat(f"Не удалось открыть ASCL-код: {exc}", ERR)
 

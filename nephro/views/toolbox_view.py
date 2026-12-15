@@ -22,8 +22,8 @@ IMAGE_TYPES = [("Картинки", "*.png *.jpg *.jpeg *.bmp *.gif *.webp"), ("
 class ToolboxView(BaseView):
     route = "toolbox"
     icon = "⚙"
-    title = "Кухня инструментов"
-    subtitle = "Цвет, палитры, кодировки, JSON, хеши, пароли, UUID, имена и системы счисления"
+    title = "Утилиты"
+    subtitle = "Цвет, палитры, кодировки, JSON, хеши, пароли, UUID, числа"
 
     def build(self) -> None:
         self.nb = ttk.Notebook(self)
@@ -31,9 +31,9 @@ class ToolboxView(BaseView):
         self.tab_color = ttk.Frame(self.nb, style="Bg.TFrame")
         self.tab_text = ttk.Frame(self.nb, style="Bg.TFrame")
         self.tab_gen = ttk.Frame(self.nb, style="Bg.TFrame")
-        self.nb.add(self.tab_color, text="  🎨  Цвет и палитры  ")
-        self.nb.add(self.tab_text, text="  🔤  Текст-утилиты  ")
-        self.nb.add(self.tab_gen, text="  ⚡  Генератор  ")
+        self.nb.add(self.tab_color, text="  Цвет и палитры  ")
+        self.nb.add(self.tab_text, text="  Кодировки и JSON  ")
+        self.nb.add(self.tab_gen, text="  Генератор  ")
         self._build_color()
         self._build_text_tools()
         self._build_generator()

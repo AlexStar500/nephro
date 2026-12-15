@@ -25,7 +25,7 @@
       return UI.field(label, inp);
     }
     const smoothCard = h('div', { class: 'card' },
-      h('div', { class: 'card-title' }, '✨ Сглаживание пиксель-арта'),
+      h('div', { class: 'card-title' }, 'Сглаживание пиксель-арта'),
       h('p', { class: 'hint' }, 'Находит сетку пикселей (или берёт указанную), уменьшает до честных пикселей, затем увеличивает хорошим фильтром и смягчает края.'),
       h('div', { class: 'params-grid', style: { gridTemplateColumns: '1fr', marginTop: '8px' } },
         numField('Ячейка, px (0 = авто)', smoothSt, 'cell', 0, 512, 1),
@@ -33,7 +33,7 @@
         numField('Мягкость краёв', smoothSt, 'softness', 0, 4, 0.1),
         numField('Детализация (unsharp)', smoothSt, 'detail', 0, 2, 0.1),
         UI.field('Фильтр увеличения', (() => { const s = h('select', {}, ['LANCZOS', 'BICUBIC', 'BILINEAR', 'NEAREST'].map(v => h('option', { value: v, selected: smoothSt.resample === v }, v))); s.addEventListener('change', () => { smoothSt.resample = s.value; }); return s; })())),
-      h('button', { class: 'btn primary block mt8', onclick: () => doSmooth() }, '✨  Сгладить'),
+      h('button', { class: 'btn primary block mt8', onclick: () => doSmooth() }, 'Сгладить'),
       smoothLbl);
 
     const opSelect = h('select', {}, IL.opLabels().map(([key, label]) => h('option', { value: key }, label)));
@@ -71,7 +71,7 @@
       h('div', { class: 'card-title' }, 'Результат'),
       h('div', { class: 'row' },
         h('button', { class: 'btn small cyan', onclick: () => saveResult() }, 'Сохранить…'),
-        h('button', { class: 'btn small', onclick: sendToAscl }, '→ В ASCL-лабораторию')),
+        h('button', { class: 'btn small', onclick: sendToAscl }, '→ В ASCL')),
       h('div', { class: 'hint', style: { marginTop: '10px' } }, 'Палитра (клик по цвету — скопировать HEX):'),
       palRow,
       h('div', { class: 'hint mono', id: 'palHexes', style: { marginTop: '6px' } }, '—'));
@@ -95,8 +95,8 @@
 
     const toolbar = h('div', { class: 'toolbar' },
       h('button', { class: 'btn small', onclick: openDialog }, 'Открыть картинку'),
-      h('button', { class: 'btn small cyan', onclick: loadDemo }, '★ Демо-картинка'),
-      h('button', { class: 'btn small', onclick: undo }, '↶ Отменить'),
+      h('button', { class: 'btn small cyan', onclick: loadDemo }, 'Демо-картинка'),
+      h('button', { class: 'btn small', onclick: undo }, 'Отменить'),
       h('button', { class: 'btn small', onclick: reset }, 'Сброс к исходнику'),
       h('span', { class: 'sep' }),
       h('button', { class: 'btn small', onclick: saveResult }, 'Сохранить результат…'),
@@ -243,6 +243,6 @@
     NS.ViewActions.imageSave = () => { saveResult(); };
     UI.observeResize(beforeBox, redrawPreviews);
     redrawPreviews();
-    UI.setStatus('Сглаживание и фильтры: загрузи картинку или нажми «Демо-картинка»', 'info');
+    UI.setStatus('Загрузите картинку или нажмите «Демо-картинка»', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

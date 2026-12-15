@@ -19,8 +19,8 @@ from .base import BaseView
 class TextView(BaseView):
     route = "text"
     icon = "✦"
-    title = "Текст-лаборатория"
-    subtitle = "Генератор текста, кузница промптов и 20+ операций"
+    title = "Текст"
+    subtitle = "Генератор текста, шаблоны промптов и операции"
 
     def build(self) -> None:
         self.nb = ttk.Notebook(self)
@@ -29,9 +29,9 @@ class TextView(BaseView):
         self.tab_gen = ttk.Frame(self.nb, style="Bg.TFrame")
         self.tab_prompt = ttk.Frame(self.nb, style="Bg.TFrame")
         self.tab_tools = ttk.Frame(self.nb, style="Bg.TFrame")
-        self.nb.add(self.tab_gen, text="  ✦  Генератор текста  ")
-        self.nb.add(self.tab_prompt, text="  ✎  Промпт-кузница  ")
-        self.nb.add(self.tab_tools, text="  ⚙  Текст-инструменты  ")
+        self.nb.add(self.tab_gen, text="  Генератор текста  ")
+        self.nb.add(self.tab_prompt, text="  Шаблоны промптов  ")
+        self.nb.add(self.tab_tools, text="  Операции  ")
 
         self._build_generator()
         self._build_prompt_forge()
@@ -55,7 +55,7 @@ class TextView(BaseView):
         self.gen_seed = tk.StringVar(value="")
         self.gen_builtin = tk.BooleanVar(value=True)
 
-        make_button(bar, "✦  Сгенерировать текст", self.generate, kind="accent").pack(side="right")
+        make_button(bar, "Сгенерировать текст", self.generate, kind="accent").pack(side="right")
         field("Порядок цепи", ttk.Spinbox(bar, from_=1, to=5, textvariable=self.gen_order, width=5))
         field("Слов", ttk.Spinbox(bar, from_=20, to=800, increment=10, textvariable=self.gen_words, width=6))
         field("Предложений", ttk.Spinbox(bar, from_=1, to=10, textvariable=self.gen_sentences, width=5))
@@ -226,7 +226,7 @@ class TextView(BaseView):
         make_button(rrow, "Сохранить .md", lambda: self._save_text(get_text(self.prompt_out), "prompt.md", "md"),
                     kind="small").pack(side="left", padx=(0, 6))
         make_button(rrow, "Очистить поля", self._clear_prompt_fields, kind="small").pack(side="left")
-        tk.Label(root, text="Промпт состоит из разделов: роль → задача → контекст → ограничения → формат → стиль → примеры. Пустые поля не попадут в текст.",
+        tk.Label(root, text="Разделы: роль, задача, контекст, ограничения, формат, стиль, примеры. Пустые поля в промпт не попадают.",
                  bg=BG, fg=MUTED, font=FONT_UI_SM, anchor="w").pack(fill="x", padx=6, pady=(2, 8))
         self._template_changed()
 

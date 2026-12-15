@@ -7,7 +7,7 @@
   NS.Views.tools = function (mount) {
     let activeTab = 'color';
     const tabContent = h('div', {});
-    const tabs = [['color', '🎨  Цвет и палитры'], ['text', '🔤  Текст-утилиты'], ['gen', '⚡  Генератор']];
+    const tabs = [['color', 'Цвет'], ['text', 'Кодировки и JSON'], ['gen', 'Генератор']];
     const tabBar = h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: 'tab', dataset: { tab: k }, onclick: () => select(k) }, l)));
     function select(k) {
       activeTab = k;
@@ -243,6 +243,6 @@
     NS.ViewActions.genPasswords = () => { if (activeTab !== 'gen') select('gen'); genPasswords(); };
     NS.ViewActions.genNames = () => { if (activeTab !== 'gen') select('gen'); genNames(); };
     select('color');
-    UI.setStatus('Кухня инструментов готова', 'info');
+    UI.setStatus('Готово', '');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

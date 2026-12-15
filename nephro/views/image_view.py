@@ -34,8 +34,8 @@ SMOOTH_SPEC = [
 class ImageView(BaseView):
     route = "image"
     icon = "◐"
-    title = "Сглаживание и фильтры"
-    subtitle = "Пиксель-арт → гладкая картинка, 20 фильтров, палитра и ASCII-арт"
+    title = "Изображения"
+    subtitle = "Сглаживание пиксель-арта, фильтры, палитра и ASCII-арт"
 
     # ------------------------------------------------------------------ build
     def build(self) -> None:
@@ -68,7 +68,7 @@ class ImageView(BaseView):
         row = tk.Frame(t_in, bg=CARD)
         row.pack(fill="x", pady=(8, 6))
         make_button(row, "Открыть картинку", self.open_image, kind="small").pack(side="left", padx=(0, 6))
-        make_button(row, "★ Демо-картинка", self.load_demo, kind="cyan_small").pack(side="left")
+        make_button(row, "Демо-картинка", self.load_demo, kind="cyan_small").pack(side="left")
         self.file_lbl = tk.Label(t_in, text="Картинка не выбрана. Нажми «Демо-картинка», чтобы увидеть сглаживание.",
                                  bg=CARD, fg=MUTED, font=FONT_UI_SM, anchor="w", justify="left", wraplength=310)
         self.file_lbl.pack(fill="x")
@@ -78,13 +78,13 @@ class ImageView(BaseView):
         sm.pack(fill="x", padx=(0, 8), pady=(0, 8))
         s_in = tk.Frame(sm, bg=CARD)
         s_in.pack(fill="x", padx=14, pady=12)
-        tk.Label(s_in, text="✨  Сглаживание пиксель-арта", bg=CARD, fg=TEXT, font=FONT_H3).pack(anchor="w")
+        tk.Label(s_in, text="Сглаживание пиксель-арта", bg=CARD, fg=TEXT, font=FONT_H3).pack(anchor="w")
         tk.Label(s_in, text="Находит сетку пикселей (или берёт указанную), уменьшает до честных пикселей, "
                             "затем увеличивает фильтром и смягчает края.",
                  bg=CARD, fg=MUTED, font=FONT_UI_SM, anchor="w", justify="left", wraplength=310).pack(fill="x", pady=(3, 8))
         self.smooth_params = ParamEditor(s_in, SMOOTH_SPEC, bg=CARD, check_style="Card.TCheckbutton")
         self.smooth_params.pack(fill="x")
-        make_button(s_in, "✨  Сгладить", self.do_smooth, kind="accent").pack(fill="x", pady=(10, 0))
+        make_button(s_in, "Сгладить", self.do_smooth, kind="accent").pack(fill="x", pady=(10, 0))
         self.smooth_lbl = tk.Label(s_in, text="", bg=CARD, fg=GOOD, font=FONT_UI_SM, anchor="w",
                                    justify="left", wraplength=310)
         self.smooth_lbl.pack(fill="x", pady=(6, 0))
@@ -110,7 +110,7 @@ class ImageView(BaseView):
         # --- история --- #
         hist = tk.Frame(L, bg=BG)
         hist.pack(fill="x", padx=(0, 8), pady=(0, 8))
-        make_button(hist, "↶  Отменить", self.undo, kind="small").pack(side="left", padx=(0, 6))
+        make_button(hist, "Отменить", self.undo, kind="small").pack(side="left", padx=(0, 6))
         make_button(hist, "Сброс к исходнику", self.reset_image, kind="small").pack(side="left", padx=(0, 6))
         self.hist_lbl = tk.Label(hist, text="", bg=BG, fg=MUTED, font=FONT_UI_SM)
         self.hist_lbl.pack(side="right")
@@ -124,7 +124,7 @@ class ImageView(BaseView):
         r1 = tk.Frame(e_in, bg=CARD)
         r1.pack(fill="x", pady=(8, 6))
         make_button(r1, "Сохранить…", self.save_result, kind="small").pack(side="left", padx=(0, 6))
-        make_button(r1, "→ В ASCL-лабораторию", self.send_to_ascl, kind="cyan_small").pack(side="left")
+        make_button(r1, "→ В ASCL", self.send_to_ascl, kind="cyan_small").pack(side="left")
         r2 = tk.Frame(e_in, bg=CARD)
         r2.pack(fill="x")
         make_button(r2, "Копировать ASCII", self.copy_ascii, kind="small").pack(side="left", padx=(0, 6))
@@ -436,7 +436,7 @@ class ImageView(BaseView):
             ascl_view = self.app.get_view("ascl")
             self.app.show("ascl")
             ascl_view.load_image(self.current.copy(), name)
-            self.app.set_status(f"Картинка отправлена в ASCL-лабораторию как {name}", "good")
+            self.app.set_status(f"Картинка отправлена в ASCL как {name}", "good")
         except Exception as exc:  # noqa: BLE001
             self.app.set_status(f"Не удалось отправить в ASCL: {exc}", "err")
 

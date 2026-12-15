@@ -37,16 +37,16 @@ except Exception as _exc:  # noqa: BLE001 — например, нет NumPy
 
 
 class MissingView(BaseView):
-    """Заглушка для 3D-лаборатории, если не установлен NumPy."""
+    """Заглушка для раздела 3D, если не установлен NumPy."""
     route = "model"
     icon = "⬢"
-    title = "3D-лаборатория"
+    title = "3D"
     subtitle = "Требуется NumPy"
 
     def build(self) -> None:
         box = tk.Frame(self, bg=CARD, highlightthickness=1, highlightbackground=BORDER)
         box.pack(fill="x", padx=30, pady=30)
-        tk.Label(box, text="3D-лаборатория недоступна", bg=CARD, fg=TEXT, font=theme.FONT_H2).pack(
+        tk.Label(box, text="Раздел 3D недоступен", bg=CARD, fg=TEXT, font=theme.FONT_H2).pack(
             anchor="w", padx=20, pady=(18, 6))
         tk.Label(box, text="Для генерации 3D-моделей нужен NumPy:\n\n    pip install numpy\n\n"
                            f"Причина: {MODEL_IMPORT_ERROR or 'модуль numpy не найден'}",
@@ -55,42 +55,34 @@ class MissingView(BaseView):
 
 import random  # noqa: E402  (для случайного совета/демо в палитре команд)
 
-HOTKEYS_MD = """# Горячие клавиши NEPHRO STUDIO
+HOTKEYS_MD = """# Горячие клавиши
 
 ## Общие
 
 | Клавиши | Действие |
 |---------|----------|
-| `Ctrl+K` | Палитра команд: быстрый переход и действия |
-| `F1` | Эта справка |
-| `Ctrl+1` … `Ctrl+7` | Переход к разделу (Главная, ASCL, Текст, Картинки, 3D, Нейро-чат, Кухня) |
-| Колесо мыши | Прокрутка панелей и зум в превью ASCL |
+| `Ctrl+K` | Палитра команд |
+| `F1` | Справка |
+| `Ctrl+1` … `Ctrl+7` | Переход к разделу |
+| Колесо мыши | Прокрутка панелей |
 
-## ASCL-лаборатория
+## ASCL
 
 | Клавиши | Действие |
 |---------|----------|
 | `Ctrl+Enter` | Картинка → код (в редакторе) |
-| `F5` | Код → картинка (пересобрать превью) |
+| `F5` | Код → картинка |
 | `Ctrl+S` | Сохранить .asc |
 | `Ctrl+Z` / `Ctrl+Y` | Отменить / повторить в редакторе |
-| `Ctrl+колесо` | Масштаб превью (кнопки − / Вписать / +) |
 
-## Текст-лаборатория
-
-| Клавиши | Действие |
-|---------|----------|
-| `Ctrl+Enter` в промпт-кузнице | — | 
-| Enter в поле Seed | — |
-
-## Нейро-чат
+## Чат с нейросетью
 
 | Клавиши | Действие |
 |---------|----------|
 | `Ctrl+Enter` | Отправить сообщение |
 | `Enter` | Новая строка в поле ввода |
 
-## 3D-лаборатория
+## 3D
 
 | Клавиши | Действие |
 |---------|----------|
@@ -98,21 +90,15 @@ HOTKEYS_MD = """# Горячие клавиши NEPHRO STUDIO
 | Колесо мыши | Приблизить / отдалить |
 | Двойной клик | Сбросить камеру |
 
-## Картинки
-
-| Клавиши | Действие |
-|---------|----------|
-| Кнопка «Демо-картинка» | Загрузить пиксельный пейзаж и сразу сгладить |
-
-> Все настройки хранятся локально: `%LOCALAPPDATA%\\NephroStudio\\settings.json` (Windows)
-> или `~/.config/NephroStudio/settings.json` (Linux/macOS).
+Настройки хранятся локально: `%LOCALAPPDATA%\\NephroStudio\\settings.json` (Windows)
+или `~/.config/NephroStudio/settings.json` (Linux/macOS).
 """
 
 
 class NephroApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"{APP_NAME} · {APP_CODENAME}")
+        self.title(APP_NAME)
         self.configure(bg=BG)
         self.minsize(1180, 740)
         theme.apply_theme(self)
@@ -136,12 +122,12 @@ class NephroApp(tk.Tk):
         self.model_cls: type = ModelView if ModelView is not None else MissingView
         self.registry: List[Tuple[str, str, str, str, type]] = [
             ("home", "Главная", "⌂", "Ctrl+1", HomeView),
-            ("ascl", "ASCL-лаборатория", "◈", "Ctrl+2", AsclView),
-            ("text", "Текст-лаборатория", "✦", "Ctrl+3", TextView),
-            ("image", "Сглаживание и фильтры", "◐", "Ctrl+4", ImageView),
-            ("model", "3D-лаборатория", "⬢", "Ctrl+5", self.model_cls),
-            ("neural", "Нейро-чат", "✹", "Ctrl+6", NeuralView),
-            ("toolbox", "Кухня инструментов", "⚙", "Ctrl+7", ToolboxView),
+            ("ascl", "ASCL", "◈", "Ctrl+2", AsclView),
+            ("text", "Текст", "✦", "Ctrl+3", TextView),
+            ("image", "Изображения", "◐", "Ctrl+4", ImageView),
+            ("model", "3D", "⬢", "Ctrl+5", self.model_cls),
+            ("neural", "Нейросеть", "✹", "Ctrl+6", NeuralView),
+            ("toolbox", "Утилиты", "⚙", "Ctrl+7", ToolboxView),
         ]
         self._routes = {r[0]: r for r in self.registry}
 
@@ -170,9 +156,7 @@ class NephroApp(tk.Tk):
         logo.pack(side="left", padx=(0, 10))
         b_txt = tk.Frame(brand, bg=PANEL)
         b_txt.pack(side="left", fill="x", expand=True)
-        tk.Label(b_txt, text="NEPHRO STUDIO", bg=PANEL, fg=TEXT, font=(FONT_UI[0], 12, "bold")).pack(anchor="w")
-        tk.Label(b_txt, text="C O R T E X   E D I T I O N", bg=PANEL, fg=CYAN, font=(FONT_MONO_SM[0], 7)).pack(
-            anchor="w", pady=(3, 0))
+        tk.Label(b_txt, text="NEPHRO STUDIO", bg=PANEL, fg=TEXT, font=(FONT_UI[0], 13, "bold")).pack(anchor="w")
 
         tk.Frame(side, bg=BORDER, height=1).pack(fill="x", padx=14, pady=(0, 10))
         tk.Label(side, text="РАЗДЕЛЫ", bg=PANEL, fg=DIM, font=(FONT_UI_SM[0], 8, "bold")).pack(
@@ -187,13 +171,11 @@ class NephroApp(tk.Tk):
         bottom = tk.Frame(side, bg=PANEL)
         bottom.pack(side="bottom", fill="x", padx=16, pady=(10, 14))
         tk.Frame(bottom, bg=BORDER, height=1).pack(fill="x", pady=(0, 10))
-        self.side_llm_lbl = tk.Label(bottom, text="○ нейросеть не настроена", bg=PANEL, fg=MUTED,
+        self.side_llm_lbl = tk.Label(bottom, text="нейросеть не настроена", bg=PANEL, fg=MUTED,
                                      font=FONT_UI_SM, anchor="w", justify="left", wraplength=200)
         self.side_llm_lbl.pack(fill="x")
-        tk.Label(bottom, text=f"v{__version__} · {APP_CODENAME}", bg=PANEL, fg=DIM, font=FONT_UI_SM).pack(
+        tk.Label(bottom, text=f"v{__version__}", bg=PANEL, fg=DIM, font=FONT_UI_SM).pack(
             anchor="w", pady=(8, 0))
-        tk.Label(bottom, text="Ctrl+K — команды · F1 — справка", bg=PANEL, fg=DIM, font=(FONT_UI_SM[0], 8)).pack(
-            anchor="w", pady=(2, 0))
 
         # ================= правая часть ================= #
         main = tk.Frame(self, bg=BG)
@@ -209,11 +191,11 @@ class NephroApp(tk.Tk):
         self.header_sub.pack(anchor="w", pady=(2, 0))
         h_right = tk.Frame(header, bg=BG)
         h_right.pack(side="right", anchor="n")
-        tk.Button(h_right, text="  ⌘  Команды · Ctrl+K  ", command=self.open_command_palette, bg=CARD2,
+        tk.Button(h_right, text="  Команды  ", command=self.open_command_palette, bg=CARD2,
                   fg=TEXT_SOFT, activebackground=CARD_HI, activeforeground="#ffffff", relief="flat", bd=0,
                   font=FONT_UI_SM, cursor="hand2", padx=8, pady=5, highlightthickness=1,
                   highlightbackground=BORDER_HI).pack(side="left", padx=(0, 8))
-        tk.Button(h_right, text="  ?  Справка · F1  ", command=self.open_help, bg=CARD2, fg=TEXT_SOFT,
+        tk.Button(h_right, text="  Справка  ", command=self.open_help, bg=CARD2, fg=TEXT_SOFT,
                   activebackground=CARD_HI, activeforeground="#ffffff", relief="flat", bd=0,
                   font=FONT_UI_SM, cursor="hand2", padx=8, pady=5, highlightthickness=1,
                   highlightbackground=BORDER_HI).pack(side="left")
@@ -225,7 +207,7 @@ class NephroApp(tk.Tk):
         self.status_lbl = tk.Label(status, text="Готово", bg=PANEL, fg=TEXT_SOFT, font=FONT_UI_SM, anchor="w")
         self.status_lbl.pack(side="left", fill="x", expand=True, padx=14)
         self.progress = ttk.Progressbar(status, mode="indeterminate", length=110, style="TProgressbar")
-        self.status_right = tk.Label(status, text=f"NEPHRO STUDIO {__version__} · {APP_CODENAME}", bg=PANEL,
+        self.status_right = tk.Label(status, text=f"NEPHRO STUDIO {__version__}", bg=PANEL,
                                      fg=DIM, font=FONT_UI_SM)
         self.status_right.pack(side="right", padx=14)
 
@@ -351,9 +333,9 @@ class NephroApp(tk.Tk):
             return
         if cfg.base_url:
             key_txt = "с ключом" if cfg.api_key else "без ключа"
-            self.side_llm_lbl.configure(text=f"● {cfg.provider}\n{cfg.model} · {key_txt}", fg=GOOD)
+            self.side_llm_lbl.configure(text=f"{cfg.provider}\n{cfg.model} · {key_txt}", fg=GOOD)
         else:
-            self.side_llm_lbl.configure(text="○ нейросеть не настроена", fg=MUTED)
+            self.side_llm_lbl.configure(text="нейросеть не настроена", fg=MUTED)
 
     def last_dir(self, kind: str) -> str:
         dirs = self.settings.get("dirs", {})
@@ -455,26 +437,26 @@ class NephroApp(tk.Tk):
     def _palette_commands(self) -> List[Tuple[str, str, Callable[[], Any]]]:
         cmds: List[Tuple[str, str, Callable[[], Any]]] = []
         for route, label, icon, hotkey, _cls in self.registry:
-            cmds.append((f"{icon}  Перейти: {label}", hotkey, lambda r=route: self.show(r)))
+            cmds.append((f"Перейти: {label}", "", lambda r=route: self.show(r)))
         cmds += [
-            ("◈  ASCL: загрузить пример «сердце»", "heart.asc", lambda: self._act("ascl", "load_example", "heart.asc")),
-            ("◈  ASCL: загрузить пример «роблокс»", "roblox_noob.asc", lambda: self._act("ascl", "load_example", "roblox_noob.asc")),
-            ("◈  ASCL: промпт для нейросети", "LLM prompt", lambda: self._act("ascl", "show_prompt")),
-            ("◈  ASCL: справка-инструкция", "instruct.md", lambda: self._act("ascl", "show_help")),
-            ("✦  Текст: сгенерировать текст", "Марков", lambda: self._act("text", "generate")),
-            ("✦  Текст: пример со встроенным корпусом", "корпус", lambda: self._act("text", "fill_corpus_builtin")),
-            ("◐  Картинки: демо-картинка и сглаживание", "pixel art", lambda: self._act("image", "load_demo")),
-            ("◐  Картинки: открыть изображение", "open image", lambda: self._act("image", "open_image")),
-            ("⬢  3D: случайная форма", "random mesh", lambda: self._act("model", "randomize")),
-            ("⬢  3D: сохранить PNG-рендер", "render", lambda: self._act("model", "save_render")),
-            ("✹  Нейро-чат: вставить ASCL-промпт в системный", "ASCL prompt", lambda: self._act("neural", "set_system_prompt", ascl_mod.ASCL_SYSTEM_PROMPT)),
-            ("✹  Нейро-чат: проверить связь", "test connection", lambda: self._act("neural", "test_connection")),
-            ("✹  Нейро-чат: новый диалог", "chat reset", lambda: self._act("neural", "new_dialog")),
-            ("⚙  Кухня: случайный цвет", "color random", lambda: self._act("toolbox", "random_color")),
-            ("⚙  Кухня: сгенерировать пароли", "password", lambda: self._act("toolbox", "gen_passwords")),
-            ("⚙  Кухня: 12 случайных имён", "names", lambda: self._act("toolbox", "gen_names")),
-            ("?  Справка NEPHRO STUDIO", "F1 help", self.open_help),
-            ("📁  Открыть папку настроек", "settings folder", self.open_settings_folder),
+            ("ASCL: пример heart.asc", "", lambda: self._act("ascl", "load_example", "heart.asc")),
+            ("ASCL: пример roblox_noob.asc", "", lambda: self._act("ascl", "load_example", "roblox_noob.asc")),
+            ("ASCL: промпт для нейросети", "", lambda: self._act("ascl", "show_prompt")),
+            ("ASCL: инструкция", "", lambda: self._act("ascl", "show_help")),
+            ("Текст: сгенерировать", "", lambda: self._act("text", "generate")),
+            ("Текст: вставить встроенный корпус", "", lambda: self._act("text", "fill_corpus_builtin")),
+            ("Изображения: демо-картинка и сглаживание", "", lambda: self._act("image", "load_demo")),
+            ("Изображения: открыть файл", "", lambda: self._act("image", "open_image")),
+            ("3D: случайная форма", "", lambda: self._act("model", "randomize")),
+            ("3D: сохранить PNG-рендер", "", lambda: self._act("model", "save_render")),
+            ("Чат: ASCL-промпт в системный", "", lambda: self._act("neural", "set_system_prompt", ascl_mod.ASCL_SYSTEM_PROMPT)),
+            ("Чат: проверить связь", "", lambda: self._act("neural", "test_connection")),
+            ("Чат: новый диалог", "", lambda: self._act("neural", "new_dialog")),
+            ("Утилиты: случайный цвет", "", lambda: self._act("toolbox", "random_color")),
+            ("Утилиты: сгенерировать пароли", "", lambda: self._act("toolbox", "gen_passwords")),
+            ("Утилиты: 12 случайных имён", "", lambda: self._act("toolbox", "gen_names")),
+            ("Справка", "F1", self.open_help),
+            ("Открыть папку настроек", "", self.open_settings_folder),
         ]
         return cmds
 
@@ -644,8 +626,8 @@ class NephroApp(tk.Tk):
 
         head = tk.Frame(win, bg=BG)
         head.pack(fill="x", padx=18, pady=(14, 8))
-        tk.Label(head, text="Справка NEPHRO STUDIO", bg=BG, fg=TEXT, font=theme.FONT_H2).pack(side="left")
-        tk.Label(head, text=f"{APP_NAME} · {APP_CODENAME} · v{__version__}", bg=BG, fg=MUTED,
+        tk.Label(head, text="Справка", bg=BG, fg=TEXT, font=theme.FONT_H2).pack(side="left")
+        tk.Label(head, text=f"NEPHRO STUDIO · v{__version__}", bg=BG, fg=MUTED,
                  font=FONT_UI_SM).pack(side="left", padx=12)
 
         body = tk.Frame(win, bg=BG)
@@ -708,8 +690,8 @@ class NephroApp(tk.Tk):
             except OSError:
                 readme_md = ""
         if not readme_md:
-            readme_md = "# NEPHRO STUDIO\n\nНейро-мастерская: ASCL, текст, сглаженные картинки, 3D-модели и чат с нейросетью.\n"
-        docs.append(("Обзор мастерской", readme_md))
+            readme_md = "# NEPHRO STUDIO\n\nASCL, текст, изображения, 3D-модели и чат с нейросетью.\n"
+        docs.append(("Обзор", readme_md))
         try:
             instruct = ascl_mod.read_text(ascl_mod.INSTRUCT_PATH)
         except OSError:
@@ -719,7 +701,7 @@ class NephroApp(tk.Tk):
         return docs
 
     def show_help_doc(self, path: str, title: str = "Справка") -> None:
-        """Отдельное окно с одним Markdown-документом (используется ASCL-лабораторией)."""
+        """Отдельное окно с одним Markdown-документом."""
         if not os.path.isfile(path):
             messagebox.showinfo("NEPHRO STUDIO", f"Документ не найден:\n{path}", parent=self)
             return

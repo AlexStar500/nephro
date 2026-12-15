@@ -1,0 +1,328 @@
+[
+  {
+    "key": "gaussian",
+    "label": "Гауссово размытие — мягкое сглаживание",
+    "group": "Сглаживание",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "float",
+        "default": 2.0,
+        "min": 0.1,
+        "max": 60.0,
+        "step": 0.5
+      }
+    ]
+  },
+  {
+    "key": "bilateral",
+    "label": "Bilateral — сглаживание с сохранением краёв",
+    "group": "Сглаживание",
+    "params": [
+      {
+        "name": "d",
+        "label": "Диаметр окна",
+        "type": "int",
+        "default": 9,
+        "min": 3,
+        "max": 25,
+        "step": 2
+      },
+      {
+        "name": "sigma_color",
+        "label": "Сигма цвета",
+        "type": "float",
+        "default": 50.0,
+        "min": 5.0,
+        "max": 150.0,
+        "step": 5.0
+      },
+      {
+        "name": "sigma_space",
+        "label": "Сигма пространства",
+        "type": "float",
+        "default": 50.0,
+        "min": 5.0,
+        "max": 150.0,
+        "step": 5.0
+      }
+    ]
+  },
+  {
+    "key": "smooth_more",
+    "label": "Smooth more — лёгкое многократное сглаживание",
+    "group": "Сглаживание",
+    "params": [
+      {
+        "name": "passes",
+        "label": "Проходов",
+        "type": "int",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "box",
+    "label": "Box blur — блочное размытие",
+    "group": "Сглаживание",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "int",
+        "default": 3,
+        "min": 1,
+        "max": 40,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "median",
+    "label": "Медианный фильтр — убирает шум/пылинки",
+    "group": "Сглаживание",
+    "params": [
+      {
+        "name": "size",
+        "label": "Размер окна",
+        "type": "int",
+        "default": 3,
+        "min": 3,
+        "max": 15,
+        "step": 2
+      }
+    ]
+  },
+  {
+    "key": "auto_enhance",
+    "label": "Авто-улучшение — контраст + сочность + резкость",
+    "group": "Сглаживание",
+    "params": [
+      {
+        "name": "strength",
+        "label": "Сила",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.2,
+        "max": 3.0,
+        "step": 0.1
+      }
+    ]
+  },
+  {
+    "key": "unsharp",
+    "label": "Unsharp mask — контурная резкость",
+    "group": "Резкость",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "float",
+        "default": 2.0,
+        "min": 0.3,
+        "max": 20.0,
+        "step": 0.5
+      },
+      {
+        "name": "percent",
+        "label": "Сила, %",
+        "type": "int",
+        "default": 120,
+        "min": 10,
+        "max": 400,
+        "step": 10
+      },
+      {
+        "name": "threshold",
+        "label": "Порог",
+        "type": "int",
+        "default": 2,
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "sharpen",
+    "label": "Sharpen — резкость",
+    "group": "Резкость",
+    "params": []
+  },
+  {
+    "key": "detail",
+    "label": "Detail — подчеркнуть детали",
+    "group": "Резкость",
+    "params": []
+  },
+  {
+    "key": "brightness",
+    "label": "Яркость",
+    "group": "Цвет",
+    "params": [
+      {
+        "name": "factor",
+        "label": "Множитель",
+        "type": "float",
+        "default": 1.15,
+        "min": 0.2,
+        "max": 2.5,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "key": "contrast",
+    "label": "Контраст",
+    "group": "Цвет",
+    "params": [
+      {
+        "name": "factor",
+        "label": "Множитель",
+        "type": "float",
+        "default": 1.15,
+        "min": 0.2,
+        "max": 2.5,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "key": "saturation",
+    "label": "Насыщенность",
+    "group": "Цвет",
+    "params": [
+      {
+        "name": "factor",
+        "label": "Множитель",
+        "type": "float",
+        "default": 1.2,
+        "min": 0.0,
+        "max": 2.5,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "key": "sharpness",
+    "label": "Sharpness (ImageEnhance)",
+    "group": "Цвет",
+    "params": [
+      {
+        "name": "factor",
+        "label": "Множитель",
+        "type": "float",
+        "default": 1.4,
+        "min": 0.0,
+        "max": 3.0,
+        "step": 0.1
+      }
+    ]
+  },
+  {
+    "key": "autocontrast",
+    "label": "Автоконтраст",
+    "group": "Цвет",
+    "params": [
+      {
+        "name": "cutoff",
+        "label": "Отсечение, %",
+        "type": "int",
+        "default": 1,
+        "min": 0,
+        "max": 20,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "grayscale",
+    "label": "Чёрно-белое",
+    "group": "Цвет",
+    "params": []
+  },
+  {
+    "key": "sepia",
+    "label": "Сепия",
+    "group": "Цвет",
+    "params": []
+  },
+  {
+    "key": "invert",
+    "label": "Инвертировать цвета",
+    "group": "Цвет",
+    "params": []
+  },
+  {
+    "key": "posterize",
+    "label": "Постеризация — сократить оттенки",
+    "group": "Стилизация",
+    "params": [
+      {
+        "name": "bits",
+        "label": "Биты на канал (1=2 уровня, 2=4…)",
+        "type": "int",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "quantize",
+    "label": "Квантование палитры (пиксель-стиль)",
+    "group": "Стилизация",
+    "params": [
+      {
+        "name": "colors",
+        "label": "Цветов",
+        "type": "int",
+        "default": 12,
+        "min": 2,
+        "max": 128,
+        "step": 1
+      },
+      {
+        "name": "dither",
+        "label": "Дизеринг (Floyd–Steinberg)",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "key": "resize_smooth",
+    "label": "Масштабировать (ресайз)",
+    "group": "Размер",
+    "params": [
+      {
+        "name": "scale",
+        "label": "Множитель",
+        "type": "float",
+        "default": 2.0,
+        "min": 0.1,
+        "max": 8.0,
+        "step": 0.25
+      },
+      {
+        "name": "resample",
+        "label": "Фильтр",
+        "type": "choice",
+        "default": "LANCZOS",
+        "choices": [
+          "LANCZOS",
+          "BICUBIC",
+          "BILINEAR",
+          "BOX",
+          "HAMMING",
+          "NEAREST"
+        ]
+      }
+    ]
+  }
+]

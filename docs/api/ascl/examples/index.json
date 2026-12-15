@@ -1,0 +1,34 @@
+{
+  "examples": [
+    {
+      "name": "features.asc",
+      "code_url": "ascl/examples/features.asc",
+      "png_url": "ascl/examples/features.png",
+      "form": "standart"
+    },
+    {
+      "name": "gem.asc",
+      "code_url": "ascl/examples/gem.asc",
+      "png_url": "ascl/examples/gem.png",
+      "form": "custom"
+    },
+    {
+      "name": "heart.asc",
+      "code_url": "ascl/examples/heart.asc",
+      "png_url": "ascl/examples/heart.png",
+      "form": "standart"
+    },
+    {
+      "name": "roblox_noob.asc",
+      "code_url": "ascl/examples/roblox_noob.asc",
+      "png_url": "ascl/examples/roblox_noob.png",
+      "form": "standart"
+    },
+    {
+      "name": "spec_example.asc",
+      "code_url": "ascl/examples/spec_example.asc",
+      "png_url": "ascl/examples/spec_example.png",
+      "form": "standart"
+    }
+  ]
+}

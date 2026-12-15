@@ -1,0 +1,1138 @@
+{
+  "name": "NEPHRO STUDIO",
+  "codename": "Cortex",
+  "version": "1.0.0",
+  "time": "2026-12-15 15:17:15",
+  "modules": [
+    {
+      "route": "ascl",
+      "title": "ASCL-лаборатория",
+      "icon": "◈",
+      "desc": "Картинка ⇄ код: компилятор и декодер ASCL"
+    },
+    {
+      "route": "text",
+      "title": "Текст-лаборатория",
+      "icon": "✦",
+      "desc": "Цепь Маркова, промпт-кузница, текстовые операции"
+    },
+    {
+      "route": "image",
+      "title": "Сглаживание и фильтры",
+      "icon": "◐",
+      "desc": "Пиксель-арт → гладкая картинка, 20 фильтров, ASCII, палитра"
+    },
+    {
+      "route": "model",
+      "title": "3D-лаборатория",
+      "icon": "⬢",
+      "desc": "10 генераторов, экспорт OBJ/STL/PLY/GLTF, PNG-рендер"
+    },
+    {
+      "route": "neural",
+      "title": "Нейро-чат",
+      "icon": "✹",
+      "desc": "OpenAI-совместимый чат в браузере"
+    },
+    {
+      "route": "tools",
+      "title": "Кухня инструментов",
+      "icon": "⚙",
+      "desc": "Цвет, палитры, кодировки, JSON, хеши, пароли"
+    }
+  ],
+  "ascl": {
+    "examples": [
+      "features.asc",
+      "gem.asc",
+      "heart.asc",
+      "roblox_noob.asc",
+      "spec_example.asc"
+    ],
+    "formats": [
+      "bmp",
+      "gif",
+      "ico",
+      "jpeg",
+      "jpg",
+      "png",
+      "ppm",
+      "tga",
+      "webp"
+    ],
+    "styles": [
+      "ascl",
+      "hex",
+      "hash",
+      "rgb",
+      "compact",
+      "named"
+    ],
+    "resamples": [
+      "NEAREST",
+      "BOX",
+      "MEDIAN",
+      "LANCZOS"
+    ],
+    "prompt_url": "api/ascl/prompt.txt"
+  },
+  "text": {
+    "templates": [
+      {
+        "title": "Универсальный ассистент",
+        "hint": "База для любой задачи: роль, задача, рамки и формат."
+      },
+      {
+        "title": "Ревью кода",
+        "hint": "Строгое, но полезное код-ревью с приоритетами."
+      },
+      {
+        "title": "Объясни просто",
+        "hint": "Сложная тема — простыми словами и с аналогией."
+      },
+      {
+        "title": "Суммаризация текста",
+        "hint": "Краткое резюме с главным выводом."
+      },
+      {
+        "title": "ASCL-художник",
+        "hint": "Нейросеть рисует пиксель-арт текстом в формате ASCL."
+      },
+      {
+        "title": "3D-концепт",
+        "hint": "Техническое описание модели для процедурной генерации."
+      },
+      {
+        "title": "Промпт для картинки",
+        "hint": "Превращает идею в подробный промпт для генератора изображений."
+      },
+      {
+        "title": "Напиши тесты",
+        "hint": "Модульные тесты pytest с граничными случаями."
+      },
+      {
+        "title": "Переводчик-редактор",
+        "hint": "Перевод с сохранением смысла и шлифовка стиля."
+      }
+    ],
+    "operations": [
+      "upper",
+      "lower",
+      "title",
+      "sentence",
+      "alternating",
+      "snake",
+      "kebab",
+      "camel",
+      "pascal",
+      "slug",
+      "sort_lines",
+      "unique_lines",
+      "strip_lines",
+      "remove_empty_lines",
+      "number_lines",
+      "bullet_lines",
+      "trim_spaces",
+      "smart_quotes",
+      "strip_punct",
+      "ascii_quotes",
+      "reverse",
+      "rot13",
+      "wordfreq",
+      "stats",
+      "names",
+      "lorem",
+      "prompt"
+    ]
+  },
+  "image": {
+    "ops": [
+      {
+        "key": "gaussian",
+        "label": "Гауссово размытие — мягкое сглаживание",
+        "group": "Сглаживание",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "float",
+            "default": 2.0,
+            "min": 0.1,
+            "max": 60.0,
+            "step": 0.5
+          }
+        ]
+      },
+      {
+        "key": "bilateral",
+        "label": "Bilateral — сглаживание с сохранением краёв",
+        "group": "Сглаживание",
+        "params": [
+          {
+            "name": "d",
+            "label": "Диаметр окна",
+            "type": "int",
+            "default": 9,
+            "min": 3,
+            "max": 25,
+            "step": 2
+          },
+          {
+            "name": "sigma_color",
+            "label": "Сигма цвета",
+            "type": "float",
+            "default": 50.0,
+            "min": 5.0,
+            "max": 150.0,
+            "step": 5.0
+          },
+          {
+            "name": "sigma_space",
+            "label": "Сигма пространства",
+            "type": "float",
+            "default": 50.0,
+            "min": 5.0,
+            "max": 150.0,
+            "step": 5.0
+          }
+        ]
+      },
+      {
+        "key": "smooth_more",
+        "label": "Smooth more — лёгкое многократное сглаживание",
+        "group": "Сглаживание",
+        "params": [
+          {
+            "name": "passes",
+            "label": "Проходов",
+            "type": "int",
+            "default": 2,
+            "min": 1,
+            "max": 6,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "box",
+        "label": "Box blur — блочное размытие",
+        "group": "Сглаживание",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "int",
+            "default": 3,
+            "min": 1,
+            "max": 40,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "median",
+        "label": "Медианный фильтр — убирает шум/пылинки",
+        "group": "Сглаживание",
+        "params": [
+          {
+            "name": "size",
+            "label": "Размер окна",
+            "type": "int",
+            "default": 3,
+            "min": 3,
+            "max": 15,
+            "step": 2
+          }
+        ]
+      },
+      {
+        "key": "auto_enhance",
+        "label": "Авто-улучшение — контраст + сочность + резкость",
+        "group": "Сглаживание",
+        "params": [
+          {
+            "name": "strength",
+            "label": "Сила",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.2,
+            "max": 3.0,
+            "step": 0.1
+          }
+        ]
+      },
+      {
+        "key": "unsharp",
+        "label": "Unsharp mask — контурная резкость",
+        "group": "Резкость",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "float",
+            "default": 2.0,
+            "min": 0.3,
+            "max": 20.0,
+            "step": 0.5
+          },
+          {
+            "name": "percent",
+            "label": "Сила, %",
+            "type": "int",
+            "default": 120,
+            "min": 10,
+            "max": 400,
+            "step": 10
+          },
+          {
+            "name": "threshold",
+            "label": "Порог",
+            "type": "int",
+            "default": 2,
+            "min": 0,
+            "max": 30,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "sharpen",
+        "label": "Sharpen — резкость",
+        "group": "Резкость",
+        "params": []
+      },
+      {
+        "key": "detail",
+        "label": "Detail — подчеркнуть детали",
+        "group": "Резкость",
+        "params": []
+      },
+      {
+        "key": "brightness",
+        "label": "Яркость",
+        "group": "Цвет",
+        "params": [
+          {
+            "name": "factor",
+            "label": "Множитель",
+            "type": "float",
+            "default": 1.15,
+            "min": 0.2,
+            "max": 2.5,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "key": "contrast",
+        "label": "Контраст",
+        "group": "Цвет",
+        "params": [
+          {
+            "name": "factor",
+            "label": "Множитель",
+            "type": "float",
+            "default": 1.15,
+            "min": 0.2,
+            "max": 2.5,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "key": "saturation",
+        "label": "Насыщенность",
+        "group": "Цвет",
+        "params": [
+          {
+            "name": "factor",
+            "label": "Множитель",
+            "type": "float",
+            "default": 1.2,
+            "min": 0.0,
+            "max": 2.5,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "key": "sharpness",
+        "label": "Sharpness (ImageEnhance)",
+        "group": "Цвет",
+        "params": [
+          {
+            "name": "factor",
+            "label": "Множитель",
+            "type": "float",
+            "default": 1.4,
+            "min": 0.0,
+            "max": 3.0,
+            "step": 0.1
+          }
+        ]
+      },
+      {
+        "key": "autocontrast",
+        "label": "Автоконтраст",
+        "group": "Цвет",
+        "params": [
+          {
+            "name": "cutoff",
+            "label": "Отсечение, %",
+            "type": "int",
+            "default": 1,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "grayscale",
+        "label": "Чёрно-белое",
+        "group": "Цвет",
+        "params": []
+      },
+      {
+        "key": "sepia",
+        "label": "Сепия",
+        "group": "Цвет",
+        "params": []
+      },
+      {
+        "key": "invert",
+        "label": "Инвертировать цвета",
+        "group": "Цвет",
+        "params": []
+      },
+      {
+        "key": "posterize",
+        "label": "Постеризация — сократить оттенки",
+        "group": "Стилизация",
+        "params": [
+          {
+            "name": "bits",
+            "label": "Биты на канал (1=2 уровня, 2=4…)",
+            "type": "int",
+            "default": 2,
+            "min": 1,
+            "max": 6,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "quantize",
+        "label": "Квантование палитры (пиксель-стиль)",
+        "group": "Стилизация",
+        "params": [
+          {
+            "name": "colors",
+            "label": "Цветов",
+            "type": "int",
+            "default": 12,
+            "min": 2,
+            "max": 128,
+            "step": 1
+          },
+          {
+            "name": "dither",
+            "label": "Дизеринг (Floyd–Steinberg)",
+            "type": "bool",
+            "default": true
+          }
+        ]
+      },
+      {
+        "key": "resize_smooth",
+        "label": "Масштабировать (ресайз)",
+        "group": "Размер",
+        "params": [
+          {
+            "name": "scale",
+            "label": "Множитель",
+            "type": "float",
+            "default": 2.0,
+            "min": 0.1,
+            "max": 8.0,
+            "step": 0.25
+          },
+          {
+            "name": "resample",
+            "label": "Фильтр",
+            "type": "choice",
+            "default": "LANCZOS",
+            "choices": [
+              "LANCZOS",
+              "BICUBIC",
+              "BILINEAR",
+              "BOX",
+              "HAMMING",
+              "NEAREST"
+            ]
+          }
+        ]
+      }
+    ],
+    "demo_url": "api/image/demo.png"
+  },
+  "model": {
+    "generators": [
+      {
+        "key": "torus_knot",
+        "label": "Торический узел (переплетённая трубка)",
+        "desc": "Кривая (p, q), обёрнутая трубкой. Классическая форма (2, 3) похожа на сердечко из шнура.",
+        "params": [
+          {
+            "name": "p",
+            "label": "Обвитие p",
+            "type": "int",
+            "default": 2,
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          {
+            "name": "q",
+            "label": "Обвитие q",
+            "type": "int",
+            "default": 3,
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.6,
+            "max": 1.6,
+            "step": 0.05
+          },
+          {
+            "name": "tube",
+            "label": "Толщина трубки",
+            "type": "float",
+            "default": 0.28,
+            "min": 0.06,
+            "max": 0.5,
+            "step": 0.02
+          },
+          {
+            "name": "segs",
+            "label": "Сегментов вдоль",
+            "type": "int",
+            "default": 120,
+            "min": 32,
+            "max": 240,
+            "step": 8
+          },
+          {
+            "name": "sides",
+            "label": "Сторон трубки",
+            "type": "int",
+            "default": 8,
+            "min": 4,
+            "max": 16,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "icosphere",
+        "label": "Икосаэдр (Icosphere)",
+        "desc": "Максимально ровная сфера из треугольников: идеальна для игр и низкополигональных моделей.",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.05
+          },
+          {
+            "name": "subdivisions",
+            "label": "Подразбиений (0–4)",
+            "type": "int",
+            "default": 2,
+            "min": 0,
+            "max": 4,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "sphere",
+        "label": "Сфера (UV-сфера)",
+        "desc": "Классическая сфера из параллелей и меридианов.",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.05
+          },
+          {
+            "name": "segs",
+            "label": "Сегментов",
+            "type": "int",
+            "default": 32,
+            "min": 6,
+            "max": 72,
+            "step": 2
+          },
+          {
+            "name": "rings",
+            "label": "Колец",
+            "type": "int",
+            "default": 18,
+            "min": 4,
+            "max": 48,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "supershape",
+        "label": "Суперформа (звезда / капля / цветок)",
+        "desc": "Формула Гьелвига–Гранлунда: меняй m и n — и шар превращается в звезду, цветок или каплю.",
+        "params": [
+          {
+            "name": "m1",
+            "label": "m1 (лучи по долготе)",
+            "type": "int",
+            "default": 7,
+            "min": 1,
+            "max": 16,
+            "step": 1
+          },
+          {
+            "name": "m2",
+            "label": "m2 (лучи по широте)",
+            "type": "int",
+            "default": 7,
+            "min": 1,
+            "max": 16,
+            "step": 1
+          },
+          {
+            "name": "n1",
+            "label": "n1 (острота)",
+            "type": "float",
+            "default": 0.2,
+            "min": 0.1,
+            "max": 2.0,
+            "step": 0.05
+          },
+          {
+            "name": "n2",
+            "label": "n2",
+            "type": "float",
+            "default": 1.7,
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.1
+          },
+          {
+            "name": "n3",
+            "label": "n3",
+            "type": "float",
+            "default": 0.2,
+            "min": 0.1,
+            "max": 4.0,
+            "step": 0.05
+          },
+          {
+            "name": "segs",
+            "label": "Сегментов",
+            "type": "int",
+            "default": 44,
+            "min": 8,
+            "max": 80,
+            "step": 4
+          },
+          {
+            "name": "rings",
+            "label": "Колец",
+            "type": "int",
+            "default": 22,
+            "min": 6,
+            "max": 48,
+            "step": 2
+          }
+        ]
+      },
+      {
+        "key": "torus",
+        "label": "Тор (бублик)",
+        "desc": "Поверхность вращения окружности.",
+        "params": [
+          {
+            "name": "R",
+            "label": "Большой радиус",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.6,
+            "max": 1.6,
+            "step": 0.05
+          },
+          {
+            "name": "r",
+            "label": "Малый радиус",
+            "type": "float",
+            "default": 0.38,
+            "min": 0.1,
+            "max": 0.6,
+            "step": 0.02
+          },
+          {
+            "name": "seg_major",
+            "label": "Сегментов кольца",
+            "type": "int",
+            "default": 36,
+            "min": 8,
+            "max": 72,
+            "step": 2
+          },
+          {
+            "name": "seg_minor",
+            "label": "Сегментов трубки",
+            "type": "int",
+            "default": 16,
+            "min": 6,
+            "max": 32,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "cube",
+        "label": "Куб",
+        "desc": "Шесть квадратных граней. Основа воксельных и блочных моделей.",
+        "params": [
+          {
+            "name": "size",
+            "label": "Ребро",
+            "type": "float",
+            "default": 1.4,
+            "min": 0.5,
+            "max": 3.0,
+            "step": 0.1
+          }
+        ]
+      },
+      {
+        "key": "cylinder",
+        "label": "Цилиндр",
+        "desc": "Тело вращения с крышками.",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус",
+            "type": "float",
+            "default": 0.65,
+            "min": 0.2,
+            "max": 1.5,
+            "step": 0.05
+          },
+          {
+            "name": "height",
+            "label": "Высота",
+            "type": "float",
+            "default": 1.7,
+            "min": 0.3,
+            "max": 3.0,
+            "step": 0.1
+          },
+          {
+            "name": "segs",
+            "label": "Сегментов",
+            "type": "int",
+            "default": 28,
+            "min": 6,
+            "max": 64,
+            "step": 2
+          }
+        ]
+      },
+      {
+        "key": "cone",
+        "label": "Конус",
+        "desc": "Остроконечная форма с круглым основанием.",
+        "params": [
+          {
+            "name": "radius",
+            "label": "Радиус основания",
+            "type": "float",
+            "default": 0.75,
+            "min": 0.2,
+            "max": 1.5,
+            "step": 0.05
+          },
+          {
+            "name": "height",
+            "label": "Высота",
+            "type": "float",
+            "default": 1.7,
+            "min": 0.3,
+            "max": 3.0,
+            "step": 0.1
+          },
+          {
+            "name": "segs",
+            "label": "Сегментов",
+            "type": "int",
+            "default": 28,
+            "min": 6,
+            "max": 64,
+            "step": 2
+          }
+        ]
+      },
+      {
+        "key": "terrain",
+        "label": "Ландшафт (фрактальный шум)",
+        "desc": "Горы и долины из многослойного value-шума. Меняй seed — получай новый мир.",
+        "params": [
+          {
+            "name": "res",
+            "label": "Сетка (res)",
+            "type": "int",
+            "default": 40,
+            "min": 8,
+            "max": 72,
+            "step": 2
+          },
+          {
+            "name": "size",
+            "label": "Размер",
+            "type": "float",
+            "default": 2.4,
+            "min": 1.0,
+            "max": 4.0,
+            "step": 0.1
+          },
+          {
+            "name": "height",
+            "label": "Высота гор",
+            "type": "float",
+            "default": 0.7,
+            "min": 0.05,
+            "max": 2.0,
+            "step": 0.05
+          },
+          {
+            "name": "seed",
+            "label": "Seed",
+            "type": "int",
+            "default": 7,
+            "min": 0,
+            "max": 99999,
+            "step": 1
+          },
+          {
+            "name": "octaves",
+            "label": "Октав",
+            "type": "int",
+            "default": 4,
+            "min": 1,
+            "max": 6,
+            "step": 1
+          },
+          {
+            "name": "roughness",
+            "label": "Шероховатость",
+            "type": "float",
+            "default": 0.5,
+            "min": 0.2,
+            "max": 0.85,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "key": "relief",
+        "label": "Рельеф из картинки",
+        "desc": "Яркость картинки становится высотой. Можно выбрать свою картинку или взять демо-пейзаж.",
+        "params": [
+          {
+            "name": "resolution",
+            "label": "Разрешение сетки",
+            "type": "int",
+            "default": 56,
+            "min": 8,
+            "max": 128,
+            "step": 4
+          },
+          {
+            "name": "height",
+            "label": "Высота рельефа",
+            "type": "float",
+            "default": 0.9,
+            "min": 0.1,
+            "max": 2.5,
+            "step": 0.05
+          },
+          {
+            "name": "invert",
+            "label": "Инвертировать высоты",
+            "type": "bool",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "export_formats": [
+      "obj",
+      "stl",
+      "ply",
+      "gltf",
+      "png"
+    ]
+  },
+  "tools": [
+    "color",
+    "harmony",
+    "contrast",
+    "palette",
+    "base64",
+    "url",
+    "hash",
+    "json",
+    "password",
+    "uuid",
+    "names",
+    "number"
+  ],
+  "llm": {
+    "presets": [
+      "Ollama (локально)",
+      "LM Studio (локально)",
+      "OpenAI",
+      "OpenRouter",
+      "Groq",
+      "DeepSeek",
+      "Gemini (OpenAI-совместимость)",
+      "Свой сервер"
+    ],
+    "default_provider": "Ollama (локально)"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "static": true,
+      "desc": "статус и версия"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog",
+      "static": true,
+      "desc": "каталог всех модулей: фильтры, генераторы, шаблоны, пресеты, примеры"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ascl/prompt",
+      "static": true,
+      "desc": "ASCL-промпт для нейросети (text/plain)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ascl/examples",
+      "static": true,
+      "desc": "список встроенных примеров"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ascl/examples/{name}.asc",
+      "static": true,
+      "desc": "код примера"
+    },
+    {
+      "method": "GET",
+      "path": "/api/image/ops",
+      "static": true,
+      "desc": "список фильтров и их параметров"
+    },
+    {
+      "method": "GET",
+      "path": "/api/image/demo",
+      "static": true,
+      "desc": "демо-картинка «Закат над морем» (PNG)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/model/generators",
+      "static": true,
+      "desc": "3D-генераторы и параметры"
+    },
+    {
+      "method": "GET",
+      "path": "/api/text/templates",
+      "static": true,
+      "desc": "шаблоны промптов"
+    },
+    {
+      "method": "GET",
+      "path": "/api/samples/",
+      "static": true,
+      "desc": "готовые 3D-сэмплы: PNG-рендеры, GLTF, OBJ"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ascl/compile",
+      "static": false,
+      "desc": "ASCL-код → PNG/картинка (raw body или JSON {code})"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ascl/decode",
+      "static": false,
+      "desc": "картинка → .asc (raw image body или JSON {image})"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ascl/validate",
+      "static": false,
+      "desc": "проверка ASCL-кода"
+    },
+    {
+      "method": "POST",
+      "path": "/api/text/generate",
+      "static": false,
+      "desc": "текст цепью Маркова"
+    },
+    {
+      "method": "POST",
+      "path": "/api/text/prompt",
+      "static": false,
+      "desc": "сборка промпта из шаблона/полей"
+    },
+    {
+      "method": "POST",
+      "path": "/api/text/transform?op=snake",
+      "static": false,
+      "desc": "текстовая операция"
+    },
+    {
+      "method": "POST",
+      "path": "/api/text/stats",
+      "static": false,
+      "desc": "статистика текста"
+    },
+    {
+      "method": "GET",
+      "path": "/api/text/names",
+      "static": false,
+      "desc": "случайные имена"
+    },
+    {
+      "method": "GET",
+      "path": "/api/text/lorem",
+      "static": false,
+      "desc": "lorem ipsum"
+    },
+    {
+      "method": "POST",
+      "path": "/api/image/smooth",
+      "static": false,
+      "desc": "сгладить пиксель-арт → PNG"
+    },
+    {
+      "method": "POST",
+      "path": "/api/image/filter?op=gaussian&radius=2",
+      "static": false,
+      "desc": "применить фильтр → PNG"
+    },
+    {
+      "method": "POST",
+      "path": "/api/image/ascii?width=80",
+      "static": false,
+      "desc": "ASCII-арт"
+    },
+    {
+      "method": "POST",
+      "path": "/api/image/palette?colors=8",
+      "static": false,
+      "desc": "палитра из картинки"
+    },
+    {
+      "method": "POST",
+      "path": "/api/model/make?generator=torus_knot&format=gltf",
+      "static": false,
+      "desc": "создать 3D-модель (obj/stl/ply/gltf/png)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/model/render?generator=terrain&seed=42",
+      "static": false,
+      "desc": "PNG-рендер модели"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tool/color?value=%238b5cf6&scheme=triadic",
+      "static": false,
+      "desc": "цвет, гармония, контраст"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tool/base64/encode|decode",
+      "static": false,
+      "desc": "Base64"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tool/url/encode|decode",
+      "static": false,
+      "desc": "URL-кодирование"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tool/hash?algo=sha256",
+      "static": false,
+      "desc": "MD5/SHA1/SHA256/SHA512"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tool/json/format|minify|validate",
+      "static": false,
+      "desc": "JSON"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tool/password?length=20&count=5",
+      "static": false,
+      "desc": "пароли"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tool/uuid?count=5",
+      "static": false,
+      "desc": "UUID v4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tool/names?count=12",
+      "static": false,
+      "desc": "имена"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tool/number?value=0xFF",
+      "static": false,
+      "desc": "системы счисления"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "static": false,
+      "desc": "запрос к OpenAI-совместимой нейросети (JSON)"
+    }
+  ]
+}

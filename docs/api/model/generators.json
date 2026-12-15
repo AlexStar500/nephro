@@ -1,0 +1,411 @@
+[
+  {
+    "key": "torus_knot",
+    "label": "Торический узел (переплетённая трубка)",
+    "desc": "Кривая (p, q), обёрнутая трубкой. Классическая форма (2, 3) похожа на сердечко из шнура.",
+    "params": [
+      {
+        "name": "p",
+        "label": "Обвитие p",
+        "type": "int",
+        "default": 2,
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "q",
+        "label": "Обвитие q",
+        "type": "int",
+        "default": 3,
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05
+      },
+      {
+        "name": "tube",
+        "label": "Толщина трубки",
+        "type": "float",
+        "default": 0.28,
+        "min": 0.06,
+        "max": 0.5,
+        "step": 0.02
+      },
+      {
+        "name": "segs",
+        "label": "Сегментов вдоль",
+        "type": "int",
+        "default": 120,
+        "min": 32,
+        "max": 240,
+        "step": 8
+      },
+      {
+        "name": "sides",
+        "label": "Сторон трубки",
+        "type": "int",
+        "default": 8,
+        "min": 4,
+        "max": 16,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "icosphere",
+    "label": "Икосаэдр (Icosphere)",
+    "desc": "Максимально ровная сфера из треугольников: идеальна для игр и низкополигональных моделей.",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "subdivisions",
+        "label": "Подразбиений (0–4)",
+        "type": "int",
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "sphere",
+    "label": "Сфера (UV-сфера)",
+    "desc": "Классическая сфера из параллелей и меридианов.",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "segs",
+        "label": "Сегментов",
+        "type": "int",
+        "default": 32,
+        "min": 6,
+        "max": 72,
+        "step": 2
+      },
+      {
+        "name": "rings",
+        "label": "Колец",
+        "type": "int",
+        "default": 18,
+        "min": 4,
+        "max": 48,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "supershape",
+    "label": "Суперформа (звезда / капля / цветок)",
+    "desc": "Формула Гьелвига–Гранлунда: меняй m и n — и шар превращается в звезду, цветок или каплю.",
+    "params": [
+      {
+        "name": "m1",
+        "label": "m1 (лучи по долготе)",
+        "type": "int",
+        "default": 7,
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "name": "m2",
+        "label": "m2 (лучи по широте)",
+        "type": "int",
+        "default": 7,
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "name": "n1",
+        "label": "n1 (острота)",
+        "type": "float",
+        "default": 0.2,
+        "min": 0.1,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "n2",
+        "label": "n2",
+        "type": "float",
+        "default": 1.7,
+        "min": 0.1,
+        "max": 4.0,
+        "step": 0.1
+      },
+      {
+        "name": "n3",
+        "label": "n3",
+        "type": "float",
+        "default": 0.2,
+        "min": 0.1,
+        "max": 4.0,
+        "step": 0.05
+      },
+      {
+        "name": "segs",
+        "label": "Сегментов",
+        "type": "int",
+        "default": 44,
+        "min": 8,
+        "max": 80,
+        "step": 4
+      },
+      {
+        "name": "rings",
+        "label": "Колец",
+        "type": "int",
+        "default": 22,
+        "min": 6,
+        "max": 48,
+        "step": 2
+      }
+    ]
+  },
+  {
+    "key": "torus",
+    "label": "Тор (бублик)",
+    "desc": "Поверхность вращения окружности.",
+    "params": [
+      {
+        "name": "R",
+        "label": "Большой радиус",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05
+      },
+      {
+        "name": "r",
+        "label": "Малый радиус",
+        "type": "float",
+        "default": 0.38,
+        "min": 0.1,
+        "max": 0.6,
+        "step": 0.02
+      },
+      {
+        "name": "seg_major",
+        "label": "Сегментов кольца",
+        "type": "int",
+        "default": 36,
+        "min": 8,
+        "max": 72,
+        "step": 2
+      },
+      {
+        "name": "seg_minor",
+        "label": "Сегментов трубки",
+        "type": "int",
+        "default": 16,
+        "min": 6,
+        "max": 32,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "key": "cube",
+    "label": "Куб",
+    "desc": "Шесть квадратных граней. Основа воксельных и блочных моделей.",
+    "params": [
+      {
+        "name": "size",
+        "label": "Ребро",
+        "type": "float",
+        "default": 1.4,
+        "min": 0.5,
+        "max": 3.0,
+        "step": 0.1
+      }
+    ]
+  },
+  {
+    "key": "cylinder",
+    "label": "Цилиндр",
+    "desc": "Тело вращения с крышками.",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус",
+        "type": "float",
+        "default": 0.65,
+        "min": 0.2,
+        "max": 1.5,
+        "step": 0.05
+      },
+      {
+        "name": "height",
+        "label": "Высота",
+        "type": "float",
+        "default": 1.7,
+        "min": 0.3,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "segs",
+        "label": "Сегментов",
+        "type": "int",
+        "default": 28,
+        "min": 6,
+        "max": 64,
+        "step": 2
+      }
+    ]
+  },
+  {
+    "key": "cone",
+    "label": "Конус",
+    "desc": "Остроконечная форма с круглым основанием.",
+    "params": [
+      {
+        "name": "radius",
+        "label": "Радиус основания",
+        "type": "float",
+        "default": 0.75,
+        "min": 0.2,
+        "max": 1.5,
+        "step": 0.05
+      },
+      {
+        "name": "height",
+        "label": "Высота",
+        "type": "float",
+        "default": 1.7,
+        "min": 0.3,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "segs",
+        "label": "Сегментов",
+        "type": "int",
+        "default": 28,
+        "min": 6,
+        "max": 64,
+        "step": 2
+      }
+    ]
+  },
+  {
+    "key": "terrain",
+    "label": "Ландшафт (фрактальный шум)",
+    "desc": "Горы и долины из многослойного value-шума. Меняй seed — получай новый мир.",
+    "params": [
+      {
+        "name": "res",
+        "label": "Сетка (res)",
+        "type": "int",
+        "default": 40,
+        "min": 8,
+        "max": 72,
+        "step": 2
+      },
+      {
+        "name": "size",
+        "label": "Размер",
+        "type": "float",
+        "default": 2.4,
+        "min": 1.0,
+        "max": 4.0,
+        "step": 0.1
+      },
+      {
+        "name": "height",
+        "label": "Высота гор",
+        "type": "float",
+        "default": 0.7,
+        "min": 0.05,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "seed",
+        "label": "Seed",
+        "type": "int",
+        "default": 7,
+        "min": 0,
+        "max": 99999,
+        "step": 1
+      },
+      {
+        "name": "octaves",
+        "label": "Октав",
+        "type": "int",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "roughness",
+        "label": "Шероховатость",
+        "type": "float",
+        "default": 0.5,
+        "min": 0.2,
+        "max": 0.85,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "key": "relief",
+    "label": "Рельеф из картинки",
+    "desc": "Яркость картинки становится высотой. Можно выбрать свою картинку или взять демо-пейзаж.",
+    "params": [
+      {
+        "name": "resolution",
+        "label": "Разрешение сетки",
+        "type": "int",
+        "default": 56,
+        "min": 8,
+        "max": 128,
+        "step": 4
+      },
+      {
+        "name": "height",
+        "label": "Высота рельефа",
+        "type": "float",
+        "default": 0.9,
+        "min": 0.1,
+        "max": 2.5,
+        "step": 0.05
+      },
+      {
+        "name": "invert",
+        "label": "Инвертировать высоты",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  }
+]

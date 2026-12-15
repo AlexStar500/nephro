@@ -1,0 +1,119 @@
+{
+  "groups": [
+    {
+      "title": "Регистр",
+      "ops": [
+        {
+          "op": "upper",
+          "label": "ВЕРХНИЙ РЕГИСТР"
+        },
+        {
+          "op": "lower",
+          "label": "нижний регистр"
+        },
+        {
+          "op": "title",
+          "label": "Каждое Слово"
+        },
+        {
+          "op": "sentence",
+          "label": "Как в предложении"
+        },
+        {
+          "op": "alternating",
+          "label": "ЧеРеДоВаНиЕ"
+        }
+      ]
+    },
+    {
+      "title": "Имена и код",
+      "ops": [
+        {
+          "op": "snake",
+          "label": "snake_case"
+        },
+        {
+          "op": "kebab",
+          "label": "kebab-case"
+        },
+        {
+          "op": "camel",
+          "label": "camelCase"
+        },
+        {
+          "op": "pascal",
+          "label": "PascalCase"
+        },
+        {
+          "op": "slug",
+          "label": "slug / транслит"
+        }
+      ]
+    },
+    {
+      "title": "Строки",
+      "ops": [
+        {
+          "op": "sort_lines",
+          "label": "Сортировать"
+        },
+        {
+          "op": "unique_lines",
+          "label": "Уникальные"
+        },
+        {
+          "op": "strip_lines",
+          "label": "Обрезать пробелы"
+        },
+        {
+          "op": "remove_empty_lines",
+          "label": "Убрать пустые"
+        },
+        {
+          "op": "number_lines",
+          "label": "Нумеровать"
+        },
+        {
+          "op": "bullet_lines",
+          "label": "Список •"
+        }
+      ]
+    },
+    {
+      "title": "Чистка и прочее",
+      "ops": [
+        {
+          "op": "trim_spaces",
+          "label": "Лишние пробелы"
+        },
+        {
+          "op": "smart_quotes",
+          "label": "Умные кавычки"
+        },
+        {
+          "op": "strip_punct",
+          "label": "Убрать пунктуацию"
+        },
+        {
+          "op": "ascii_quotes",
+          "label": "Прямые кавычки"
+        },
+        {
+          "op": "reverse",
+          "label": "Задом наперёд"
+        },
+        {
+          "op": "rot13",
+          "label": "ROT13"
+        }
+      ]
+    }
+  ],
+  "special": [
+    "wordfreq",
+    "stats",
+    "names",
+    "lorem",
+    "prompt"
+  ]
+}

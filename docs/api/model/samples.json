@@ -1,0 +1,82 @@
+{
+  "samples": [
+    {
+      "generator": "torus_knot",
+      "png": "samples/torus_knot.png",
+      "stats": {
+        "vertices": 960,
+        "faces": 960,
+        "triangles": 1920
+      }
+    },
+    {
+      "generator": "supershape",
+      "png": "samples/supershape.png",
+      "stats": {
+        "vertices": 926,
+        "faces": 968,
+        "triangles": 1848
+      }
+    },
+    {
+      "generator": "terrain",
+      "png": "samples/terrain.png",
+      "stats": {
+        "vertices": 1681,
+        "faces": 1600,
+        "triangles": 3200
+      }
+    },
+    {
+      "generator": "relief",
+      "png": "samples/relief.png",
+      "stats": {
+        "vertices": 4225,
+        "faces": 4096,
+        "triangles": 8192
+      }
+    }
+  ],
+  "files": [
+    {
+      "name": "relief.png",
+      "url": "samples/relief.png",
+      "bytes": 176976
+    },
+    {
+      "name": "supershape.png",
+      "url": "samples/supershape.png",
+      "bytes": 52463
+    },
+    {
+      "name": "terrain.ply",
+      "url": "samples/terrain.ply",
+      "bytes": 110395
+    },
+    {
+      "name": "terrain.png",
+      "url": "samples/terrain.png",
+      "bytes": 181206
+    },
+    {
+      "name": "terrain.stl",
+      "url": "samples/terrain.stl",
+      "bytes": 160084
+    },
+    {
+      "name": "torus_knot.gltf",
+      "url": "samples/torus_knot.gltf",
+      "bytes": 47097
+    },
+    {
+      "name": "torus_knot.obj",
+      "url": "samples/torus_knot.obj",
+      "bytes": 46303
+    },
+    {
+      "name": "torus_knot.png",
+      "url": "samples/torus_knot.png",
+      "bytes": 112989
+    }
+  ]
+}

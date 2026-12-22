@@ -5,13 +5,16 @@
   const UI = NS.UI, h = UI.h;
 
   const NAV = [
-    { route: 'home', icon: '⌂', label: 'Главная', title: 'Главная', sub: 'ASCL, текст, изображения, 3D и API' },
+    { route: 'home', icon: '⌂', label: 'Главная', title: 'Главная', sub: 'ASCL, текст, изображения, 3D, перевод и утилиты' },
     { route: 'ascl', icon: '◈', label: 'ASCL', title: 'ASCL', sub: 'Компилятор и декодер: картинка ⇄ код' },
     { route: 'text', icon: '✦', label: 'Текст', title: 'Текст', sub: 'Генератор текста, шаблоны промптов, операции' },
     { route: 'image', icon: '◐', label: 'Изображения', title: 'Изображения', sub: 'Сглаживание пиксель-арта, фильтры, палитра, ASCII' },
     { route: 'model', icon: '⬢', label: '3D', title: '3D', sub: 'Процедурные модели, экспорт OBJ / STL / PLY / GLTF' },
     { route: 'neural', icon: '✹', label: 'Нейросеть', title: 'Чат с нейросетью', sub: 'OpenAI-совместимый API, потоковый ответ' },
-    { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, хеши, пароли' },
+    { route: 'passwords', icon: '⚿', label: 'Пароли', title: 'Пароли', sub: 'Проверка надёжности, генератор и проверка утечек' },
+    { route: 'gradients', icon: '◩', label: 'Градиенты', title: 'Градиенты', sub: 'CSS-градиенты и экспорт в PNG' },
+    { route: 'translate', icon: '⇄', label: 'Перевод', title: 'Перевод', sub: 'Перевод текста на 20 языков' },
+    { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR' },
     { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'статические файлы для curl' }
   ];
   const ROUTES = {};
@@ -26,8 +29,7 @@
     try { saved = JSON.parse(localStorage.getItem(LLM_KEY) || 'null'); } catch (e) { saved = null; }
     if (!saved || typeof saved !== 'object') return NS.LLM.normalizeConfig({});
     const known = saved.provider && NS.LLM.PRESETS[saved.provider];
-    const local = /localhost|127\.0\.0\.1/i.test(String(saved.baseUrl || '')) || /Ollama|LM Studio|Свой сервер/i.test(String(saved.provider || ''));
-    if (!known || local) {
+    if (!known || !/^https:\/\//i.test(String(saved.baseUrl || ''))) {
       // старые настройки с локальным сервером больше не используются — переходим на сервис по умолчанию
       const cfg = NS.LLM.normalizeConfig(Object.assign({}, NS.LLM.defaultConfig(), { systemPrompt: saved.systemPrompt || '' }));
       try { localStorage.setItem(LLM_KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ }
@@ -114,9 +116,16 @@
       { title: '3D: экспорт GLTF', hint: '', run: () => action('model', 'export', 'gltf') },
       { title: 'Чат: ASCL-промпт в системный', hint: '', run: () => action('neural', 'asclPrompt') },
       { title: 'Чат: проверить связь', hint: '', run: () => action('neural', 'testConnection') },
+      { title: 'Пароли: сгенерировать фразу-пароль', hint: '', run: () => action('passwords', 'genPassphrase') },
+      { title: 'Пароли: сгенерировать 5 паролей', hint: '', run: () => action('passwords', 'genPasswords') },
+      { title: 'Градиенты: случайный градиент', hint: '', run: () => action('gradients', 'randomGradient') },
+      { title: 'Градиенты: скачать PNG', hint: '', run: () => action('gradients', 'downloadGradient') },
+      { title: 'Перевод: открыть переводчик', hint: '', run: () => action('translate', 'translate') },
       { title: 'Утилиты: случайный цвет', hint: '', run: () => action('tools', 'randomColor') },
       { title: 'Утилиты: сгенерировать пароли', hint: '', run: () => action('tools', 'genPasswords') },
       { title: 'Утилиты: 12 случайных имён', hint: '', run: () => action('tools', 'genNames') },
+      { title: 'Утилиты: случайные числа', hint: '', run: () => action('tools', 'randomNumbers') },
+      { title: 'Утилиты: QR-код', hint: '', run: () => action('tools', 'openQr') },
       { title: 'Справка', hint: 'F1', run: openHelp }
     );
     return list;
@@ -192,7 +201,7 @@
         h('td', { style: { padding: '6px 10px 6px 0', whiteSpace: 'nowrap', verticalAlign: 'top' } }, h('span', { class: 'kbd' }, k)),
         h('td', { style: { padding: '6px 0', color: 'var(--text-soft)' } }, v)))));
     const body = h('div', { class: 'md' },
-      h('p', {}, 'Nephro Studio работает в браузере: данные не отправляются на сервер, кроме запросов к нейросети из раздела «Нейросеть».'),
+      h('p', {}, 'Nephro Studio работает в браузере: данные не отправляются на сервер, кроме запросов к нейросети, переводчику, проверке утечек и QR-сервису.'),
       h('h3', {}, 'Горячие клавиши'), table,
       h('h3', { style: { marginTop: '16px' } }, 'Разделы'),
       h('ul', {},
@@ -201,7 +210,10 @@
         h('li', {}, h('b', {}, 'Изображения'), ' — сглаживание пиксель-арта, фильтры, палитра, ASCII.'),
         h('li', {}, h('b', {}, '3D'), ' — генераторы форм, экспорт OBJ / STL / PLY / GLTF, PNG-рендер.'),
         h('li', {}, h('b', {}, 'Нейросеть'), ' — чат с OpenAI-совместимым API.'),
-        h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, пароли, UUID, числа.'),
+        h('li', {}, h('b', {}, 'Пароли'), ' — проверка надёжности, генератор, фразы-пароли, проверка утечек.'),
+        h('li', {}, h('b', {}, 'Градиенты'), ' — CSS-градиенты, пресеты, экспорт PNG.'),
+        h('li', {}, h('b', {}, 'Перевод'), ' — перевод текста на 20 языков.'),
+        h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, случайное, даты, единицы, JWT, URL, QR.'),
         h('li', {}, h('b', {}, 'API'), ' — статические файлы для curl.')));
     UI.openModal({
       title: 'Справка', body, actions: [

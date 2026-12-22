@@ -1,7 +1,7 @@
 {
   "name": "NEPHRO STUDIO",
   "version": "1.0.0",
-  "time": "2026-12-22 21:39:08",
+  "time": "2026-12-22 22:19:59",
   "modules": [
     {
       "route": "ascl",
@@ -29,9 +29,24 @@
       "desc": "Чат с OpenAI-совместимым API"
     },
     {
+      "route": "passwords",
+      "title": "Пароли",
+      "desc": "Проверка надёжности и утечек, генератор паролей и фраз-паролей"
+    },
+    {
+      "route": "gradients",
+      "title": "Градиенты",
+      "desc": "CSS-градиенты, пресеты, экспорт PNG"
+    },
+    {
+      "route": "translate",
+      "title": "Перевод",
+      "desc": "Перевод текста на 20 языков"
+    },
+    {
       "route": "tools",
       "title": "Утилиты",
-      "desc": "Цвет, палитры, кодировки, JSON, хеши, пароли"
+      "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR"
     }
   ],
   "ascl": {
@@ -896,13 +911,52 @@
     "palette",
     "base64",
     "url",
+    "hex",
+    "binary",
     "hash",
     "json",
     "password",
+    "password_check",
+    "pwned_check",
+    "passphrase",
     "uuid",
     "names",
-    "number"
+    "number",
+    "random_numbers",
+    "dice",
+    "shuffle",
+    "pick",
+    "date",
+    "date_diff",
+    "units",
+    "jwt",
+    "url_parse",
+    "qr"
   ],
+  "gradients": {
+    "types": [
+      "linear",
+      "radial",
+      "conic"
+    ],
+    "presets": [
+      "Закат",
+      "Океан",
+      "Неон",
+      "Лес",
+      "Лаванда",
+      "Огонь",
+      "Радуга",
+      "Сияние"
+    ]
+  },
+  "translate": {
+    "languages": 20,
+    "providers": [
+      "Google Translate (gtx)",
+      "MyMemory"
+    ]
+  },
   "llm": {
     "presets": [
       "OpenRouter",

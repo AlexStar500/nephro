@@ -3,11 +3,11 @@
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-for (const f of ['tools.js', 'palette.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
+for (const f of ['tools.js', 'palette.js', 'extras.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
   require(path.join(ROOT, 'docs', 'js', f));
 }
 const N = globalThis.Nephro;
-const { Tools, Palette, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
+const { Tools, Palette, Extras, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
 
 let passed = 0, failed = 0;
 function check(name, cond, extra) {
@@ -225,6 +225,80 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   try { await LLM.chat({ baseUrl: 'https://example.invalid/v1', model: 'x' }, [{ role: 'user', content: 'hi' }]); } catch (e) { errNet = e.message; }
   check('LLM: сетевая ошибка → понятное сообщение без локальных сервисов', errNet.includes('CORS') && errNet.includes('Не удалось подключиться') && !/Ollama|LM Studio|localhost/i.test(errNet));
   globalThis.fetch = origFetch;
+
+  // ================= Extras: пароли, градиенты, перевод, конвертеры =================
+  const weak = Extras.analyzePassword('123456');
+  check('Extras: слабый пароль — низкая оценка и предупреждения', weak.score <= 1 && weak.common && weak.warnings.length >= 2, JSON.stringify(weak));
+  const strongPw = Extras.analyzePassword('kX9!mQ2#vL7@zR4$');
+  check('Extras: крепкий пароль — высокая оценка и энтропия', strongPw.score >= 3 && strongPw.entropy >= 80 && strongPw.warnings.length === 0, JSON.stringify(strongPw));
+  check('Extras: пустой пароль', Extras.analyzePassword('').score === 0 && Extras.analyzePassword('').warnings.length > 0);
+  const ph = Extras.generatePassphrase(6, '-', true);
+  check('Extras: фраза-пароль из 6 слов + число', ph.text.split('-').length === 7 && ph.entropy > 50 && /^[А-Я]/.test(ph.text), ph.text);
+  const sha1pw = (await Tools.hashText('password', 'sha1')).toUpperCase();
+  const keepFetch = globalThis.fetch;
+  let leakUrl = '';
+  globalThis.fetch = async (url) => { leakUrl = String(url); return { ok: true, text: async () => `AAAA:1\r\n${sha1pw.slice(5)}:42\r\nBBBB:3` }; };
+  const leakCount = await Extras.pwnedCount('password');
+  check('Extras: проверка утечек по k-anonymity', leakCount === 42 && leakUrl === 'https://api.pwnedpasswords.com/range/' + sha1pw.slice(0, 5), leakUrl);
+  globalThis.fetch = keepFetch;
+
+  const lin = Extras.gradientCss({ type: 'linear', angle: 90, stops: [{ color: '#000000', pos: 0 }, { color: '#FFFFFF', pos: 100 }] });
+  check('Extras: CSS linear-gradient', lin === 'linear-gradient(90deg, #000000 0%, #FFFFFF 100%)', lin);
+  check('Extras: radial/conic и сортировка точек',
+    Extras.gradientCss({ type: 'radial', stops: [{ color: '#FFF', pos: 100 }, { color: '#000', pos: 0 }] }).startsWith('radial-gradient(circle at 50% 50%, #000 0%, #FFF 100%)') &&
+    Extras.gradientCss({ type: 'conic', angle: 45, stops: [{ color: '#000', pos: 0 }, { color: '#FFF', pos: 100 }] }).startsWith('conic-gradient(from 45deg'));
+  const rg = Extras.randomGradient();
+  check('Extras: случайный градиент', rg.stops.length === 3 && rg.stops.every(s => /^#[0-9A-F]{6}$/.test(s.color)) && ['linear', 'radial'].includes(rg.type));
+  const mid = Extras.colorAt([{ color: '#000000', pos: 0 }, { color: '#FFFFFF', pos: 100 }], 0.5);
+  check('Extras: цвет в середине градиента', Math.abs(mid[0] - 128) <= 1 && mid[0] === mid[1] && mid[1] === mid[2], JSON.stringify(mid));
+
+  const gt = Extras.googleTranslateUrl('Привет', 'ru', 'en');
+  check('Extras: URL переводчика', gt.includes('translate.googleapis.com/translate_a/single') && gt.includes('sl=ru') && gt.includes('tl=en') && Extras.myMemoryUrl('Привет', 'auto', 'en').includes('langpair=ru%7Cen'));
+  const gparsed = Extras.parseGoogleTranslate([[['Hello ', 'Привет', null, null, 10], ['world', 'мир', null, null, 10]], null, 'ru']);
+  check('Extras: разбор ответа Google Translate', gparsed.text === 'Hello world' && gparsed.detected === 'ru');
+  check('Extras: разбор ответа MyMemory', Extras.parseMyMemory({ responseData: { translatedText: 'Hi' } }).text === 'Hi');
+  check('Extras: нарезка длинного текста для перевода', Extras.splitForTranslate('a'.repeat(3500), 1500).length === 3);
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('translate.googleapis.com')) return { ok: true, text: async () => JSON.stringify([[['Hello world', 'Привет мир', null, null, 10]], null, 'ru']) };
+    throw new Error('unexpected');
+  };
+  const tr = await Extras.translateText('Привет мир', 'auto', 'en');
+  check('Extras: перевод через Google (mock)', tr.text === 'Hello world' && tr.detected === 'ru' && tr.provider === 'google');
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('translate.googleapis.com')) return { ok: false, status: 503, text: async () => 'err' };
+    return { ok: true, text: async () => JSON.stringify({ responseData: { translatedText: 'Hello fallback' } }) };
+  };
+  const tr2 = await Extras.translateText('Привет', 'ru', 'en');
+  check('Extras: запасной MyMemory при сбое Google (mock)', tr2.text === 'Hello fallback' && tr2.provider === 'mymemory');
+  globalThis.fetch = keepFetch;
+
+  const dt = Extras.parseDateTimeInput('1766400000');
+  check('Extras: timestamp → дата', dt.getTime() === 1766400000 * 1000 && Extras.dateInfo(dt).unixSec === 1766400000);
+  const dt2 = Extras.parseDateTimeInput('22.12.2026 18:30');
+  check('Extras: дата из строки', dt2.getFullYear() === 2026 && dt2.getMonth() === 11 && dt2.getDate() === 22 && dt2.getHours() === 18 && dt2.getMinutes() === 30);
+  check('Extras: разница дат', Extras.dateDiffInfo(new Date(0), new Date(90061000)).text === '1 дн. 1 ч. 1 мин. 1 с.');
+  check('Extras: единицы длины', Math.abs(Extras.convertUnits('length', 1, 'km', 'm') - 1000) < 1e-9 && Math.abs(Extras.convertUnits('length', 1, 'in', 'cm') - 2.54) < 1e-9);
+  check('Extras: температура', Math.abs(Extras.convertUnits('temperature', 100, 'C', 'F') - 212) < 1e-9 && Math.abs(Extras.convertUnits('temperature', 0, 'C', 'K') - 273.15) < 1e-9);
+  check('Extras: формат чисел', Extras.formatNumber(1234.5678, 2).replace(/\s/g, ' ') === '1 234,57');
+  const rnums = Extras.randomNumbers(10, 1, 10, true);
+  check('Extras: уникальные случайные числа', rnums.length === 10 && new Set(rnums).size === 10 && rnums.every(n => n >= 1 && n <= 10));
+  check('Extras: ошибка диапазона случайных чисел', threw(() => Extras.randomNumbers(11, 1, 10, true), /Уникальных/));
+  const dice = Extras.rollDice(5, 6);
+  check('Extras: кубики', dice.length === 5 && dice.every(n => n >= 1 && n <= 6));
+  const shuf = Extras.shuffleArray([1, 2, 3, 4, 5]);
+  check('Extras: перемешивание — перестановка', shuf.length === 5 && new Set(shuf).size === 5 && [1, 2, 3, 4, 5].every(x => shuf.includes(x)));
+  const picked = Extras.pickFromList(['a', 'b', 'c'], 2, true);
+  check('Extras: выбор из списка', picked.length === 2 && new Set(picked).size === 2 && picked.every(x => ['a', 'b', 'c'].includes(x)));
+  const sampleJwt = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+  const jw = Extras.decodeJwt(sampleJwt);
+  check('Extras: JWT декодирован', jw.header.alg === 'HS256' && jw.payload.name === 'John Doe' && jw.issuedAt.startsWith('2018-01-18') && jw.hasSignature);
+  const expTok = 'eyJhbGciOiJub25lIn0.' + Buffer.from(JSON.stringify({ exp: 1 })).toString('base64url') + '.';
+  check('Extras: JWT срок истёк', Extras.decodeJwt(expTok).expired === true);
+  check('Extras: HEX и двоичный туда-обратно', Extras.hexToText(Extras.textToHex('Привет 🚀')) === 'Привет 🚀' && Extras.binaryToText(Extras.textToBinary('Привет')) === 'Привет');
+  const uinfo = Extras.parseUrlInfo('https://example.com:8443/path/x?a=1&b=two#frag');
+  check('Extras: разбор URL', uinfo.protocol === 'https' && uinfo.hostname === 'example.com' && uinfo.port === '8443' && uinfo.pathname === '/path/x' && uinfo.hash === '#frag' && uinfo.params.length === 2 && uinfo.params[1][1] === 'two');
+  const qr = Extras.qrUrl('a b', 300);
+  check('Extras: QR URL', qr.startsWith('https://api.qrserver.com/v1/create-qr-code/?size=300x300') && qr.includes('a%20b'));
 
   console.log(`\nИтого: ${passed} пройдено, ${failed} провалено`);
   process.exit(failed ? 1 : 0);

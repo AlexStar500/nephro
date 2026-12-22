@@ -5,7 +5,8 @@
   const UI = NS.UI, h = UI.h;
 
   const NAV = [
-    { route: 'home', icon: '⌂', label: 'Главная', title: 'Главная', sub: 'ASCL, текст, изображения, 3D, перевод и утилиты' },
+    { route: 'home', icon: '⌂', label: 'Главная', title: 'Главная', sub: 'ASCL, текст, изображения, 3D, поиск и утилиты' },
+    { route: 'search', icon: '🔍', label: 'Поиск', title: 'Поиск по сайту', sub: 'Разделы, инструменты, примеры, шаблоны, команды и API' },
     { route: 'ascl', icon: '◈', label: 'ASCL', title: 'ASCL', sub: 'Компилятор и декодер: картинка ⇄ код' },
     { route: 'text', icon: '✦', label: 'Текст', title: 'Текст', sub: 'Генератор текста, шаблоны промптов, операции' },
     { route: 'image', icon: '◐', label: 'Изображения', title: 'Изображения', sub: 'Сглаживание пиксель-арта, фильтры, палитра, ASCII' },
@@ -14,7 +15,9 @@
     { route: 'passwords', icon: '⚿', label: 'Пароли', title: 'Пароли', sub: 'Проверка надёжности, генератор и проверка утечек' },
     { route: 'gradients', icon: '◩', label: 'Градиенты', title: 'Градиенты', sub: 'CSS-градиенты и экспорт в PNG' },
     { route: 'translate', icon: '⇄', label: 'Перевод', title: 'Перевод', sub: 'Перевод текста на 90+ языков' },
-    { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR' },
+    { route: 'calculator', icon: '∑', label: 'Калькулятор', title: 'Калькулятор', sub: 'Выражения, функции, проценты и история вычислений' },
+    { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR, шифры, таймер, блокнот' },
+    { route: 'versions', icon: '◷', label: 'Версии', title: 'История версий', sub: 'Что нового в 1.1.0 и 1.0.0' },
     { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'статические файлы для curl' }
   ];
   const ROUTES = {};
@@ -101,6 +104,9 @@
   function commands() {
     const list = NAV.map(n => ({ title: 'Перейти: ' + n.title, hint: '', run: () => navigate(n.route) }));
     list.push(
+      { title: 'Поиск по сайту', hint: '/', run: () => navigate('search') },
+      { title: 'Калькулятор: открыть', hint: '', run: () => navigate('calculator') },
+      { title: 'История версий', hint: '', run: () => navigate('versions') },
       { title: 'ASCL: пример heart.asc', hint: '', run: () => action('ascl', 'loadExample', 'heart.asc') },
       { title: 'ASCL: пример roblox_noob.asc', hint: '', run: () => action('ascl', 'loadExample', 'roblox_noob.asc') },
       { title: 'ASCL: промпт для нейросети', hint: '', run: () => action('ascl', 'showPrompt') },
@@ -126,6 +132,9 @@
       { title: 'Утилиты: 12 случайных имён', hint: '', run: () => action('tools', 'genNames') },
       { title: 'Утилиты: случайные числа', hint: '', run: () => action('tools', 'randomNumbers') },
       { title: 'Утилиты: QR-код', hint: '', run: () => action('tools', 'openQr') },
+      { title: 'Утилиты: шифры и коды', hint: '', run: () => action('tools', 'toolsTab', 'ciphers') },
+      { title: 'Утилиты: таймер', hint: '', run: () => action('tools', 'toolsTab', 'timer') },
+      { title: 'Утилиты: блокнот', hint: '', run: () => action('tools', 'toolsTab', 'notes') },
       { title: 'Справка', hint: 'F1', run: openHelp }
     );
     return list;
@@ -194,6 +203,7 @@
   function openHelp() {
     const hot = [
       ['Ctrl+K', 'Палитра команд'],
+      ['/', 'Поиск по сайту'],
       ['F1', 'Справка'],
       ['Esc', 'Закрыть окно или палитру'],
       ['Ctrl+Enter / F5 в ASCL', 'Пересобрать превью из кода'],
@@ -209,6 +219,7 @@
       h('h3', {}, 'Горячие клавиши'), table,
       h('h3', { style: { marginTop: '16px' } }, 'Разделы'),
       h('ul', {},
+        h('li', {}, h('b', {}, 'Поиск'), ' — поиск по разделам, инструментам, примерам ASCL, шаблонам, командам и API (строка вверху или клавиша /).'),
         h('li', {}, h('b', {}, 'ASCL'), ' — компилятор и декодер ASCL, примеры, промпт для LLM.'),
         h('li', {}, h('b', {}, 'Текст'), ' — цепь Маркова, шаблоны промптов, операции.'),
         h('li', {}, h('b', {}, 'Изображения'), ' — сглаживание пиксель-арта, фильтры, палитра, ASCII.'),
@@ -217,8 +228,10 @@
         h('li', {}, h('b', {}, 'Пароли'), ' — проверка надёжности, генератор, фразы-пароли, проверка утечек.'),
         h('li', {}, h('b', {}, 'Градиенты'), ' — CSS-градиенты, пресеты, экспорт PNG.'),
         h('li', {}, h('b', {}, 'Перевод'), ' — перевод текста на 90+ языков.'),
+        h('li', {}, h('b', {}, 'Калькулятор'), ' — выражения, функции, проценты, факториал и история.'),
         h('li', {}, h('b', {}, 'Язык интерфейса'), ' — переключатель RU / EN / PL в верхней панели.'),
-        h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, случайное, даты, единицы, JWT, URL, QR.'),
+        h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, случайное, даты, единицы, JWT, URL, QR, шифры, таймер, блокнот.'),
+        h('li', {}, h('b', {}, 'Версии'), ' — история изменений.'),
         h('li', {}, h('b', {}, 'API'), ' — статические файлы для curl.')));
     UI.openModal({
       title: 'Справка', body, actions: [
@@ -239,13 +252,27 @@
     }
   }
 
-  const App = { current: '', getLLMConfig, saveLLMConfig, updateLLMStatus, navigate, action, openPalette, openHelp };
+  const App = { current: '', NAV, commands, getLLMConfig, saveLLMConfig, updateLLMStatus, navigate, action, openPalette, openHelp };
   NS.App = App;
 
   function boot() {
     buildNav();
     document.getElementById('paletteBtn').addEventListener('click', openPalette);
     document.getElementById('paletteBtn').addEventListener('mousedown', (e) => e.preventDefault());
+    const gs = document.getElementById('globalSearch');
+    if (gs) {
+      gs.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = gs.value.trim();
+          const target = '#/search' + (q ? '?q=' + encodeURIComponent(q) : '');
+          if (location.hash === target) render('search');
+          else location.hash = target;
+        } else if (e.key === 'Escape') {
+          gs.value = ''; gs.blur();
+        }
+      });
+    }
     window.addEventListener('hashchange', () => {
       const r = (location.hash.replace(/^#\/?/, '').split('?')[0] || 'home');
       App.current = ROUTES[r] ? r : 'home';
@@ -254,6 +281,15 @@
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); return; }
       if (e.key === 'F1') { e.preventDefault(); openHelp(); return; }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const t = e.target;
+        const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !(t && t.isContentEditable)) {
+          const inp = document.getElementById('globalSearch');
+          if (inp) { e.preventDefault(); inp.focus(); inp.select(); }
+          return;
+        }
+      }
       if (e.key === 'Escape') {
         if (window.__nephroClosePalette && window.__nephroClosePalette()) return;
         const rootEl = document.getElementById('modalRoot');

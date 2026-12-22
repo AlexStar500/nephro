@@ -42,7 +42,15 @@
       'Состоит из повторов': 'Consists of repeated characters',
       'строчные': 'lowercase', 'заглавные': 'uppercase', 'цифры': 'digits', 'символы': 'symbols',
       'в': 'to', 'и': 'and',
-      'Закат': 'Sunset', 'Океан': 'Ocean', 'Неон': 'Neon', 'Лес': 'Forest', 'Лаванда': 'Lavender', 'Огонь': 'Fire', 'Радуга': 'Rainbow', 'Сияние': 'Glow'
+      'Закат': 'Sunset', 'Океан': 'Ocean', 'Неон': 'Neon', 'Лес': 'Forest', 'Лаванда': 'Lavender', 'Огонь': 'Fire', 'Радуга': 'Rainbow', 'Сияние': 'Glow',
+      'Найдено': 'Found', 'Раздел': 'Section', 'Инструмент': 'Tool', 'Пример ASCL': 'ASCL example', 'Шаблон': 'Template',
+      'Команда': 'Command', 'Версия': 'Version', 'Команда палитры': 'Palette command', 'текущая версия': 'current version',
+      'Очистить блокнот?': 'Clear the notepad?', 'Загружено из браузера': 'Loaded from browser',
+      'Блокнот': 'Notepad', 'блокнот': 'notepad', 'таймер': 'timer', 'Таймер обратного отсчёта': 'Countdown timer', 'Экранировать': 'Escape HTML', 'Раскодировать': 'Unescape HTML',
+      'Зашифровать': 'Encrypt', 'Расшифровать': 'Decrypt', 'В Морзе': 'To Morse', 'Из Морзе': 'From Morse',
+      'Число → римское': 'Number → Roman', 'Римское → число': 'Roman → number',
+      'Введите запрос — поиск идёт по разделам, инструментам, примерам ASCL, шаблонам промптов, командам и API.': 'Enter a query — search covers sections, tools, ASCL examples, prompt templates, commands and API.',
+      'Ничего не найдено. Попробуйте другой запрос.': 'Nothing found. Try another query.'
     },
     pl: {
       'Главная': 'Główna', 'Нейросеть': 'Czat AI', 'Справка': 'Pomoc', 'Команды': 'Polecenia',
@@ -80,7 +88,15 @@
       'января': 'stycznia', 'февраля': 'lutego', 'марта': 'marca', 'апреля': 'kwietnia', 'мая': 'maja', 'июня': 'czerwca',
       'июля': 'lipca', 'августа': 'sierpnia', 'сентября': 'września', 'октября': 'października', 'ноября': 'listopada', 'декабря': 'grudnia',
       'воскресенье': 'niedziela', 'понедельник': 'poniedziałek', 'вторник': 'wtorek', 'среда': 'środa', 'четверг': 'czwartek', 'пятница': 'piątek', 'суббота': 'sobota',
-      'Закат': 'Zachód słońca', 'Океан': 'Ocean', 'Неон': 'Neon', 'Лес': 'Las', 'Лаванда': 'Lawenda', 'Огонь': 'Ogień', 'Радуга': 'Tęcza', 'Сияние': 'Poświata'
+      'Закат': 'Zachód słońca', 'Океан': 'Ocean', 'Неон': 'Neon', 'Лес': 'Las', 'Лаванда': 'Lawenda', 'Огонь': 'Ogień', 'Радуга': 'Tęcza', 'Сияние': 'Poświata',
+      'Найдено': 'Znaleziono', 'Раздел': 'Sekcja', 'Инструмент': 'Narzędzie', 'Пример ASCL': 'Przykład ASCL', 'Шаблон': 'Szablon',
+      'Команда': 'Polecenie', 'Версия': 'Wersja', 'Команда палитры': 'Polecenie palety', 'текущая версия': 'bieżąca wersja',
+      'Очистить блокнот?': 'Wyczyścić notatnik?', 'Загружено из браузера': 'Załadowano z przeglądarki',
+      'Блокнот': 'Notatnik', 'блокнот': 'notatnik', 'таймер': 'timer', 'Таймер обратного отсчёта': 'Timer odliczania', 'Экранировать': 'Escapuj HTML', 'Раскодировать': 'Odkoduj HTML',
+      'Зашифровать': 'Zaszyfruj', 'Расшифровать': 'Odszyfruj', 'В Морзе': 'Na Morse’a', 'Из Морзе': 'Z Morse’a',
+      'Число → римское': 'Liczba → rzymska', 'Римское → число': 'Rzymska → liczba',
+      'Введите запрос — поиск идёт по разделам, инструментам, примерам ASCL, шаблонам промптов, командам и API.': 'Wpisz zapytanie — szukamy w sekcjach, narzędziach, przykładach ASCL, szablonach promptów, poleceniach i API.',
+      'Ничего не найдено. Попробуйте другой запрос.': 'Nic nie znaleziono. Spróbuj innego zapytania.'
     }
   };
 
@@ -307,7 +323,16 @@
     { src: '^· (.+?) ✓, для мелкого мало$', ru: '· {0} ✓, для мелкого мало', en: '· {0} ✓, too low for small text', pl: '· {0} ✓, za mało dla małego tekstu' },
     { src: '^· ✕ плохо читается — увеличь контраст$', ru: '· ✕ плохо читается — увеличь контраст', en: '· ✕ poor readability — increase contrast', pl: '· ✕ słaba czytelność — zwiększ kontrast' },
     { src: '^Порог WCAG AA — 4\\.5 : 1, AAA — 7 : 1\\.$', ru: 'Порог WCAG AA — 4.5 : 1, AAA — 7 : 1.',
-      en: 'WCAG AA threshold — 4.5 : 1, AAA — 7 : 1.', pl: 'Próg WCAG AA — 4.5 : 1, AAA — 7 : 1.' }
+      en: 'WCAG AA threshold — 4.5 : 1, AAA — 7 : 1.', pl: 'Próg WCAG AA — 4.5 : 1, AAA — 7 : 1.' },
+    { src: '^Символов: (\\d+) · слов: (\\d+) · строк: (\\d+)$', ru: 'Символов: {0} · слов: {1} · строк: {2}',
+      en: 'Characters: {0} · words: {1} · lines: {2}', pl: 'Znaki: {0} · słowa: {1} · wiersze: {2}' },
+    { src: '^Сохранено в (.+)$', ru: 'Сохранено в {0}', en: 'Saved at {0}', pl: 'Zapisano o {0}' },
+    { src: '^Круг (\\d+)$', ru: 'Круг {0}', en: 'Lap {0}', pl: 'Okrążenie {0}' },
+    { src: '^Клавиша: (.+)$', ru: 'Клавиша: {0}', en: 'Key: {0}', pl: 'Klawisz: {0}' },
+    { src: '^Символов: (.+?) · слов: (.+?) · уникальных: (.+?) · предложений: (.+?) · абзацев: (.+?) · строк: (.+?) · чтение: (.+?) · ~токенов: (.+)$',
+      ru: 'Символов: {0} · слов: {1} · уникальных: {2} · предложений: {3} · абзацев: {4} · строк: {5} · чтение: {6} · ~токенов: {7}',
+      en: 'Characters: {0} · words: {1} · unique: {2} · sentences: {3} · paragraphs: {4} · lines: {5} · reading: {6} · ~tokens: {7}',
+      pl: 'Znaki: {0} · słowa: {1} · unikalne: {2} · zdania: {3} · akapity: {4} · wiersze: {5} · czytanie: {6} · ~tokeny: {7}' }
   ].map(p => { try { return { re: new RegExp(p.src), ru: p.ru, en: p.en, pl: p.pl }; } catch (e) { return null; } }).filter(Boolean);
   patterns.unshift(...EXTRA_PATTERNS);
   const patternOverrideByRu = PATTERN_OVERRIDES;

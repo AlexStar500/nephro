@@ -210,6 +210,15 @@
     NS.ViewActions.generate = () => { if (activeTab !== 'gen') selectTab('gen'); generate(); };
     NS.ViewActions.fillBuiltinCorpus = () => { if (activeTab !== 'gen') selectTab('gen'); fillBuiltinCorpus(); };
     NS.ViewActions.tab = (key) => selectTab(key);
+    NS.ViewActions.template = (idx) => {
+      if (activeTab !== 'prompt') selectTab('prompt');
+      setTimeout(() => {
+        if (!tplSelect) return;
+        const tpls = T.templates();
+        const n = Math.max(0, Math.min(tpls.length - 1, parseInt(idx, 10) || 0));
+        tplSelect.value = String(n); templateChanged();
+      }, 0);
+    };
     selectTab('gen');
     UI.setStatus('Готово', '');
   };

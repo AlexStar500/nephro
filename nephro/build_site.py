@@ -34,6 +34,7 @@ def _api_endpoints() -> list:
     """Статические файлы, доступные на сайте по GET."""
     return [
         {"method": "GET", "path": "/api/health.json", "desc": "статус и версия"},
+        {"method": "GET", "path": "/api/changelog.json", "desc": "история версий"},
         {"method": "GET", "path": "/api/catalog.json", "desc": "каталог: разделы, фильтры, генераторы, шаблоны, примеры"},
         {"method": "GET", "path": "/api/ascl/prompt.txt", "desc": "ASCL-промпт для нейросети (text/plain; есть prompt.json)"},
         {"method": "GET", "path": "/api/ascl/examples/index.json", "desc": "список встроенных примеров ASCL"},
@@ -54,6 +55,7 @@ def make_catalog(now: str = None) -> dict:
     """Каталог всех возможностей — общий для /api/catalog на сервере и в статике."""
     from . import APP_NAME, __version__
     from . import ascl as A
+    from .changelog import VERSIONS
     from .engines import imglab, llm, mesh3d, textgen
 
     now = now or datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -61,7 +63,9 @@ def make_catalog(now: str = None) -> dict:
         "name": APP_NAME, "version": __version__, "time": now,
         "copyright": "(c) R.b.o. 2026", "license": "Apache-2.0",
         "site_languages": ["ru", "en", "pl"],
+        "changelog": VERSIONS,
         "modules": [
+            {"route": "search", "title": "Поиск", "desc": "Поиск по разделам, инструментам, примерам и API"},
             {"route": "ascl", "title": "ASCL", "desc": "Компилятор и декодер: картинка ⇄ код"},
             {"route": "text", "title": "Текст", "desc": "Цепь Маркова, шаблоны промптов, операции"},
             {"route": "image", "title": "Изображения", "desc": "Сглаживание пиксель-арта, 20 фильтров, ASCII, палитра"},
@@ -69,8 +73,10 @@ def make_catalog(now: str = None) -> dict:
             {"route": "neural", "title": "Нейросеть", "desc": "Чат с OpenAI-совместимым API"},
             {"route": "passwords", "title": "Пароли", "desc": "Проверка надёжности и утечек, генератор паролей и фраз-паролей"},
             {"route": "gradients", "title": "Градиенты", "desc": "CSS-градиенты, пресеты, экспорт PNG"},
-            {"route": "translate", "title": "Перевод", "desc": "Перевод текста на 20 языков"},
-            {"route": "tools", "title": "Утилиты", "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR"},
+            {"route": "translate", "title": "Перевод", "desc": "Перевод текста на 90+ языков"},
+            {"route": "calculator", "title": "Калькулятор", "desc": "Выражения, функции, история вычислений"},
+            {"route": "tools", "title": "Утилиты", "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR, шифры, таймер, блокнот"},
+            {"route": "versions", "title": "История версий", "desc": "Что нового в версиях 1.1.0 и 1.0.0"},
         ],
         "ascl": {
             "examples": sorted(A.list_examples()),
@@ -94,9 +100,10 @@ def make_catalog(now: str = None) -> dict:
                            for k, v in mesh3d.GENERATORS.items()],
             "export_formats": ["obj", "stl", "ply", "gltf", "png"],
         },
-        "tools": ["color", "harmony", "contrast", "palette", "base64", "url", "hex", "binary", "hash", "json",
+        "tools": ["search", "color", "harmony", "contrast", "palette", "base64", "url", "hex", "binary", "hash", "json",
                   "password", "password_check", "pwned_check", "passphrase", "uuid", "names", "number",
-                  "random_numbers", "dice", "shuffle", "pick", "date", "date_diff", "units", "jwt", "url_parse", "qr"],
+                  "random_numbers", "dice", "shuffle", "pick", "date", "date_diff", "units", "jwt", "url_parse", "qr",
+                  "caesar", "rot13", "morse", "roman", "html_entities", "calculator", "timer", "stopwatch", "notes", "versions"],
         "gradients": {"types": ["linear", "radial", "conic"], "presets": ["Закат", "Океан", "Неон", "Лес", "Лаванда", "Огонь", "Радуга", "Сияние"]},
         "translate": {"languages": 90, "providers": ["Google Translate (gtx)", "MyMemory"]},
         "llm": {"presets": ["OpenRouter", "OpenAI", "Groq", "DeepSeek", "Gemini (OpenAI-совместимость)"], "default_provider": "OpenRouter"},
@@ -108,6 +115,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
     from . import APP_NAME, __version__
     from PIL import Image
     from . import ascl as A
+    from .changelog import VERSIONS
     from .engines import imglab, llm, mesh3d, palette, textgen, tools
 
     docs = os.path.join(root, "docs")
@@ -127,6 +135,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
         "examples": examples,
         "templates": textgen.PROMPT_TEMPLATES,
         "instruct": instruct,
+        "changelog": VERSIONS,
     }
     js = "(function(root){root.Nephro=root.Nephro||{};root.Nephro.DATA=" + \
          json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";})(typeof window!=='undefined'?window:globalThis);\n"
@@ -143,6 +152,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
 
     catalog = make_catalog(now)
     _write_json(os.path.join(api, "catalog.json"), catalog)
+    _write_json(os.path.join(api, "changelog.json"), {"versions": VERSIONS})
     _write_json(os.path.join(api, "index.json"), {"ok": True, "files": _api_endpoints(), "site": "https://nephro.rb-o.ru/"})
 
     # ---------- ASCL ----------
@@ -222,6 +232,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
         "Базовый адрес файлов: https://nephro.rb-o.ru/api/\n\n"
         "Все ресурсы статические и доступны обычным GET-запросом (CORS: *):\n"
         "  curl https://nephro.rb-o.ru/api/health.json\n"
+        "  curl https://nephro.rb-o.ru/api/changelog.json\n"
         "  curl https://nephro.rb-o.ru/api/catalog.json\n"
         "  curl https://nephro.rb-o.ru/api/ascl/prompt.txt\n"
         "  curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc\n"

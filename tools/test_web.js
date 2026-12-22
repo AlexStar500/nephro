@@ -3,11 +3,11 @@
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-for (const f of ['tools.js', 'palette.js', 'extras.js', 'i18n_data.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
+for (const f of ['tools.js', 'palette.js', 'extras.js', 'calc.js', 'i18n_data.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
   require(path.join(ROOT, 'docs', 'js', f));
 }
 const N = globalThis.Nephro;
-const { Tools, Palette, Extras, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
+const { Tools, Palette, Extras, Calc, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
 
 let passed = 0, failed = 0;
 function check(name, cond, extra) {
@@ -299,6 +299,17 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   check('Extras: разбор URL', uinfo.protocol === 'https' && uinfo.hostname === 'example.com' && uinfo.port === '8443' && uinfo.pathname === '/path/x' && uinfo.hash === '#frag' && uinfo.params.length === 2 && uinfo.params[1][1] === 'two');
   const qr = Extras.qrUrl('a b', 300);
   check('Extras: QR URL', qr.startsWith('https://api.qrserver.com/v1/create-qr-code/?size=300x300') && qr.includes('a%20b'));
+  check('Extras: Цезарь и ROT13', Extras.caesar(Extras.caesar('Привет, World! 123', 7), -7) === 'Привет, World! 123' && Extras.caesar('Abc', 1) === 'Bcd' && Extras.rot13('Hello') === 'Uryyb' && Extras.rot13(Extras.rot13('Hello')) === 'Hello');
+  check('Extras: азбука Морзе', Extras.morseEncode('SOS', 'lat') === '... --- ...' && Extras.morseDecode('... --- ...', 'lat') === 'SOS' && Extras.morseDecode(Extras.morseEncode('привет', 'cyr'), 'cyr') === 'ПРИВЕТ');
+  check('Extras: римские числа', Extras.romanEncode(2026) === 'MMXXVI' && Extras.romanDecode('MMXXVI') === 2026 && Extras.romanDecode('MCMXCIV') === 1994 && threw(() => Extras.romanEncode(4000), /1 до 3999/) && threw(() => Extras.romanDecode('IIII'), /Некорректная/));
+  check('Extras: HTML-сущности', Extras.htmlEscape('<a href="x">&\'') === '&lt;a href=&quot;x&quot;&gt;&amp;&#39;' && Extras.htmlUnescape('&lt;b&gt; &amp; &#39;x&#39;') === "<b> & 'x'");
+  check('Calc: приоритет операций и скобки', Calc.evaluate('2 + 3 * 4') === 14 && Calc.evaluate('(2 + 3) * 4') === 20);
+  check('Calc: степень и унарный минус', Calc.evaluate('2^3^2') === 512 && Calc.evaluate('-2^2') === -4 && Calc.evaluate('2 + -3') === -1);
+  check('Calc: функции, проценты, факториал', Math.abs(Calc.evaluate('sin(30)') - 0.5) < 1e-9 && Calc.evaluate('50%') === 0.5 && Calc.evaluate('5!') === 120 && Calc.evaluate('sqrt(16) + pi') > 7.14);
+  check('Calc: неявное умножение и mod', Calc.evaluate('2pi') > 6.28 && Calc.evaluate('10 mod 3') === 1 && Calc.evaluate('2(3+4)') === 14);
+  check('Calc: ошибки выражений', threw(() => Calc.evaluate('1/0'), /Деление на ноль/) && threw(() => Calc.evaluate('abc'), /Неизвестная/) && threw(() => Calc.evaluate(''), /Введите/));
+  check('Calc: форматирование результата', Calc.format(2) === '2' && Calc.format(1 / 3) === '0.333333333333' && Calc.format(1e20) === '1e+20');
+  check('Версия 1.1.0 и история версий', DATA.version === '1.1.0' && Array.isArray(DATA.changelog) && DATA.changelog[0].version === '1.1.0' && DATA.changelog.some(v => v.version === '1.0.0'));
   check('Extras: 90+ языков перевода, включая польский', Extras.TRANSLATE_LANGS.length >= 90 && Extras.TRANSLATE_LANGS.some(([c]) => c === 'pl') && Extras.TRANSLATE_LANGS.some(([c]) => c === 'zh-CN'));
   check('i18n: словари EN/PL и шаблоны загружены', Object.keys(I18N_DATA.en).length >= 1700 && Object.keys(I18N_DATA.pl).length >= 1700 && I18N_DATA.patterns.length >= 70);
   check('i18n: ключевые строки переведены', I18N_DATA.en['Пароли'] === 'Passwords' && I18N_DATA.pl['Пароли'] === 'Hasła' && I18N_DATA.en['Статические файлы'] === 'Static files' && I18N_DATA.pl['Статические файлы'] === 'Pliki statyczne');

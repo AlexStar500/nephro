@@ -8,6 +8,11 @@
     },
     {
       "method": "GET",
+      "path": "/api/changelog.json",
+      "desc": "история версий"
+    },
+    {
+      "method": "GET",
       "path": "/api/catalog.json",
       "desc": "каталог: разделы, фильтры, генераторы, шаблоны, примеры"
     },

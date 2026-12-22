@@ -6,6 +6,7 @@ NEPHRO STUDIO — API
 
 Все ресурсы статические и доступны обычным GET-запросом (CORS: *):
   curl https://nephro.rb-o.ru/api/health.json
+  curl https://nephro.rb-o.ru/api/changelog.json
   curl https://nephro.rb-o.ru/api/catalog.json
   curl https://nephro.rb-o.ru/api/ascl/prompt.txt
   curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc

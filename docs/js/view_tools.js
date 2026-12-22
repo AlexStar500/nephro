@@ -6,11 +6,14 @@
 
   NS.Views.tools = function (mount) {
     let activeTab = 'color';
+    let tabCleanup = null;
     const tabContent = h('div', {});
     const tabs = [['color', 'Цвет'], ['text', 'Кодировки и JSON'], ['gen', 'Генератор'], ['random', 'Случайное'],
-      ['dates', 'Даты и время'], ['units', 'Единицы'], ['jwt', 'JWT и URL'], ['qr', 'QR-код']];
+      ['dates', 'Даты и время'], ['units', 'Единицы'], ['jwt', 'JWT и URL'], ['qr', 'QR-код'],
+      ['ciphers', 'Шифры и коды'], ['timer', 'Таймер'], ['notes', 'Блокнот']];
     const tabBar = h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: 'tab', dataset: { tab: k }, onclick: () => select(k) }, l)));
     function select(k) {
+      if (tabCleanup) { try { tabCleanup(); } catch (e) { /* ignore */ } tabCleanup = null; }
       activeTab = k;
       UI.$$('.tab', tabBar).forEach(b => b.classList.toggle('active', b.dataset.tab === k));
       UI.clear(tabContent);
@@ -21,8 +24,12 @@
       else if (k === 'dates') tabContent.appendChild(buildDates());
       else if (k === 'units') tabContent.appendChild(buildUnits());
       else if (k === 'jwt') tabContent.appendChild(buildJwtUrl());
-      else tabContent.appendChild(buildQr());
+      else if (k === 'qr') tabContent.appendChild(buildQr());
+      else if (k === 'ciphers') tabContent.appendChild(buildCiphers());
+      else if (k === 'timer') tabContent.appendChild(buildTimer());
+      else tabContent.appendChild(buildNotes());
     }
+    UI.onCleanup(() => { if (tabCleanup) { try { tabCleanup(); } catch (e) { /* ignore */ } tabCleanup = null; } });
 
     // ====================================================================== //
     //  Цвет
@@ -642,6 +649,283 @@
       return qrCard;
     }
 
+    // ====================================================================== //
+    //  Шифры и коды
+    // ====================================================================== //
+    function buildCiphers() {
+      const caesarIn = h('textarea', { class: 'editor', placeholder: 'Текст для шифра Цезаря…', style: { height: '120px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      const caesarOut = h('textarea', { class: 'editor', readOnly: true, style: { height: '120px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      const shiftRange = h('input', { type: 'range', min: 0, max: 32, value: 3 });
+      const shiftLbl = h('span', { class: 'mono small', style: { minWidth: '28px', textAlign: 'right' } }, '3');
+      shiftRange.addEventListener('input', () => { shiftLbl.textContent = shiftRange.value; });
+      function runCaesar(dir) {
+        try {
+          caesarOut.value = E.caesar(caesarIn.value, dir < 0 ? -Number(shiftRange.value) : Number(shiftRange.value));
+          UI.setStatus(dir < 0 ? 'Текст расшифрован шифром Цезаря' : 'Текст зашифрован шифром Цезаря', 'good');
+        } catch (e) { UI.toast(e.message, 'err'); }
+      }
+      function runRot13() { caesarOut.value = E.rot13(caesarIn.value); UI.setStatus('ROT13 применён', 'good'); }
+      const caesarCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'Шифр Цезаря и ROT13'),
+        caesarIn,
+        h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'small muted' }, 'Сдвиг'), shiftRange, shiftLbl),
+        h('div', { class: 'row', style: { marginTop: '8px' } },
+          h('button', { class: 'btn primary small', onclick: () => runCaesar(1) }, 'Зашифровать'),
+          h('button', { class: 'btn small', onclick: () => runCaesar(-1) }, 'Расшифровать'),
+          h('button', { class: 'btn small', onclick: runRot13 }, 'ROT13'),
+          h('button', { class: 'btn small', onclick: () => UI.copyText(caesarOut.value, 'Результат скопирован') }, 'Скопировать')),
+        h('div', { style: { marginTop: '8px' } }, caesarOut),
+        h('div', { class: 'hint', style: { marginTop: '6px' } }, 'Работает с латиницей и кириллицей, регистр и пробелы сохраняются.'));
+
+      const morseAlpha = h('select', {}, [['lat', 'Латиница'], ['cyr', 'Русский']].map(([v, l]) => h('option', { value: v }, l)));
+      const morseIn = h('textarea', { class: 'editor', placeholder: 'Текст или код Морзе (буквы разделяйте пробелом, слова — /)…', style: { height: '120px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      const morseOut = h('textarea', { class: 'editor', readOnly: true, style: { height: '120px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      function runMorse(mode) {
+        try {
+          morseOut.value = mode === 'enc' ? E.morseEncode(morseIn.value, morseAlpha.value) : E.morseDecode(morseIn.value, morseAlpha.value);
+          UI.setStatus(mode === 'enc' ? 'Текст переведён в азбуку Морзе' : 'Код Морзе расшифрован', 'good');
+        } catch (e) { UI.toast(e.message, 'err'); }
+      }
+      const morseCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'Азбука Морзе'),
+        h('div', { class: 'row', style: { marginBottom: '8px' } }, h('span', { class: 'small muted' }, 'Алфавит'), morseAlpha),
+        morseIn,
+        h('div', { class: 'row', style: { marginTop: '8px' } },
+          h('button', { class: 'btn primary small', onclick: () => runMorse('enc') }, 'В Морзе'),
+          h('button', { class: 'btn small', onclick: () => runMorse('dec') }, 'Из Морзе'),
+          h('button', { class: 'btn small', onclick: () => UI.copyText(morseOut.value, 'Результат скопирован') }, 'Скопировать')),
+        h('div', { style: { marginTop: '8px' } }, morseOut),
+        h('div', { class: 'hint', style: { marginTop: '6px' } }, 'Для расшифровки выберите алфавит: латиница или русский.'));
+
+      const romanIn = h('input', { type: 'text', class: 'mono', placeholder: '2026 или MMXXVI' });
+      const romanOut = h('div', { class: 'out-box mono', style: { minHeight: 'auto', marginTop: '10px', fontSize: '18px' } });
+      function runRoman(mode) {
+        try {
+          romanOut.style.color = '';
+          romanOut.textContent = mode === 'enc' ? E.romanEncode(romanIn.value) : String(E.romanDecode(romanIn.value));
+          UI.setStatus(mode === 'enc' ? 'Число записано римскими цифрами' : 'Римское число переведено', 'good');
+        } catch (e) { romanOut.style.color = 'var(--err)'; romanOut.textContent = '⚠ ' + e.message; }
+      }
+      romanIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') runRoman('enc'); });
+      const romanCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'Римские числа'),
+        romanIn,
+        h('div', { class: 'row', style: { marginTop: '8px' } },
+          h('button', { class: 'btn primary small', onclick: () => runRoman('enc') }, 'Число → римское'),
+          h('button', { class: 'btn small', onclick: () => runRoman('dec') }, 'Римское → число'),
+          h('button', { class: 'btn small', onclick: () => UI.copyText(romanOut.textContent, 'Результат скопирован') }, 'Скопировать')),
+        romanOut,
+        h('div', { class: 'hint', style: { marginTop: '6px' } }, 'Поддерживаются числа от 1 до 3999.'));
+
+      const htmlIn = h('textarea', { class: 'editor', placeholder: 'Текст или HTML-код с сущностями…', style: { height: '120px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      const htmlOut = h('textarea', { class: 'editor', readOnly: true, style: { height: '120px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      function runHtml(mode) {
+        htmlOut.value = mode === 'enc' ? E.htmlEscape(htmlIn.value) : E.htmlUnescape(htmlIn.value);
+        UI.setStatus(mode === 'enc' ? 'HTML-сущности экранированы' : 'HTML-сущности раскодированы', 'good');
+      }
+      const htmlCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'HTML-сущности'),
+        htmlIn,
+        h('div', { class: 'row', style: { marginTop: '8px' } },
+          h('button', { class: 'btn primary small', onclick: () => runHtml('enc') }, 'Экранировать'),
+          h('button', { class: 'btn small', onclick: () => runHtml('dec') }, 'Раскодировать'),
+          h('button', { class: 'btn small', onclick: () => UI.copyText(htmlOut.value, 'Результат скопирован') }, 'Скопировать')),
+        h('div', { style: { marginTop: '8px' } }, htmlOut),
+        h('div', { class: 'hint', style: { marginTop: '6px' } }, 'Заменяет & < > " \' на &amp; &lt; &gt; &quot; &#39; и обратно.'));
+
+      return h('div', { class: 'grid2' }, caesarCard, morseCard, romanCard, htmlCard);
+    }
+
+    // ====================================================================== //
+    //  Таймер и секундомер
+    // ====================================================================== //
+    function buildTimer() {
+      function fmtTime(ms, tenths) {
+        ms = Math.max(0, Math.round(ms));
+        const totalSec = Math.floor(ms / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        const base = (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(s);
+        return tenths ? base + '.' + Math.floor((ms % 1000) / 100) : base;
+      }
+      function beep() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 880;
+          osc.connect(gain); gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+          osc.start(); osc.stop(ctx.currentTime + 0.85);
+          setTimeout(() => { try { ctx.close(); } catch (e) { /* ignore */ } }, 1300);
+        } catch (e) { /* ignore */ }
+      }
+
+      // --- обратный отсчёт ---
+      let cdTimer = null, cdRemain = 5 * 60 * 1000, cdEnd = 0, cdRunning = false;
+      const cdDisplay = h('div', { class: 'timer-display' }, '05:00');
+      const cdMin = h('input', { type: 'number', min: 1, max: 600, value: 5, style: { width: '84px' } });
+      const cdBtn = h('button', { class: 'btn primary', onclick: () => toggleCountdown() }, 'Старт');
+      const cdInfo = h('div', { class: 'hint', style: { marginTop: '8px', minHeight: '20px' } }, '');
+      function renderCd() { cdDisplay.textContent = fmtTime(cdRemain, false); }
+      function tickCd() {
+        const left = Math.max(0, cdEnd - Date.now());
+        cdRemain = left; renderCd();
+        if (left <= 0) {
+          clearInterval(cdTimer); cdTimer = null; cdRunning = false;
+          cdBtn.textContent = 'Старт';
+          cdInfo.textContent = 'Таймер завершён!';
+          UI.setStatus('Таймер завершён', 'good'); UI.toast('Таймер завершён!', 'good');
+          beep();
+        }
+      }
+      function startCountdown(ms) {
+        if (ms != null) cdRemain = Math.max(1000, Math.round(ms));
+        if (cdRemain <= 0) cdRemain = (parseInt(cdMin.value, 10) || 5) * 60000;
+        cdEnd = Date.now() + cdRemain; cdRunning = true;
+        cdBtn.textContent = 'Пауза'; cdInfo.textContent = 'Идёт отсчёт…';
+        renderCd(); clearInterval(cdTimer); cdTimer = setInterval(tickCd, 200);
+      }
+      function pauseCountdown() {
+        if (!cdRunning) return;
+        clearInterval(cdTimer); cdTimer = null;
+        cdRemain = Math.max(0, cdEnd - Date.now()); cdRunning = false;
+        cdBtn.textContent = 'Продолжить'; cdInfo.textContent = 'Пауза'; renderCd();
+      }
+      function toggleCountdown() { if (cdRunning) pauseCountdown(); else startCountdown(); }
+      function resetCountdown() {
+        clearInterval(cdTimer); cdTimer = null; cdRunning = false;
+        cdRemain = (parseInt(cdMin.value, 10) || 5) * 60000;
+        cdBtn.textContent = 'Старт'; cdInfo.textContent = ''; renderCd();
+      }
+      const presets = h('div', { class: 'timer-presets' }, [[1, '1 мин'], [5, '5 мин'], [10, '10 мин'], [25, '25 мин']].map(([min, label]) =>
+        h('button', { class: 'btn small', onclick: () => { cdMin.value = String(min); startCountdown(min * 60000); } }, label)));
+      const countdownCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'Таймер обратного отсчёта'),
+        presets, cdDisplay,
+        h('div', { class: 'row' },
+          h('span', { class: 'small muted' }, 'Минут'), cdMin,
+          h('button', { class: 'btn small', onclick: () => { const m = Math.max(1, Math.min(600, parseInt(cdMin.value, 10) || 5)); cdMin.value = String(m); startCountdown(m * 60000); } }, 'Задать и старт'),
+          cdBtn,
+          h('button', { class: 'btn small', onclick: resetCountdown }, 'Сброс')),
+        cdInfo);
+
+      // --- секундомер ---
+      let swTimer = null, swStart = 0, swElapsed = 0, swRunning = false;
+      const swLaps = [];
+      const swDisplay = h('div', { class: 'timer-display' }, '00:00.0');
+      const swBtn = h('button', { class: 'btn primary', onclick: () => toggleStopwatch() }, 'Старт');
+      const swLapBtn = h('button', { class: 'btn small', onclick: () => addLap() }, 'Круг');
+      const swResetBtn = h('button', { class: 'btn small', onclick: () => resetStopwatch() }, 'Сброс');
+      const lapList = h('div', { class: 'lap-list' });
+      function swTotal() { return swElapsed + (swRunning ? performance.now() - swStart : 0); }
+      function swTick() { swDisplay.textContent = fmtTime(swTotal(), true); }
+      function renderLaps() {
+        UI.clear(lapList);
+        swLaps.forEach((total, i) => {
+          const prev = i > 0 ? swLaps[i - 1] : 0;
+          lapList.appendChild(h('div', { class: 'lap-row' },
+            h('span', {}, 'Круг ' + (i + 1)),
+            h('span', {}, fmtTime(total - prev, true) + '  /  ' + fmtTime(total, true))));
+        });
+      }
+      function toggleStopwatch() {
+        if (swRunning) {
+          swElapsed += performance.now() - swStart; swRunning = false;
+          clearInterval(swTimer); swTimer = null;
+          swBtn.textContent = 'Продолжить'; swDisplay.textContent = fmtTime(swElapsed, true);
+        } else {
+          swStart = performance.now(); swRunning = true;
+          swBtn.textContent = 'Пауза'; swTimer = setInterval(swTick, 50);
+        }
+      }
+      function addLap() {
+        const total = swTotal();
+        if (total <= 0) return;
+        swLaps.push(total); renderLaps();
+        UI.setStatus('Круг ' + swLaps.length + ': ' + fmtTime(total, true), 'info');
+      }
+      function resetStopwatch() {
+        clearInterval(swTimer); swTimer = null;
+        swRunning = false; swElapsed = 0; swLaps.length = 0;
+        swBtn.textContent = 'Старт'; swDisplay.textContent = '00:00.0'; renderLaps();
+      }
+      const stopwatchCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'Секундомер'),
+        swDisplay,
+        h('div', { class: 'row' }, swBtn, swLapBtn, swResetBtn),
+        lapList,
+        h('div', { class: 'hint', style: { marginTop: '8px' } }, 'Кнопка «Круг» запоминает промежуток и общее время.'));
+
+      renderCd(); renderLaps();
+      tabCleanup = () => { if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } if (swTimer) { clearInterval(swTimer); swTimer = null; } };
+      return h('div', { class: 'grid2' }, countdownCard, stopwatchCard);
+    }
+
+    // ====================================================================== //
+    //  Блокнот
+    // ====================================================================== //
+    function buildNotes() {
+      const KEY = 'nephro.notes.v1';
+      let saved = '';
+      try { saved = localStorage.getItem(KEY) || ''; } catch (e) { saved = ''; }
+      const ta = h('textarea', { class: 'editor', placeholder: 'Пишите здесь… Текст сохраняется в браузере автоматически.', style: { height: '420px', minHeight: '300px', whiteSpace: 'pre-wrap' } });
+      ta.value = saved;
+      const statusEl = h('div', { class: 'stats-line' }, '');
+      const statsEl = h('span', { class: 'small muted' }, '');
+      let saveTimer = 0;
+      function updateStats() {
+        const s = ta.value;
+        const words = s.trim() ? s.trim().split(/\s+/).length : 0;
+        statsEl.textContent = `Символов: ${s.length} · слов: ${words} · строк: ${s.split('\n').length}`;
+      }
+      function save(showToast) {
+        try {
+          localStorage.setItem(KEY, ta.value);
+          statusEl.textContent = 'Сохранено в ' + new Date().toLocaleTimeString('ru-RU');
+          statusEl.style.color = 'var(--good)';
+          if (showToast) { UI.toast('Блокнот сохранён', 'good'); UI.setStatus('Блокнот сохранён', 'good'); }
+        } catch (e) {
+          statusEl.textContent = '⚠ Не удалось сохранить: ' + e.message;
+          statusEl.style.color = 'var(--err)';
+        }
+      }
+      ta.addEventListener('input', () => {
+        updateStats();
+        statusEl.textContent = 'Сохраняю…';
+        statusEl.style.color = 'var(--warn)';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => save(false), 400);
+      });
+      function clearNotes() {
+        if (!ta.value) return;
+        const q = NS.I18N ? NS.I18N.t('Очистить блокнот?') : 'Очистить блокнот?';
+        if (!window.confirm(q)) return;
+        ta.value = ''; updateStats(); clearTimeout(saveTimer); save(false);
+        UI.setStatus('Блокнот очищен', 'info');
+      }
+      const notesCard = h('div', { class: 'card' },
+        h('div', { class: 'card-title', style: { justifyContent: 'space-between' } }, h('span', {}, 'Блокнот'), statsEl),
+        ta,
+        h('div', { class: 'row', style: { marginTop: '10px' } },
+          h('button', { class: 'btn primary small', onclick: () => { clearTimeout(saveTimer); save(true); } }, 'Сохранить'),
+          h('button', { class: 'btn small', onclick: () => UI.copyText(ta.value, 'Текст скопирован') }, 'Скопировать'),
+          h('button', { class: 'btn small cyan', onclick: () => { if (!ta.value.trim()) { UI.toast('Блокнот пуст', 'warn'); return; } UI.download('notes.txt', ta.value, 'text/plain;charset=utf-8'); UI.setStatus('Заметки сохранены в notes.txt', 'good'); } }, 'Скачать .txt'),
+          h('button', { class: 'btn small danger', onclick: clearNotes }, 'Очистить')),
+        statusEl,
+        h('div', { class: 'hint', style: { marginTop: '6px' } }, 'Заметки хранятся только в localStorage этого браузера и не отправляются на сервер.'));
+      updateStats();
+      if (saved) statusEl.textContent = 'Загружено из браузера';
+      tabCleanup = () => { clearTimeout(saveTimer); try { localStorage.setItem(KEY, ta.value); } catch (e) { /* ignore */ } };
+      return notesCard;
+    }
+
     // ---------------- сборка ----------------
     mount.appendChild(tabBar); mount.appendChild(tabContent);
     NS.ViewActions.randomColor = () => { if (activeTab !== 'color') select('color'); randomColor(); };
@@ -649,6 +933,7 @@
     NS.ViewActions.genNames = () => { if (activeTab !== 'gen') select('gen'); genNames(); };
     NS.ViewActions.randomNumbers = () => { if (activeTab !== 'random') select('random'); };
     NS.ViewActions.openQr = () => { if (activeTab !== 'qr') select('qr'); };
+    NS.ViewActions.toolsTab = (key) => { if (tabs.some(([k]) => k === key)) select(key); };
     select('color');
     UI.setStatus('Готово', '');
   };

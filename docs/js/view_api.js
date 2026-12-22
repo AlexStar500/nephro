@@ -7,6 +7,7 @@
 
   const ENDPOINTS = [
     ['GET', '/api/health.json', 'Статус и версия'],
+    ['GET', '/api/changelog.json', 'История версий'],
     ['GET', '/api/catalog.json', 'Каталог: разделы, фильтры, генераторы, шаблоны промптов, примеры'],
     ['GET', '/api/ascl/prompt.txt', 'ASCL-промпт для нейросети (text/plain; есть также prompt.json)'],
     ['GET', '/api/ascl/examples/index.json', 'Список встроенных примеров ASCL'],
@@ -58,7 +59,7 @@
     mount.appendChild(h('div', { class: 'card', style: { marginBottom: '16px' } },
       h('div', { class: 'card-title' }, 'Статические файлы'),
       h('p', { class: 'hint' }, 'Сайт размещён на GitHub Pages, поэтому все файлы доступны обычным GET-запросом: каталог, промпт ASCL, примеры, демо-картинки и 3D-сэмплы.'),
-      UI.codeBlock(`curl ${PAGES}/health.json\ncurl ${PAGES}/catalog.json\ncurl ${PAGES}/ascl/prompt.txt\ncurl ${PAGES}/ascl/examples/heart.asc\ncurl -o demo.png ${PAGES}/image/demo.png\ncurl -o knot.gltf ${PAGES}/samples/torus_knot.gltf`),
+      UI.codeBlock(`curl ${PAGES}/health.json\ncurl ${PAGES}/changelog.json\ncurl ${PAGES}/catalog.json\ncurl ${PAGES}/ascl/prompt.txt\ncurl ${PAGES}/ascl/examples/heart.asc\ncurl -o demo.png ${PAGES}/image/demo.png\ncurl -o knot.gltf ${PAGES}/samples/torus_knot.gltf`),
       h('p', { class: 'hint', style: { marginTop: '8px' } }, 'Базовый адрес: ', h('code', {}, PAGES + '/'), '. Ответы отдаются с заголовком ', h('code', {}, 'Access-Control-Allow-Origin: *'), '.')));
 
     mount.appendChild(h('div', { class: 'card', style: { marginBottom: '16px' } },

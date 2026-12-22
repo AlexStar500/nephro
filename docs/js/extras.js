@@ -543,6 +543,109 @@
     return `https://api.qrserver.com/v1/create-qr-code/?size=${s}x${s}&margin=10&data=${encodeURIComponent(String(data || ''))}`;
   }
 
+  // ====================================================================== //
+  //  Шифры и коды: Цезарь, ROT13, Морзе, римские числа, HTML-сущности
+  // ====================================================================== //
+  const EN_ALPHA = 'abcdefghijklmnopqrstuvwxyz';
+  const RU_ALPHA = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя';
+
+  function shiftLetter(ch, alpha, shift) {
+    const idx = alpha.indexOf(ch.toLowerCase());
+    if (idx < 0) return ch;
+    const n = alpha.length;
+    const out = alpha[((idx + shift) % n + n) % n];
+    return ch === ch.toLowerCase() ? out : out.toUpperCase();
+  }
+
+  function caesar(text, shift) {
+    shift = Math.round(Number(shift) || 0);
+    let out = '';
+    for (const ch of String(text == null ? '' : text)) {
+      if (EN_ALPHA.includes(ch.toLowerCase())) out += shiftLetter(ch, EN_ALPHA, shift);
+      else if (RU_ALPHA.includes(ch.toLowerCase())) out += shiftLetter(ch, RU_ALPHA, shift);
+      else out += ch;
+    }
+    return out;
+  }
+  function rot13(text) { return caesar(text, 13); }
+
+  const MORSE_LAT = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---',
+    K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-',
+    U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-', '5': '.....', '6': '-....',
+    '7': '--...', '8': '---..', '9': '----.', '.': '.-.-.-', ',': '--..--', '?': '..--..', '!': '-.-.--',
+    "'": '.----.', '/': '-..-.', '(': '-.--.', ')': '-.--.-', '&': '.-...', ':': '---...', ';': '-.-.-.',
+    '=': '-...-', '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.', '$': '...-..-', '@': '.--.-.'
+  };
+  const MORSE_CYR = {
+    А: '.-', Б: '-...', В: '.--', Г: '--.', Д: '-..', Е: '.', Ж: '...-', З: '--..', И: '..', Й: '.---',
+    К: '-.-', Л: '.-..', М: '--', Н: '-.', О: '---', П: '.--.', Р: '.-.', С: '...', Т: '-', У: '..-',
+    Ф: '..-.', Х: '....', Ц: '-.-.', Ч: '---.', Ш: '----', Щ: '--.-', Ъ: '--.--', Ы: '-.--', Ь: '-..-',
+    Э: '..-..', Ю: '..--', Я: '.-.-', '1': '.----', '2': '..---', '3': '...--', '4': '....-', '5': '.....',
+    '6': '-....', '7': '--...', '8': '---..', '9': '----.', '0': '-----', '.': '.-.-.-', ',': '--..--',
+    '?': '..--..', '!': '-.-.--', '-': '-....-', '/': '-..-.', ':': '---...', ';': '-.-.-.', '(': '-.--.',
+    ')': '-.--.-', '"': '.-..-.', "'": '.----.'
+  };
+
+  function morseEncode(text, alphabet) {
+    alphabet = alphabet || 'auto';
+    const words = String(text == null ? '' : text).trim().split(/\s+/).filter(Boolean);
+    return words.map(word => Array.from(word).map(ch => {
+      const up = ch.toUpperCase();
+      const isCyr = /[А-ЯЁ]/.test(up);
+      const useCyr = alphabet === 'cyr' || (alphabet === 'auto' && isCyr);
+      return (useCyr ? MORSE_CYR : MORSE_LAT)[up] || '?';
+    }).join(' ')).join(' / ');
+  }
+
+  function morseDecode(code, alphabet) {
+    const map = alphabet === 'cyr' ? MORSE_CYR : MORSE_LAT;
+    const rev = {};
+    for (const k of Object.keys(map)) rev[map[k]] = k;
+    return String(code == null ? '' : code).trim().split(/\s*\/\s*/).map(word =>
+      word.trim().split(/\s+/).filter(Boolean).map(tok => rev[tok] || '?').join('')).filter(Boolean).join(' ');
+  }
+
+  const ROMAN_TABLE = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+    [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  function romanEncode(num) {
+    const n = Number(String(num == null ? '' : num).replace(',', '.').trim());
+    if (!Number.isInteger(n) || n < 1 || n > 3999) throw new Error('Римские числа — целые от 1 до 3999');
+    let v = n, out = '';
+    for (const [val, sym] of ROMAN_TABLE) { while (v >= val) { out += sym; v -= val; } }
+    return out;
+  }
+  function romanDecode(text) {
+    const s = String(text == null ? '' : text).trim().toUpperCase();
+    if (!s) throw new Error('Введите римское число');
+    if (!/^[IVXLCDM]+$/.test(s)) throw new Error('В римском числе допустимы только I, V, X, L, C, D, M');
+    const val = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+    let total = 0;
+    for (let i = 0; i < s.length; i++) {
+      const cur = val[s[i]], next = val[s[i + 1]] || 0;
+      total += cur < next ? -cur : cur;
+    }
+    if (total < 1 || total > 3999 || romanEncode(total) !== s) throw new Error('Некорректная запись римского числа');
+    return total;
+  }
+
+  function htmlEscape(text) {
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(text == null ? '' : text).replace(/[&<>"']/g, c => map[c]);
+  }
+  function htmlUnescape(text) {
+    const map = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: '\u00a0' };
+    return String(text == null ? '' : text).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, code) => {
+      if (code[0] === '#') {
+        const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+        return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
+      }
+      const v = map[code.toLowerCase()];
+      return v != null ? v : m;
+    });
+  }
+
   NS.Extras = {
     COMMON_PASSWORDS, PASSPHRASE_WORDS, analyzePassword, generatePassphrase, pwnedCount, humanTime,
     GRADIENT_PRESETS, normalizeStops, gradientCss, randomGradient, drawGradient, colorAt,
@@ -550,6 +653,7 @@
     splitForTranslate, translateText,
     parseDateTimeInput, dateInfo, dateDiffInfo, UNIT_CATEGORIES, convertUnits, formatNumber,
     randomIntCrypto, randomNumbers, rollDice, shuffleArray, pickFromList,
-    b64UrlDecode, decodeJwt, textToHex, hexToText, textToBinary, binaryToText, parseUrlInfo, qrUrl
+    b64UrlDecode, decodeJwt, textToHex, hexToText, textToBinary, binaryToText, parseUrlInfo, qrUrl,
+    caesar, rot13, morseEncode, morseDecode, romanEncode, romanDecode, htmlEscape, htmlUnescape
   };
 })(typeof window !== 'undefined' ? window : globalThis);

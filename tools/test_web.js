@@ -3,11 +3,11 @@
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-for (const f of ['tools.js', 'palette.js', 'extras.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
+for (const f of ['tools.js', 'palette.js', 'extras.js', 'i18n_data.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
   require(path.join(ROOT, 'docs', 'js', f));
 }
 const N = globalThis.Nephro;
-const { Tools, Palette, Extras, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
+const { Tools, Palette, Extras, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
 
 let passed = 0, failed = 0;
 function check(name, cond, extra) {
@@ -299,6 +299,12 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   check('Extras: разбор URL', uinfo.protocol === 'https' && uinfo.hostname === 'example.com' && uinfo.port === '8443' && uinfo.pathname === '/path/x' && uinfo.hash === '#frag' && uinfo.params.length === 2 && uinfo.params[1][1] === 'two');
   const qr = Extras.qrUrl('a b', 300);
   check('Extras: QR URL', qr.startsWith('https://api.qrserver.com/v1/create-qr-code/?size=300x300') && qr.includes('a%20b'));
+  check('Extras: 90+ языков перевода, включая польский', Extras.TRANSLATE_LANGS.length >= 90 && Extras.TRANSLATE_LANGS.some(([c]) => c === 'pl') && Extras.TRANSLATE_LANGS.some(([c]) => c === 'zh-CN'));
+  check('i18n: словари EN/PL и шаблоны загружены', Object.keys(I18N_DATA.en).length >= 1700 && Object.keys(I18N_DATA.pl).length >= 1700 && I18N_DATA.patterns.length >= 70);
+  check('i18n: ключевые строки переведены', I18N_DATA.en['Пароли'] === 'Passwords' && I18N_DATA.pl['Пароли'] === 'Hasła' && I18N_DATA.en['Статические файлы'] === 'Static files' && I18N_DATA.pl['Статические файлы'] === 'Pliki statyczne');
+  check('i18n: шаблоны с плейсхолдерами', I18N_DATA.patterns.every(p => p.src && p.en && p.pl && p.ru));
+  const idxHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
+  check('Сайт: (c) R.b.o. 2026 в подвале и NOTICE', idxHtml.includes('(c) R.b.o. 2026') && fs.existsSync(path.join(ROOT, 'NOTICE')));
 
   console.log(`\nИтого: ${passed} пройдено, ${failed} провалено`);
   process.exit(failed ? 1 : 0);

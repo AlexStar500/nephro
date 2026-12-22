@@ -440,7 +440,7 @@
           if (!isFinite(v)) throw new Error('Введите число');
           const out = E.convertUnits(catSel.value, valIn.value, fromSel.value, toSel.value);
           resultEl.style.color = '';
-          resultEl.textContent = `${E.formatNumber(v, 6)} ${fromSel.value} = ${E.formatNumber(out, 6)} ${toSel.value}  (${cat.units[fromSel.value][0]} → ${cat.units[toSel.value][0]})`;
+          resultEl.textContent = `${E.formatNumber(v, 6)} ${fromSel.value} = ${E.formatNumber(out, 6)} ${toSel.value}`;
           const lines = [];
           for (const [k, info] of Object.entries(cat.units)) {
             const converted = E.convertUnits(catSel.value, valIn.value, fromSel.value, k);

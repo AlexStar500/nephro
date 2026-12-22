@@ -59,6 +59,8 @@ def make_catalog(now: str = None) -> dict:
     now = now or datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     return {
         "name": APP_NAME, "version": __version__, "time": now,
+        "copyright": "(c) R.b.o. 2026", "license": "Apache-2.0",
+        "site_languages": ["ru", "en", "pl"],
         "modules": [
             {"route": "ascl", "title": "ASCL", "desc": "Компилятор и декодер: картинка ⇄ код"},
             {"route": "text", "title": "Текст", "desc": "Цепь Маркова, шаблоны промптов, операции"},
@@ -96,7 +98,7 @@ def make_catalog(now: str = None) -> dict:
                   "password", "password_check", "pwned_check", "passphrase", "uuid", "names", "number",
                   "random_numbers", "dice", "shuffle", "pick", "date", "date_diff", "units", "jwt", "url_parse", "qr"],
         "gradients": {"types": ["linear", "radial", "conic"], "presets": ["Закат", "Океан", "Неон", "Лес", "Лаванда", "Огонь", "Радуга", "Сияние"]},
-        "translate": {"languages": 20, "providers": ["Google Translate (gtx)", "MyMemory"]},
+        "translate": {"languages": 90, "providers": ["Google Translate (gtx)", "MyMemory"]},
         "llm": {"presets": ["OpenRouter", "OpenAI", "Groq", "DeepSeek", "Gemini (OpenAI-совместимость)"], "default_provider": "OpenRouter"},
         "endpoints": _api_endpoints(),
     }
@@ -225,7 +227,8 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
         "  curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc\n"
         "  curl -o demo.png https://nephro.rb-o.ru/api/image/demo.png\n"
         "  curl -o knot.gltf https://nephro.rb-o.ru/api/samples/torus_knot.gltf\n\n"
-        "Полный список файлов: /api/index.json и страница /#/api на сайте.\n"
+        "Полный список файлов: /api/index.json и страница /#/api на сайте.\n\n"
+        "NEPHRO STUDIO — (c) R.b.o. 2026 · Apache-2.0\n"
     ))
 
     summary = {

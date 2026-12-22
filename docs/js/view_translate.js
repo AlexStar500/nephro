@@ -84,7 +84,7 @@
 
     const quick = h('div', { class: 'row', style: { marginTop: '8px' } },
       h('span', { class: 'small muted' }, 'Быстрый выбор:'),
-      [['auto', 'en', 'Авто → English'], ['auto', 'ru', 'Авто → Русский'], ['ru', 'en', 'Русский → English'], ['en', 'ru', 'English → Русский'], ['ru', 'zh-CN', 'Русский → 中文']]
+      [['auto', 'en', 'Авто → English'], ['auto', 'ru', 'Авто → Русский'], ['auto', 'pl', 'Авто → Polski'], ['ru', 'en', 'Русский → English'], ['en', 'ru', 'English → Русский'], ['ru', 'pl', 'Русский → Polski'], ['pl', 'ru', 'Polski → Русский'], ['ru', 'zh-CN', 'Русский → 中文']]
         .map(([f, t, l]) => h('button', { class: 'btn small ghost', onclick: () => { fromSel.value = f; toSel.value = t; doTranslate(); } }, l)));
 
     const card = h('div', { class: 'card' },
@@ -107,7 +107,7 @@
       h('div', { class: 'hint', style: { lineHeight: '1.65' } },
         '· Текст отправляется в сервис перевода из браузера: основной — translate.googleapis.com (gtx), запасной — api.mymemory.translated.net.\n',
         '· Длинные тексты автоматически делятся на куски до 1500 символов и переводятся по частям.\n',
-        '· Поддерживается 20 языков; при исходном языке «Определить язык» сервис сам угадывает язык.\n',
+        '· Поддерживается 90+ языков; при исходном языке «Определить язык» сервис сам угадывает язык.\n',
         '· Ничего не сохраняется на сайте: текст уходит только выбранному сервису перевода.'));
 
     mount.appendChild(h('div', {}, card, info));

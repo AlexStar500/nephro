@@ -12,7 +12,7 @@
       ['Нейросеть', 'neural', 'Чат с нейросетью: OpenRouter, OpenAI, Groq, DeepSeek или Gemini по API-ключу.'],
       ['Пароли', 'passwords', 'Проверка надёжности и утечек, генератор паролей и фраз-паролей.'],
       ['Градиенты', 'gradients', 'CSS-градиенты: линейный, радиальный, конический, пресеты и экспорт в PNG.'],
-      ['Перевод', 'translate', 'Перевод текста на 20 языков через Google Translate и MyMemory.'],
+      ['Перевод', 'translate', 'Перевод текста на 90+ языков через Google Translate и MyMemory.'],
       ['Утилиты', 'tools', 'Цвет и палитры, Base64 / URL / JSON / хеши, HEX и двоичный код, случайные числа, даты, единицы, JWT, QR.'],
       ['API', 'api', 'Статические файлы для curl: каталог, промпт ASCL, примеры, демо-картинка, 3D-сэмплы.']
     ];
@@ -30,7 +30,7 @@
           h('a', { href: 'https://github.com/AlexStar500/nephro', target: '_blank', rel: 'noopener' }, 'github.com/AlexStar500/nephro'),
           '. Статические файлы для curl — в разделе ', h('a', { href: '#/api' }, 'API'), '.')),
       h('div', { class: 'card home-tools' }, h('h3', {}, 'Разделы'), list),
-      h('div', { class: 'home-foot muted small' }, 'Nephro Studio 1.0.0 · ', h('a', { href: '#/api' }, 'API'), ' · ',
+      h('div', { class: 'home-foot muted small' }, 'Nephro Studio 1.0.0 · (c) R.b.o. 2026 · ', h('a', { href: '#/api' }, 'API'), ' · ',
         h('a', { href: 'https://github.com/AlexStar500/nephro', target: '_blank', rel: 'noopener' }, 'GitHub'))));
 
     UI.setStatus('Готово', '');

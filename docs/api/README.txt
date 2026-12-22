@@ -13,3 +13,5 @@ NEPHRO STUDIO — API
   curl -o knot.gltf https://nephro.rb-o.ru/api/samples/torus_knot.gltf
 
 Полный список файлов: /api/index.json и страница /#/api на сайте.
+
+NEPHRO STUDIO — (c) R.b.o. 2026 · Apache-2.0

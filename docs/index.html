@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nephro.rb-o.ru/">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
-  <link rel="stylesheet" href="css/style.css?v=1.0.2">
+  <link rel="stylesheet" href="css/style.css?v=1.0.3">
 </head>
 <body>
   <div id="app">
@@ -24,7 +24,7 @@
       <nav id="nav" aria-label="Разделы"></nav>
       <div class="side-bottom">
         <div id="llmStatus" class="llm-dot">нейросеть не настроена</div>
-        <div class="muted small" style="margin-top:8px">v1.0.0</div>
+        <div class="muted small" style="margin-top:8px">v1.0.0 · (c) R.b.o. 2026</div>
       </div>
     </aside>
     <div class="main">
@@ -34,6 +34,11 @@
           <p id="pageSub" class="muted"></p>
         </div>
         <div class="top-actions">
+          <div id="langSwitch" class="lang-switch" role="group" aria-label="Язык">
+            <button class="lang-btn" data-lang="ru" title="Русский" onclick="Nephro.I18N.setLang('ru')">RU</button>
+            <button class="lang-btn" data-lang="en" title="English" onclick="Nephro.I18N.setLang('en')">EN</button>
+            <button class="lang-btn" data-lang="pl" title="Polski" onclick="Nephro.I18N.setLang('pl')">PL</button>
+          </div>
           <button class="btn ghost" id="paletteBtn" title="Команды (Ctrl+K)">Команды</button>
           <a class="btn ghost" href="https://github.com/AlexStar500/nephro" target="_blank" rel="noopener" title="Исходники на GitHub">GitHub</a>
         </div>
@@ -41,7 +46,7 @@
       <main id="view" class="view"></main>
       <footer class="statusbar">
         <span id="statusText">Готово</span>
-        <span class="status-right">NEPHRO STUDIO 1.0.0 · <a href="#/api" style="color:inherit">API</a></span>
+        <span class="status-right">NEPHRO STUDIO 1.0.0 · (c) R.b.o. 2026 · <a href="#/api" style="color:inherit">API</a></span>
       </footer>
     </div>
   </div>
@@ -53,27 +58,29 @@
       Статические файлы доступны напрямую: <a href="api/catalog.json">api/catalog.json</a>, <a href="api/ascl/prompt.txt">api/ascl/prompt.txt</a>.</div>
   </noscript>
 
-  <script src="js/tools.js?v=1.0.2"></script>
-  <script src="js/palette.js?v=1.0.2"></script>
-  <script src="js/extras.js?v=1.0.2"></script>
-  <script src="js/data.js?v=1.0.2"></script>
-  <script src="js/textgen.js?v=1.0.2"></script>
-  <script src="js/ascl.js?v=1.0.2"></script>
-  <script src="js/imglab.js?v=1.0.2"></script>
-  <script src="js/mesh3d.js?v=1.0.2"></script>
-  <script src="js/llm.js?v=1.0.2"></script>
-  <script src="js/ui.js?v=1.0.2"></script>
-  <script src="js/view_home.js?v=1.0.2"></script>
-  <script src="js/view_ascl.js?v=1.0.2"></script>
-  <script src="js/view_text.js?v=1.0.2"></script>
-  <script src="js/view_image.js?v=1.0.2"></script>
-  <script src="js/view_model.js?v=1.0.2"></script>
-  <script src="js/view_neural.js?v=1.0.2"></script>
-  <script src="js/view_passwords.js?v=1.0.2"></script>
-  <script src="js/view_gradients.js?v=1.0.2"></script>
-  <script src="js/view_translate.js?v=1.0.2"></script>
-  <script src="js/view_tools.js?v=1.0.2"></script>
-  <script src="js/view_api.js?v=1.0.2"></script>
-  <script src="js/app.js?v=1.0.2"></script>
+  <script src="js/tools.js?v=1.0.3"></script>
+  <script src="js/palette.js?v=1.0.3"></script>
+  <script src="js/extras.js?v=1.0.3"></script>
+  <script src="js/data.js?v=1.0.3"></script>
+  <script src="js/textgen.js?v=1.0.3"></script>
+  <script src="js/ascl.js?v=1.0.3"></script>
+  <script src="js/imglab.js?v=1.0.3"></script>
+  <script src="js/mesh3d.js?v=1.0.3"></script>
+  <script src="js/llm.js?v=1.0.3"></script>
+  <script src="js/ui.js?v=1.0.3"></script>
+  <script src="js/view_home.js?v=1.0.3"></script>
+  <script src="js/view_ascl.js?v=1.0.3"></script>
+  <script src="js/view_text.js?v=1.0.3"></script>
+  <script src="js/view_image.js?v=1.0.3"></script>
+  <script src="js/view_model.js?v=1.0.3"></script>
+  <script src="js/view_neural.js?v=1.0.3"></script>
+  <script src="js/view_passwords.js?v=1.0.3"></script>
+  <script src="js/view_gradients.js?v=1.0.3"></script>
+  <script src="js/view_translate.js?v=1.0.3"></script>
+  <script src="js/view_tools.js?v=1.0.3"></script>
+  <script src="js/view_api.js?v=1.0.3"></script>
+  <script src="js/i18n_data.js?v=1.0.3"></script>
+  <script src="js/i18n.js?v=1.0.3"></script>
+  <script src="js/app.js?v=1.0.3"></script>
 </body>
 </html>

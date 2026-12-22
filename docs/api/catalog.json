@@ -1,7 +1,14 @@
 {
   "name": "NEPHRO STUDIO",
   "version": "1.0.0",
-  "time": "2026-12-22 22:19:59",
+  "time": "2026-12-22 22:58:42",
+  "copyright": "(c) R.b.o. 2026",
+  "license": "Apache-2.0",
+  "site_languages": [
+    "ru",
+    "en",
+    "pl"
+  ],
   "modules": [
     {
       "route": "ascl",
@@ -951,7 +958,7 @@
     ]
   },
   "translate": {
-    "languages": 20,
+    "languages": 90,
     "providers": [
       "Google Translate (gtx)",
       "MyMemory"

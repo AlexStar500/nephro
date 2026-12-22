@@ -13,7 +13,7 @@
     { route: 'neural', icon: '✹', label: 'Нейросеть', title: 'Чат с нейросетью', sub: 'OpenAI-совместимый API, потоковый ответ' },
     { route: 'passwords', icon: '⚿', label: 'Пароли', title: 'Пароли', sub: 'Проверка надёжности, генератор и проверка утечек' },
     { route: 'gradients', icon: '◩', label: 'Градиенты', title: 'Градиенты', sub: 'CSS-градиенты и экспорт в PNG' },
-    { route: 'translate', icon: '⇄', label: 'Перевод', title: 'Перевод', sub: 'Перевод текста на 20 языков' },
+    { route: 'translate', icon: '⇄', label: 'Перевод', title: 'Перевод', sub: 'Перевод текста на 90+ языков' },
     { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR' },
     { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'статические файлы для curl' }
   ];
@@ -165,7 +165,11 @@
     function filter() {
       const q = input.value.trim().toLowerCase();
       const tokens = q.split(/\s+/).filter(Boolean);
-      filtered = all.filter(c => tokens.every(t => (c.title + ' ' + (c.hint || '')).toLowerCase().includes(t)));
+      const tr = (s) => (NS.I18N ? NS.I18N.t(s) : s);
+      filtered = all.filter(c => {
+        const hay = (c.title + ' ' + (c.hint || '') + ' ' + tr(c.title) + ' ' + tr(c.hint || '')).toLowerCase();
+        return tokens.every(t => hay.includes(t));
+      });
       sel = 0; draw();
     }
     function runAt(i) {
@@ -212,7 +216,8 @@
         h('li', {}, h('b', {}, 'Нейросеть'), ' — чат с OpenAI-совместимым API.'),
         h('li', {}, h('b', {}, 'Пароли'), ' — проверка надёжности, генератор, фразы-пароли, проверка утечек.'),
         h('li', {}, h('b', {}, 'Градиенты'), ' — CSS-градиенты, пресеты, экспорт PNG.'),
-        h('li', {}, h('b', {}, 'Перевод'), ' — перевод текста на 20 языков.'),
+        h('li', {}, h('b', {}, 'Перевод'), ' — перевод текста на 90+ языков.'),
+        h('li', {}, h('b', {}, 'Язык интерфейса'), ' — переключатель RU / EN / PL в верхней панели.'),
         h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, случайное, даты, единицы, JWT, URL, QR.'),
         h('li', {}, h('b', {}, 'API'), ' — статические файлы для curl.')));
     UI.openModal({

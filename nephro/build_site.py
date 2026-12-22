@@ -79,7 +79,7 @@ def make_catalog(now: str = None) -> dict:
             {"route": "translate", "title": "Перевод", "desc": "Перевод текста на 90+ языков"},
             {"route": "calculator", "title": "Калькулятор", "desc": "Выражения, функции, история вычислений"},
             {"route": "tools", "title": "Утилиты", "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR, шифры, таймер, стиль текста, блокнот"},
-            {"route": "versions", "title": "История версий", "desc": "Что нового в версиях 1.2.0, 1.1.0 и 1.0.0"},
+            {"route": "versions", "title": "История версий", "desc": "Что нового в версиях 1.2.1, 1.2.0, 1.1.0 и 1.0.0"},
         ],
         "ascl": {
             "examples": sorted(A.list_examples()),

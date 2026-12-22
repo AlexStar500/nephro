@@ -19,7 +19,7 @@
     { route: 'translate', icon: '⇄', label: 'Перевод', title: 'Перевод', sub: 'Перевод текста на 90+ языков' },
     { route: 'calculator', icon: '∑', label: 'Калькулятор', title: 'Калькулятор', sub: 'Выражения, функции, проценты и история вычислений' },
     { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR, шифры, таймер, стиль текста, блокнот' },
-    { route: 'versions', icon: '◷', label: 'Версии', title: 'История версий', sub: 'Что нового в 1.2.0, 1.1.0 и 1.0.0' },
+    { route: 'versions', icon: '◷', label: 'Версии', title: 'История версий', sub: 'Что нового в 1.2.1, 1.2.0 и 1.1.0' },
     { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'статические файлы для curl' }
   ];
   const ROUTES = {};
@@ -264,6 +264,32 @@
 
   function boot() {
     buildNav();
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('menuBtn');
+    const navBackdrop = document.getElementById('navBackdrop');
+    const navClose = document.getElementById('navClose');
+    function openNav() {
+      if (!sidebar) return;
+      sidebar.classList.add('open');
+      if (navBackdrop) navBackdrop.classList.add('show');
+      document.body.classList.add('nav-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeNav() {
+      if (!sidebar) return;
+      sidebar.classList.remove('open');
+      if (navBackdrop) navBackdrop.classList.remove('show');
+      document.body.classList.remove('nav-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (menuBtn) menuBtn.addEventListener('click', () => { if (sidebar && sidebar.classList.contains('open')) closeNav(); else openNav(); });
+    if (navBackdrop) navBackdrop.addEventListener('click', closeNav);
+    if (navClose) navClose.addEventListener('click', closeNav);
+    const navEl = document.getElementById('nav');
+    if (navEl) navEl.addEventListener('click', closeNav);
+    const brandEl = document.querySelector('.brand');
+    if (brandEl) brandEl.addEventListener('click', closeNav);
+    window.addEventListener('resize', () => { if (window.innerWidth > 960) closeNav(); });
     document.getElementById('paletteBtn').addEventListener('click', openPalette);
     document.getElementById('paletteBtn').addEventListener('mousedown', (e) => e.preventDefault());
     const gs = document.getElementById('globalSearch');
@@ -281,6 +307,7 @@
       });
     }
     window.addEventListener('hashchange', () => {
+      closeNav();
       const r = (location.hash.replace(/^#\/?/, '').split('?')[0] || 'home');
       App.current = ROUTES[r] ? r : 'home';
       render(App.current);
@@ -298,6 +325,7 @@
         }
       }
       if (e.key === 'Escape') {
+        if (sidebar && sidebar.classList.contains('open')) { closeNav(); return; }
         if (window.__nephroClosePalette && window.__nephroClosePalette()) return;
         const rootEl = document.getElementById('modalRoot');
         if (rootEl && rootEl.firstChild) UI.closeModal();

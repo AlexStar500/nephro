@@ -74,7 +74,7 @@
       ['calculator', '∑', 'Калькулятор', 'Выражения, функции, история'],
       ['search', '🔍', 'Поиск', 'Сайт, DuckDuckGo и Википедия'],
       ['tools', '⚙', 'Утилиты', 'Цвет, JSON, даты, единицы, QR, шифры, таймер, блокнот'],
-      ['versions', '◷', 'Версии', 'Что нового в 1.2.0, 1.1.0 и 1.0.0'],
+      ['versions', '◷', 'Версии', 'Что нового в 1.2.1, 1.2.0 и 1.1.0'],
       ['api', '⌘', 'API', 'Статические файлы для curl']
     ];
     const tileGrid = h('div', { class: 'home-tiles' }, tiles.map(([route, icon, title, desc]) =>
@@ -101,7 +101,7 @@
 
     mount.appendChild(h('div', { class: 'home-page home-hub' },
       hero, sections, articlesBox,
-      h('div', { class: 'home-foot muted small' }, 'Nephro Hub 1.2.0 · (c) R.b.o. 2026 · ',
+      h('div', { class: 'home-foot muted small' }, 'Nephro Hub 1.2.1 · (c) R.b.o. 2026 · ',
         h('a', { href: '#/versions' }, tr('История версий')), ' · ', h('a', { href: '#/api' }, 'API'), ' · ',
         h('a', { href: 'https://github.com/AlexStar500/nephro', target: '_blank', rel: 'noopener' }, 'GitHub'))));
 

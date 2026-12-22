@@ -1,8 +1,8 @@
 {
   "ok": true,
   "name": "NEPHRO HUB",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "mode": "static-github-pages",
-  "time": "2026-12-23 00:11:03",
+  "time": "2026-12-23 00:21:32",
   "note": "Статический хостинг GitHub Pages: доступны GET-файлы и браузерное приложение."
 }

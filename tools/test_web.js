@@ -309,14 +309,16 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   check('Calc: неявное умножение и mod', Calc.evaluate('2pi') > 6.28 && Calc.evaluate('10 mod 3') === 1 && Calc.evaluate('2(3+4)') === 14);
   check('Calc: ошибки выражений', threw(() => Calc.evaluate('1/0'), /Деление на ноль/) && threw(() => Calc.evaluate('abc'), /Неизвестная/) && threw(() => Calc.evaluate(''), /Введите/));
   check('Calc: форматирование результата', Calc.format(2) === '2' && Calc.format(1 / 3) === '0.333333333333' && Calc.format(1e20) === '1e+20');
-  check('Версия 1.2.0 и история версий', DATA.version === '1.2.0' && Array.isArray(DATA.changelog) && DATA.changelog[0].version === '1.2.0' && DATA.changelog.some(v => v.version === '1.1.0') && DATA.changelog.some(v => v.version === '1.0.0'));
+  check('Версия 1.2.1 и история версий', DATA.version === '1.2.1' && Array.isArray(DATA.changelog) && DATA.changelog[0].version === '1.2.1' && DATA.changelog.some(v => v.version === '1.2.0') && DATA.changelog.some(v => v.version === '1.1.0') && DATA.changelog.some(v => v.version === '1.0.0'));
   check('Extras: 90+ языков перевода, включая польский', Extras.TRANSLATE_LANGS.length >= 90 && Extras.TRANSLATE_LANGS.some(([c]) => c === 'pl') && Extras.TRANSLATE_LANGS.some(([c]) => c === 'zh-CN'));
   check('i18n: словари EN/PL и шаблоны загружены', Object.keys(I18N_DATA.en).length >= 1700 && Object.keys(I18N_DATA.pl).length >= 1700 && I18N_DATA.patterns.length >= 70);
   check('i18n: ключевые строки переведены', I18N_DATA.en['Пароли'] === 'Passwords' && I18N_DATA.pl['Пароли'] === 'Hasła' && I18N_DATA.en['Статические файлы'] === 'Static files' && I18N_DATA.pl['Статические файлы'] === 'Pliki statyczne');
   check('i18n: шаблоны с плейсхолдерами', I18N_DATA.patterns.every(p => p.src && p.en && p.pl && p.ru));
   const idxHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
   check('Сайт: (c) R.b.o. 2026 в подвале и NOTICE', idxHtml.includes('(c) R.b.o. 2026') && fs.existsSync(path.join(ROOT, 'NOTICE')));
-  check('Сайт: бренд NEPHRO HUB и версия 1.2.0', idxHtml.includes('NEPHRO HUB') && idxHtml.includes('1.2.0') && idxHtml.includes('textstyle.js') && idxHtml.includes('view_wikipedia.js') && idxHtml.includes('view_articles.js'));
+  check('Сайт: бренд NEPHRO HUB и версия 1.2.1', idxHtml.includes('NEPHRO HUB') && idxHtml.includes('1.2.1') && idxHtml.includes('textstyle.js') && idxHtml.includes('view_wikipedia.js') && idxHtml.includes('view_articles.js'));
+  const idxCss = fs.readFileSync(path.join(ROOT, 'docs', 'css', 'style.css'), 'utf8');
+  check('Мобильная версия: меню, затемнение и адаптивные правила', idxHtml.includes('id="menuBtn"') && idxHtml.includes('id="navBackdrop"') && idxHtml.includes('id="navClose"') && idxCss.includes('.sidebar.open') && idxCss.includes('mobile 1.2.1') && idxCss.includes('.home-tiles { grid-template-columns: repeat(2'));
   const ddgUrl = WebSearch.buildUrl('привет мир');
   check('WebSearch: URL DuckDuckGo', ddgUrl.startsWith('https://api.duckduckgo.com/?') && ddgUrl.includes('format=json') && ddgUrl.includes('no_html=1') && ddgUrl.includes('skip_disambig=1') && WebSearch.fullSearchUrl('a b') === 'https://duckduckgo.com/?q=a%20b&ia=web');
   const ddgParsed = WebSearch.parseInstantAnswer({

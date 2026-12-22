@@ -3,11 +3,11 @@
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-for (const f of ['tools.js', 'palette.js', 'extras.js', 'calc.js', 'i18n_data.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
+for (const f of ['tools.js', 'palette.js', 'extras.js', 'calc.js', 'websearch.js', 'i18n_data.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
   require(path.join(ROOT, 'docs', 'js', f));
 }
 const N = globalThis.Nephro;
-const { Tools, Palette, Extras, Calc, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
+const { Tools, Palette, Extras, Calc, WebSearch, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
 
 let passed = 0, failed = 0;
 function check(name, cond, extra) {
@@ -316,6 +316,25 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   check('i18n: шаблоны с плейсхолдерами', I18N_DATA.patterns.every(p => p.src && p.en && p.pl && p.ru));
   const idxHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
   check('Сайт: (c) R.b.o. 2026 в подвале и NOTICE', idxHtml.includes('(c) R.b.o. 2026') && fs.existsSync(path.join(ROOT, 'NOTICE')));
+  const ddgUrl = WebSearch.buildUrl('привет мир');
+  check('WebSearch: URL DuckDuckGo', ddgUrl.startsWith('https://api.duckduckgo.com/?') && ddgUrl.includes('format=json') && ddgUrl.includes('no_html=1') && ddgUrl.includes('skip_disambig=1') && WebSearch.fullSearchUrl('a b') === 'https://duckduckgo.com/?q=a%20b&ia=web');
+  const ddgParsed = WebSearch.parseInstantAnswer({
+    Heading: 'Python', AbstractText: 'Python is a language', AbstractSource: 'Wikipedia', AbstractURL: 'https://en.wikipedia.org/wiki/Python',
+    Results: [{ Text: 'Python docs', FirstURL: 'https://docs.python.org' }],
+    RelatedTopics: [{ Text: 'Topic 1', FirstURL: 'https://example.com/1' }, { Topics: [{ Text: 'Sub', FirstURL: 'https://example.com/2' }] }]
+  });
+  check('WebSearch: разбор ответа DuckDuckGo', ddgParsed.abstract.text === 'Python is a language' && ddgParsed.abstract.url === 'https://en.wikipedia.org/wiki/Python' && ddgParsed.results.length === 1 && ddgParsed.related.length === 2 && ddgParsed.related[1].text === 'Sub');
+  check('WebSearch: небезопасные ссылки отбрасываются', WebSearch.parseInstantAnswer({ AbstractText: 'x', AbstractURL: 'javascript:alert(1)' }).abstract.url === '');
+  const keepFetch2 = globalThis.fetch;
+  let ddgRequested = '';
+  globalThis.fetch = async (url) => { ddgRequested = String(url); return { ok: true, text: async () => JSON.stringify({ AbstractText: 'Hello', AbstractURL: 'https://example.com', RelatedTopics: [{ Text: 'One', FirstURL: 'https://example.com/1' }] }) }; };
+  const ddgRes = await WebSearch.search('test query');
+  check('WebSearch: запрос к DuckDuckGo (mock)', ddgRes.abstract.text === 'Hello' && ddgRes.related.length === 1 && ddgRequested.startsWith('https://api.duckduckgo.com/?') && ddgRequested.includes('q=test+query'));
+  globalThis.fetch = async () => ({ ok: false, status: 503, text: async () => '' });
+  let ddgErr = '';
+  try { await WebSearch.search('x'); } catch (e) { ddgErr = e.message; }
+  check('WebSearch: ошибка DuckDuckGo', /DuckDuckGo/.test(ddgErr) && ddgErr.includes('503'));
+  globalThis.fetch = keepFetch2;
 
   console.log(`\nИтого: ${passed} пройдено, ${failed} провалено`);
   process.exit(failed ? 1 : 0);

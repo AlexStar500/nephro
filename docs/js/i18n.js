@@ -50,7 +50,15 @@
       'Зашифровать': 'Encrypt', 'Расшифровать': 'Decrypt', 'В Морзе': 'To Morse', 'Из Морзе': 'From Morse',
       'Число → римское': 'Number → Roman', 'Римское → число': 'Roman → number',
       'Введите запрос — поиск идёт по разделам, инструментам, примерам ASCL, шаблонам промптов, командам и API.': 'Enter a query — search covers sections, tools, ASCL examples, prompt templates, commands and API.',
-      'Ничего не найдено. Попробуйте другой запрос.': 'Nothing found. Try another query.'
+      'Ничего не найдено. Попробуйте другой запрос.': 'Nothing found. Try another query.',
+      'Везде': 'All', 'По сайту': 'This site', 'В интернете (DuckDuckGo)': 'Web (DuckDuckGo)', 'Поиск по сайту и в интернете': 'Search site and web',
+      'В интернете · DuckDuckGo': 'On the web · DuckDuckGo', 'Открыть в DuckDuckGo': 'Open in DuckDuckGo', 'Ищу в DuckDuckGo…': 'Searching DuckDuckGo…',
+      'Мгновенный ответ': 'Instant answer', 'Открыть источник': 'Open source',
+      'Можно открыть полный поиск DuckDuckGo по кнопке выше.': 'You can open full DuckDuckGo search with the button above.',
+      'DuckDuckGo не вернул мгновенных ответов. Откройте полный поиск по кнопке выше.': 'DuckDuckGo returned no instant answers. Open full search with the button above.',
+      'Глобальный поиск недоступен': 'Global search is unavailable', 'DuckDuckGo не ответил вовремя': 'DuckDuckGo did not respond in time',
+      'Не удалось подключиться к DuckDuckGo': 'Could not connect to DuckDuckGo', 'DuckDuckGo вернул не JSON': 'DuckDuckGo returned invalid JSON',
+      'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.': 'Searches sections, utility tabs, ASCL examples, prompt templates, palette commands, versions and API files. Global search uses DuckDuckGo: instant answers, related topics and a link to full search.'
     },
     pl: {
       'Главная': 'Główna', 'Нейросеть': 'Czat AI', 'Справка': 'Pomoc', 'Команды': 'Polecenia',
@@ -96,7 +104,15 @@
       'Зашифровать': 'Zaszyfruj', 'Расшифровать': 'Odszyfruj', 'В Морзе': 'Na Morse’a', 'Из Морзе': 'Z Morse’a',
       'Число → римское': 'Liczba → rzymska', 'Римское → число': 'Rzymska → liczba',
       'Введите запрос — поиск идёт по разделам, инструментам, примерам ASCL, шаблонам промптов, командам и API.': 'Wpisz zapytanie — szukamy w sekcjach, narzędziach, przykładach ASCL, szablonach promptów, poleceniach i API.',
-      'Ничего не найдено. Попробуйте другой запрос.': 'Nic nie znaleziono. Spróbuj innego zapytania.'
+      'Ничего не найдено. Попробуйте другой запрос.': 'Nic nie znaleziono. Spróbuj innego zapytania.',
+      'Везде': 'Wszędzie', 'По сайту': 'Na stronie', 'В интернете (DuckDuckGo)': 'W internecie (DuckDuckGo)', 'Поиск по сайту и в интернете': 'Szukaj na stronie i w internecie',
+      'В интернете · DuckDuckGo': 'W internecie · DuckDuckGo', 'Открыть в DuckDuckGo': 'Otwórz w DuckDuckGo', 'Ищу в DuckDuckGo…': 'Szukam w DuckDuckGo…',
+      'Мгновенный ответ': 'Natychmiastowa odpowiedź', 'Открыть источник': 'Otwórz źródło',
+      'Можно открыть полный поиск DuckDuckGo по кнопке выше.': 'Pełne wyszukiwanie DuckDuckGo możesz otworzyć przyciskiem powyżej.',
+      'DuckDuckGo не вернул мгновенных ответов. Откройте полный поиск по кнопке выше.': 'DuckDuckGo nie zwrócił natychmiastowych odpowiedzi. Otwórz pełne wyszukiwanie przyciskiem powyżej.',
+      'Глобальный поиск недоступен': 'Wyszukiwanie globalne jest niedostępne', 'DuckDuckGo не ответил вовремя': 'DuckDuckGo nie odpowiedział na czas',
+      'Не удалось подключиться к DuckDuckGo': 'Nie udało się połączyć z DuckDuckGo', 'DuckDuckGo вернул не JSON': 'DuckDuckGo zwrócił nieprawidłowy JSON',
+      'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.': 'Szuka w sekcjach, zakładkach narzędzi, przykładach ASCL, szablonach promptów, poleceniach palety, wersjach i plikach API. Wyszukiwanie globalne przez DuckDuckGo: natychmiastowe odpowiedzi, powiązane tematy i link do pełnego wyszukiwania.'
     }
   };
 
@@ -332,7 +348,9 @@
     { src: '^Символов: (.+?) · слов: (.+?) · уникальных: (.+?) · предложений: (.+?) · абзацев: (.+?) · строк: (.+?) · чтение: (.+?) · ~токенов: (.+)$',
       ru: 'Символов: {0} · слов: {1} · уникальных: {2} · предложений: {3} · абзацев: {4} · строк: {5} · чтение: {6} · ~токенов: {7}',
       en: 'Characters: {0} · words: {1} · unique: {2} · sentences: {3} · paragraphs: {4} · lines: {5} · reading: {6} · ~tokens: {7}',
-      pl: 'Znaki: {0} · słowa: {1} · unikalne: {2} · zdania: {3} · akapity: {4} · wiersze: {5} · czytanie: {6} · ~tokeny: {7}' }
+      pl: 'Znaki: {0} · słowa: {1} · unikalne: {2} · zdania: {3} · akapity: {4} · wiersze: {5} · czytanie: {6} · ~tokeny: {7}' },
+    { src: '^DuckDuckGo вернул ошибку (\\d+)$', ru: 'DuckDuckGo вернул ошибку {0}',
+      en: 'DuckDuckGo returned error {0}', pl: 'DuckDuckGo zwrócił błąd {0}' }
   ].map(p => { try { return { re: new RegExp(p.src), ru: p.ru, en: p.en, pl: p.pl }; } catch (e) { return null; } }).filter(Boolean);
   patterns.unshift(...EXTRA_PATTERNS);
   const patternOverrideByRu = PATTERN_OVERRIDES;

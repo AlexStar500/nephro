@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — чат с нейросетью: OpenAI-совместимый API по ключу (OpenRouter, OpenAI, Groq, DeepSeek, Gemini). */
+/* NEPHRO HUB — чат с нейросетью: OpenAI-совместимый API по ключу (16 облачных провайдеров). */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};
@@ -14,7 +14,18 @@
     'Gemini (OpenAI-совместимость)': {
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', needsKey: true,
       hint: 'API-ключ из Google AI Studio; используется OpenAI-совместимый адрес Gemini.'
-    }
+    },
+    'Mistral': { baseUrl: 'https://api.mistral.ai/v1', model: 'mistral-small-latest', needsKey: true, hint: 'API-ключ из консоли Mistral AI (La Plateforme).' },
+    'Cerebras': { baseUrl: 'https://api.cerebras.ai/v1', model: 'llama-3.3-70b', needsKey: true, hint: 'Быстрый API-ключ в Cerebras Cloud; есть бесплатный лимит.' },
+    'Together': { baseUrl: 'https://api.together.xyz/v1', model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', needsKey: true, hint: 'API-ключ из Together AI; есть бесплатные модели.' },
+    'Fireworks': { baseUrl: 'https://api.fireworks.ai/inference/v1', model: 'accounts/fireworks/models/llama-v3p3-70b-instruct', needsKey: true, hint: 'API-ключ из Fireworks AI.' },
+    'xAI': { baseUrl: 'https://api.x.ai/v1', model: 'grok-2-latest', needsKey: true, hint: 'API-ключ из консоли xAI (модели Grok).' },
+    'Perplexity': { baseUrl: 'https://api.perplexity.ai', model: 'sonar', needsKey: true, hint: 'API-ключ из Perplexity; модели Sonar отвечают со ссылками.' },
+    'Moonshot': { baseUrl: 'https://api.moonshot.ai/v1', model: 'moonshot-v1-8k', needsKey: true, hint: 'API-ключ из платформы Moonshot AI (Kimi).' },
+    'Qwen (DashScope)': { baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus', needsKey: true, hint: 'API-ключ Alibaba Cloud DashScope; модели Qwen.' },
+    'GitHub Models': { baseUrl: 'https://models.inference.ai.azure.com', model: 'gpt-4o-mini', needsKey: true, hint: 'Personal access token GitHub с доступом к GitHub Models.' },
+    'SambaNova': { baseUrl: 'https://api.sambanova.ai/v1', model: 'Meta-Llama-3.3-70B-Instruct', needsKey: true, hint: 'API-ключ из SambaNova Cloud.' },
+    'Nebius': { baseUrl: 'https://api.studio.nebius.ai/v1', model: 'meta-llama/Meta-Llama-3.1-70B-Instruct', needsKey: true, hint: 'API-ключ из Nebius AI Studio.' }
   };
   const DEFAULT_PROVIDER = 'OpenRouter';
 
@@ -60,7 +71,7 @@
   function headersFor(cfg, stream) {
     const h = { 'Content-Type': 'application/json', 'Accept': stream ? 'text/event-stream' : 'application/json' };
     if (cfg.apiKey) h['Authorization'] = 'Bearer ' + cfg.apiKey;
-    if (/openrouter/i.test(cfg.baseUrl || '')) { h['HTTP-Referer'] = 'https://nephro.rb-o.ru/'; h['X-Title'] = 'NEPHRO STUDIO'; }
+    if (/openrouter/i.test(cfg.baseUrl || '')) { h['HTTP-Referer'] = 'https://nephro.rb-o.ru/'; h['X-Title'] = 'NEPHRO HUB'; }
     return h;
   }
 

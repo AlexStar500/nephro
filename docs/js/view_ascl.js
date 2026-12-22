@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — ASCL-лаборатория (браузер): редактор, превью, примеры, декодер. */
+/* NEPHRO HUB — ASCL-лаборатория (браузер): редактор, превью, примеры, декодер. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

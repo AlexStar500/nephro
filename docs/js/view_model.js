@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — 3D-лаборатория (браузер): генераторы, предпросмотр, экспорт. */
+/* NEPHRO HUB — 3D-лаборатория (браузер): генераторы, предпросмотр, экспорт. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

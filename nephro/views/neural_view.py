@@ -479,7 +479,7 @@ class NeuralView(BaseView):
             initialdir=self.app.last_dir("chat"))
         if not path:
             return
-        lines = ["# Диалог с нейросетью — NEPHRO STUDIO", "",
+        lines = ["# Диалог с нейросетью — NEPHRO HUB", "",
                  f"- Провайдер: {self.cfg.provider}", f"- Модель: {self.cfg.model}", ""]
         for m in self.messages:
             who = "## Вы" if m.get("role") == "user" else "## Нейросеть"
@@ -488,7 +488,7 @@ class NeuralView(BaseView):
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write("\n".join(lines))
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось сохранить диалог:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось сохранить диалог:\n{exc}", parent=self)
             return
         self.app.remember_dir("chat", path)
         self.app.set_status(f"Диалог сохранён: {path}", "good")
@@ -528,7 +528,7 @@ class NeuralView(BaseView):
             img.load()
             img = img.convert("RGBA")
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть картинку:\n{exc}", parent=self)
             return
         if img.width * img.height > 9_000_000:
             self.set_status_chat("Картинка слишком большая для перевода в ASCL-текст (предел 9 Мп).", WARN)

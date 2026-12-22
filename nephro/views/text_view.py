@@ -133,10 +133,10 @@ class TextView(BaseView):
                     continue
             text = text if text is not None else data.decode("utf-8", errors="replace")
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть файл:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть файл:\n{exc}", parent=self)
             return
         if len(text) > 400_000:
-            if not messagebox.askyesno("NEPHRO STUDIO",
+            if not messagebox.askyesno("NEPHRO HUB",
                                        f"Файл большой ({len(text)} символов). Загрузить только первые 400 000?",
                                        parent=self):
                 return
@@ -338,7 +338,7 @@ class TextView(BaseView):
             else:
                 res = textgen.transform_text(src, op)
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Операция не удалась:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Операция не удалась:\n{exc}", parent=self)
             return
         set_text(self.tools_out, res)
         self.app.set_status(f"Операция «{op}» применена: {len(src)} → {len(res)} символов", "good")
@@ -395,7 +395,7 @@ class TextView(BaseView):
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось сохранить:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось сохранить:\n{exc}", parent=self)
             return
         self.app.remember_dir("text", path)
         self.app.set_status(f"Сохранено: {path}", "good")

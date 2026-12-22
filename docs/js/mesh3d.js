@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — 3D: 10 процедурных генераторов, экспорт OBJ/STL/PLY/GLTF, рендер на Canvas 2D. */
+/* NEPHRO HUB — 3D: 10 процедурных генераторов, экспорт OBJ/STL/PLY/GLTF, рендер на Canvas 2D. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};
@@ -440,7 +440,7 @@
 
   function toOBJ(mesh) {
     const st = stats(mesh);
-    const lines = ['# NEPHRO STUDIO — procedural mesh', '# generator: ' + mesh.name,
+    const lines = ['# NEPHRO HUB — procedural mesh', '# generator: ' + mesh.name,
       `# vertices: ${st.vertices}  faces: ${st.faces}  triangles: ${st.triangles}`, 'o ' + mesh.name];
     for (const v of mesh.vertices) lines.push(`v ${fmt6(v[0])} ${fmt6(v[1])} ${fmt6(v[2])}`);
     for (const f of mesh.faces) lines.push('f ' + f.map(i => i + 1).join(' '));
@@ -449,7 +449,7 @@
 
   function toSTLBytes(mesh) {
     const tris = triangles(mesh), buf = new ArrayBuffer(84 + tris.length * 50), dv = new DataView(buf);
-    const header = 'NEPHRO STUDIO binary STL';
+    const header = 'NEPHRO HUB binary STL';
     for (let i = 0; i < Math.min(80, header.length); i++) dv.setUint8(i, header.charCodeAt(i));
     dv.setUint32(80, tris.length, true);
     let off = 84;
@@ -468,7 +468,7 @@
   function toPLY(mesh) {
     const tris = triangles(mesh);
     const hasCol = mesh.colors && mesh.colors.length === mesh.vertices.length;
-    const lines = ['ply', 'format ascii 1.0', 'comment NEPHRO STUDIO', `element vertex ${mesh.vertices.length}`,
+    const lines = ['ply', 'format ascii 1.0', 'comment NEPHRO HUB', `element vertex ${mesh.vertices.length}`,
       'property float x', 'property float y', 'property float z'];
     if (hasCol) lines.push('property uchar red', 'property uchar green', 'property uchar blue');
     lines.push(`element face ${tris.length}`, 'property list uchar int vertex_indices', 'end_header');
@@ -515,7 +515,7 @@
     const blob = new Uint8Array(total);
     let off = 0; for (const c of chunks) { blob.set(c, off); off += c.length; }
     const doc = {
-      asset: { version: '2.0', generator: 'NEPHRO STUDIO' }, scene: 0, scenes: [{ nodes: [0] }],
+      asset: { version: '2.0', generator: 'NEPHRO HUB' }, scene: 0, scenes: [{ nodes: [0] }],
       nodes: [{ mesh: 0, name: mesh.name }],
       meshes: [{ name: mesh.name, primitives: [{ attributes, indices: accessors.length - 1, mode: 4 }] }],
       buffers: [{ byteLength: total, uri: 'data:application/octet-stream;base64,' + T.bytesToB64(blob) }],

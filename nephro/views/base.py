@@ -95,7 +95,7 @@ class BaseView(ttk.Frame):
             return
         msg = str(exc) or exc.__class__.__name__
         self.app.set_status(f"Ошибка: {msg.splitlines()[0]}", "err")
-        messagebox.showerror("NEPHRO STUDIO", msg, parent=self)
+        messagebox.showerror("NEPHRO HUB", msg, parent=self)
 
 
 class ParamEditor(tk.Frame):

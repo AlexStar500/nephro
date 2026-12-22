@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — перевод текста (Google Translate gtx + MyMemory). */
+/* NEPHRO HUB — перевод текста (Google Translate gtx + MyMemory). */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

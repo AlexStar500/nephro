@@ -1,7 +1,7 @@
 {
-  "name": "NEPHRO STUDIO",
-  "version": "1.1.0",
-  "time": "2026-12-22 23:46:38",
+  "name": "NEPHRO HUB",
+  "version": "1.2.0",
+  "time": "2026-12-23 00:11:03",
   "copyright": "(c) R.b.o. 2026",
   "license": "Apache-2.0",
   "site_languages": [
@@ -10,6 +10,21 @@
     "pl"
   ],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-23",
+      "title": "Nephro Hub: новая главная, статьи, Википедия и стили текста",
+      "changes": [
+        "Переименование Nephro Studio → Nephro Hub: новый логотип-текст, заголовки, подвал и документация.",
+        "Новая главная страница в духе поисковика: большая строка поиска с режимами «Везде», «Сайт», «Интернет», «Википедия», «Статьи», кнопка «Мне повезёт» и плитки всех разделов.",
+        "Раздел «Статьи»: встроенные статьи с поиском, категориями и чтением прямо на сайте.",
+        "Раздел «Википедия»: поиск и чтение статей Википедии на русском, английском и польском языках.",
+        "Глобальный поиск: DuckDuckGo и Википедия вместе, не меньше 5 результатов, мгновенные ответы и ссылки.",
+        "Нейросеть: 16 облачных провайдеров (OpenRouter, OpenAI, Groq, DeepSeek, Gemini, Mistral, Cerebras, Together, Fireworks, xAI, Perplexity, Moonshot, Qwen, GitHub Models, SambaNova, Nebius).",
+        "Стиль текста: Unicode-шрифты, регистр, декоративные стили и Markdown-форматирование для сообщений нейросети и отдельная вкладка в утилитах.",
+        "Улучшены переводы интерфейса RU / EN / PL и история версий."
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-22",
@@ -45,9 +60,14 @@
   ],
   "modules": [
     {
+      "route": "home",
+      "title": "Главная",
+      "desc": "Поиск как на главной поисковика, плитки разделов и статьи"
+    },
+    {
       "route": "search",
       "title": "Поиск",
-      "desc": "Поиск по разделам, инструментам, примерам и API"
+      "desc": "Поиск по сайту, статьи, DuckDuckGo и Википедия"
     },
     {
       "route": "ascl",
@@ -72,7 +92,17 @@
     {
       "route": "neural",
       "title": "Нейросеть",
-      "desc": "Чат с OpenAI-совместимым API"
+      "desc": "Чат с 16 OpenAI-совместимыми провайдерами и стилем текста"
+    },
+    {
+      "route": "articles",
+      "title": "Статьи",
+      "desc": "Встроенные статьи и руководства"
+    },
+    {
+      "route": "wikipedia",
+      "title": "Википедия",
+      "desc": "Поиск и чтение статей Википедии"
     },
     {
       "route": "passwords",
@@ -97,12 +127,12 @@
     {
       "route": "tools",
       "title": "Утилиты",
-      "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR, шифры, таймер, блокнот"
+      "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR, шифры, таймер, стиль текста, блокнот"
     },
     {
       "route": "versions",
       "title": "История версий",
-      "desc": "Что нового в версиях 1.1.0 и 1.0.0"
+      "desc": "Что нового в версиях 1.2.0, 1.1.0 и 1.0.0"
     }
   ],
   "ascl": {
@@ -997,8 +1027,12 @@
     "calculator",
     "timer",
     "stopwatch",
+    "text_style",
     "notes",
-    "versions"
+    "versions",
+    "articles",
+    "wikipedia",
+    "duckduckgo"
   ],
   "gradients": {
     "types": [
@@ -1030,9 +1064,21 @@
       "OpenAI",
       "Groq",
       "DeepSeek",
-      "Gemini (OpenAI-совместимость)"
+      "Gemini (OpenAI-совместимость)",
+      "Mistral",
+      "Cerebras",
+      "Together",
+      "Fireworks",
+      "xAI",
+      "Perplexity",
+      "Moonshot",
+      "Qwen (DashScope)",
+      "GitHub Models",
+      "SambaNova",
+      "Nebius"
     ],
-    "default_provider": "OpenRouter"
+    "default_provider": "OpenRouter",
+    "desktop_default_provider": "Pollinations (без ключа)"
   },
   "endpoints": [
     {

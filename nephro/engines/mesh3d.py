@@ -1,4 +1,4 @@
-"""3D-лаборатория Nephro Studio.
+"""3D-лаборатория Nephro Hub.
 
 Процедурные меши (примитивы, торический узел, суперформа, ландшафт, рельеф из
 картинки), экспорт в OBJ / STL / PLY / GLTF 2.0 и программный рендер (PIL).
@@ -648,7 +648,7 @@ def make_mesh(key: str, params: Optional[Dict[str, Any]] = None, **extra: Any) -
 def to_obj(mesh: Mesh) -> str:
     st = mesh.stats()
     lines = [
-        "# NEPHRO STUDIO — procedural mesh",
+        "# NEPHRO HUB — procedural mesh",
         f"# generator: {mesh.name}",
         f"# vertices: {st['vertices']}  faces: {st['faces']}  triangles: {st['triangles']}",
         f"o {mesh.name}",
@@ -660,7 +660,7 @@ def to_obj(mesh: Mesh) -> str:
 
 def to_stl_bytes(mesh: Mesh) -> bytes:
     tris = mesh.triangle_array()
-    header = b"NEPHRO STUDIO binary STL".ljust(80, b" ")
+    header = b"NEPHRO HUB binary STL".ljust(80, b" ")
     if len(tris) == 0:
         return header + struct.pack("<I", 0)
     v = mesh.vertices[tris]  # (T, 3, 3)
@@ -679,7 +679,7 @@ def to_ply(mesh: Mesh) -> str:
     tris = mesh.triangle_array()
     has_col = mesh.colors is not None and len(mesh.colors) == mesh.vertex_count
     lines = [
-        "ply", "format ascii 1.0", "comment NEPHRO STUDIO",
+        "ply", "format ascii 1.0", "comment NEPHRO HUB",
         f"element vertex {mesh.vertex_count}",
         "property float x", "property float y", "property float z",
     ]
@@ -737,7 +737,7 @@ def to_gltf(mesh: Mesh) -> str:
     blob = b"".join(chunks)
     uri = "data:application/octet-stream;base64," + base64.b64encode(blob).decode("ascii")
     doc = {
-        "asset": {"version": "2.0", "generator": "NEPHRO STUDIO"},
+        "asset": {"version": "2.0", "generator": "NEPHRO HUB"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": [{"mesh": 0, "name": mesh.name}],

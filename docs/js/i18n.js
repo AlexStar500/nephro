@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — i18n: русский (по умолчанию), English, Polski. */
+/* NEPHRO HUB — i18n: русский (по умолчанию), English, Polski. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};
@@ -58,7 +58,36 @@
       'DuckDuckGo не вернул мгновенных ответов. Откройте полный поиск по кнопке выше.': 'DuckDuckGo returned no instant answers. Open full search with the button above.',
       'Глобальный поиск недоступен': 'Global search is unavailable', 'DuckDuckGo не ответил вовремя': 'DuckDuckGo did not respond in time',
       'Не удалось подключиться к DuckDuckGo': 'Could not connect to DuckDuckGo', 'DuckDuckGo вернул не JSON': 'DuckDuckGo returned invalid JSON',
-      'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.': 'Searches sections, utility tabs, ASCL examples, prompt templates, palette commands, versions and API files. Global search uses DuckDuckGo: instant answers, related topics and a link to full search.'
+      'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.': 'Searches sections, utility tabs, ASCL examples, prompt templates, palette commands, versions and API files. Global search uses DuckDuckGo: instant answers, related topics and a link to full search.',
+      'Найти': 'Search', 'Мне повезёт': "I'm Feeling Lucky", 'Сайт': 'Site', 'Все разделы': 'All sections', 'Все статьи': 'All articles',
+      'Статьи и руководства': 'Articles and guides', 'Статья не найдена': 'Article not found', 'Другие статьи': 'More articles',
+      'Читать': 'Read', 'Искать по сайту': 'Search site', 'Поиск по статьям…': 'Search articles…',
+      'Что найти в Википедии?': 'Search Wikipedia', 'К поиску': 'Back to search', 'Открыть в Википедии': 'Open on Wikipedia',
+      'Читать полностью в Википедии': 'Read full article on Wikipedia', 'Статья из Википедии': 'Wikipedia article',
+      'Загружаю статью из Википедии…': 'Loading Wikipedia article…', 'Не удалось открыть статью': 'Could not open article',
+      'Открыть поиск в Википедии': 'Open Wikipedia search', 'Википедия': 'Wikipedia',
+      'Генератор, шаблоны промптов, операции': 'Generator, prompt templates, operations',
+      'Сглаживание, фильтры, палитра, ASCII': 'Smoothing, filters, palette, ASCII',
+      '16 провайдеров, ключ в браузере, стиль текста': '16 providers, key in browser, text styling',
+      'Поиск и чтение статей на разных языках': 'Search and read articles in many languages',
+      'Проверка надёжности, генератор, утечки': 'Strength check, generator, breaches',
+      'CSS-градиенты и экспорт в PNG': 'CSS gradients and PNG export', '90+ языков, быстрые пары': '90+ languages, quick pairs',
+      'Выражения, функции, история': 'Expressions, functions, history', 'Сайт, DuckDuckGo и Википедия': 'Site, DuckDuckGo and Wikipedia',
+      'Цвет, JSON, даты, единицы, QR, шифры, таймер, блокнот': 'Color, JSON, dates, units, QR, ciphers, timer, notepad',
+      'Что нового в 1.2.0, 1.1.0 и 1.0.0': "What's new in 1.2.0, 1.1.0 and 1.0.0",
+      'Поиск по сайту, интернету, Википедии и статьям…': 'Search the site, web, Wikipedia and articles…',
+      'Поиск по сайту, интернету, Википедии и статьям — и все инструменты в одном месте': 'Search the site, web, Wikipedia and articles — all tools in one place',
+      'Как пользоваться Nephro Hub': 'How to use Nephro Hub', 'Поиск: сайт, DuckDuckGo и Википедия': 'Search: site, DuckDuckGo and Wikipedia',
+      'ASCL: картинки кодом': 'ASCL: pictures as code', 'Нейросеть: 16 провайдеров и стиль текста': 'AI chat: 16 providers and text styling',
+      'Пароли и безопасность': 'Passwords and security', 'Стиль текста и Markdown': 'Text styling and Markdown',
+      'Обзор': 'Overview', 'Безопасность': 'Security',
+      'Жирный': 'Bold', 'Курсив': 'Italic', 'Жирный курсив': 'Bold italic', 'Жирный без засечек': 'Bold sans serif',
+      'Курсив без засечек': 'Italic sans serif', 'Без засечек': 'Sans serif', 'Моноширинный': 'Monospace', 'Рукописный': 'Script',
+      'Жирный рукописный': 'Bold script', 'Готический': 'Fraktur', 'Жирный готический': 'Bold fraktur', 'Контурный': 'Double-struck',
+      'Капитель': 'Small caps', 'В кружках': 'Circled', 'Широкий': 'Fullwidth', 'ЗАГЛАВНЫЕ': 'UPPERCASE',
+      'Каждое Слово': 'Title Case', 'Зачёркнутый': 'Strikethrough', 'Подчёркнутый': 'Underline', 'С пробелами': 'Spaced',
+      'Вверх ногами': 'Upside down', 'Markdown: жирный': 'Markdown: bold', 'Markdown: курсив': 'Markdown: italic',
+      'Markdown: заголовок': 'Markdown: heading', 'Markdown: цитата': 'Markdown: quote', 'Markdown: код': 'Markdown: code'
     },
     pl: {
       'Главная': 'Główna', 'Нейросеть': 'Czat AI', 'Справка': 'Pomoc', 'Команды': 'Polecenia',
@@ -112,7 +141,36 @@
       'DuckDuckGo не вернул мгновенных ответов. Откройте полный поиск по кнопке выше.': 'DuckDuckGo nie zwrócił natychmiastowych odpowiedzi. Otwórz pełne wyszukiwanie przyciskiem powyżej.',
       'Глобальный поиск недоступен': 'Wyszukiwanie globalne jest niedostępne', 'DuckDuckGo не ответил вовремя': 'DuckDuckGo nie odpowiedział na czas',
       'Не удалось подключиться к DuckDuckGo': 'Nie udało się połączyć z DuckDuckGo', 'DuckDuckGo вернул не JSON': 'DuckDuckGo zwrócił nieprawidłowy JSON',
-      'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.': 'Szuka w sekcjach, zakładkach narzędzi, przykładach ASCL, szablonach promptów, poleceniach palety, wersjach i plikach API. Wyszukiwanie globalne przez DuckDuckGo: natychmiastowe odpowiedzi, powiązane tematy i link do pełnego wyszukiwania.'
+      'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.': 'Szuka w sekcjach, zakładkach narzędzi, przykładach ASCL, szablonach promptów, poleceniach palety, wersjach i plikach API. Wyszukiwanie globalne przez DuckDuckGo: natychmiastowe odpowiedzi, powiązane tematy i link do pełnego wyszukiwania.',
+      'Найти': 'Szukaj', 'Мне повезёт': 'Szczęśliwy traf', 'Сайт': 'Strona', 'Все разделы': 'Wszystkie sekcje', 'Все статьи': 'Wszystkie artykuły',
+      'Статьи и руководства': 'Artykuły i poradniki', 'Статья не найдена': 'Nie znaleziono artykułu', 'Другие статьи': 'Inne artykuły',
+      'Читать': 'Czytaj', 'Искать по сайту': 'Szukaj na stronie', 'Поиск по статьям…': 'Szukaj w artykułach…',
+      'Что найти в Википедии?': 'Czego szukać w Wikipedii?', 'К поиску': 'Do wyszukiwania', 'Открыть в Википедии': 'Otwórz w Wikipedii',
+      'Читать полностью в Википедии': 'Czytaj całość w Wikipedii', 'Статья из Википедии': 'Artykuł z Wikipedii',
+      'Загружаю статью из Википедии…': 'Ładuję artykuł z Wikipedii…', 'Не удалось открыть статью': 'Nie udało się otworzyć artykułu',
+      'Открыть поиск в Википедии': 'Otwórz wyszukiwanie w Wikipedii', 'Википедия': 'Wikipedia',
+      'Генератор, шаблоны промптов, операции': 'Generator, szablony promptów, operacje',
+      'Сглаживание, фильтры, палитра, ASCII': 'Wygładzanie, filtry, paleta, ASCII',
+      '16 провайдеров, ключ в браузере, стиль текста': '16 dostawców, klucz w przeglądarce, styl tekstu',
+      'Поиск и чтение статей на разных языках': 'Wyszukiwanie i czytanie artykułów w różnych językach',
+      'Проверка надёжности, генератор, утечки': 'Sprawdzanie siły, generator, wycieki',
+      'CSS-градиенты и экспорт в PNG': 'Gradienty CSS i eksport do PNG', '90+ языков, быстрые пары': '90+ języków, szybkie pary',
+      'Выражения, функции, история': 'Wyrażenia, funkcje, historia', 'Сайт, DuckDuckGo и Википедия': 'Strona, DuckDuckGo i Wikipedia',
+      'Цвет, JSON, даты, единицы, QR, шифры, таймер, блокнот': 'Kolor, JSON, daty, jednostki, QR, szyfry, timer, notatnik',
+      'Что нового в 1.2.0, 1.1.0 и 1.0.0': 'Co nowego w 1.2.0, 1.1.0 i 1.0.0',
+      'Поиск по сайту, интернету, Википедии и статьям…': 'Szukaj na stronie, w internecie, Wikipedii i artykułach…',
+      'Поиск по сайту, интернету, Википедии и статьям — и все инструменты в одном месте': 'Szukaj na stronie, w internecie, Wikipedii i artykułach — wszystkie narzędzia w jednym miejscu',
+      'Как пользоваться Nephro Hub': 'Jak korzystać z Nephro Hub', 'Поиск: сайт, DuckDuckGo и Википедия': 'Wyszukiwanie: strona, DuckDuckGo i Wikipedia',
+      'ASCL: картинки кодом': 'ASCL: obrazy kodem', 'Нейросеть: 16 провайдеров и стиль текста': 'Czat AI: 16 dostawców i styl tekstu',
+      'Пароли и безопасность': 'Hasła i bezpieczeństwo', 'Стиль текста и Markdown': 'Styl tekstu i Markdown',
+      'Обзор': 'Przegląd', 'Безопасность': 'Bezpieczeństwo',
+      'Жирный': 'Pogrubiony', 'Курсив': 'Kursywa', 'Жирный курсив': 'Pogrubiona kursywa', 'Жирный без засечек': 'Pogrubienie bezszeryfowe',
+      'Курсив без засечек': 'Kursywa bezszeryfowa', 'Без засечек': 'Bezszeryfowy', 'Моноширинный': 'Monospace', 'Рукописный': 'Pismo odręczne',
+      'Жирный рукописный': 'Pogrubione pismo odręczne', 'Готический': 'Gotyk', 'Жирный готический': 'Pogrubiony gotyk', 'Контурный': 'Kontur',
+      'Капитель': 'Kapitaliki', 'В кружках': 'W kółkach', 'Широкий': 'Szeroki', 'ЗАГЛАВНЫЕ': 'WIELKIE LITERY',
+      'Каждое Слово': 'Każde Słowo', 'Зачёркнутый': 'Przekreślony', 'Подчёркнутый': 'Podkreślony', 'С пробелами': 'Ze spacjami',
+      'Вверх ногами': 'Do góry nogami', 'Markdown: жирный': 'Markdown: pogrubiony', 'Markdown: курсив': 'Markdown: kursywa',
+      'Markdown: заголовок': 'Markdown: nagłówek', 'Markdown: цитата': 'Markdown: cytat', 'Markdown: код': 'Markdown: kod'
     }
   };
 
@@ -350,7 +408,9 @@
       en: 'Characters: {0} · words: {1} · unique: {2} · sentences: {3} · paragraphs: {4} · lines: {5} · reading: {6} · ~tokens: {7}',
       pl: 'Znaki: {0} · słowa: {1} · unikalne: {2} · zdania: {3} · akapity: {4} · wiersze: {5} · czytanie: {6} · ~tokeny: {7}' },
     { src: '^DuckDuckGo вернул ошибку (\\d+)$', ru: 'DuckDuckGo вернул ошибку {0}',
-      en: 'DuckDuckGo returned error {0}', pl: 'DuckDuckGo zwrócił błąd {0}' }
+      en: 'DuckDuckGo returned error {0}', pl: 'DuckDuckGo zwrócił błąd {0}' },
+    { src: '^Википедия: найдено (\\d+)$', ru: 'Википедия: найдено {0}',
+      en: 'Wikipedia: found {0}', pl: 'Wikipedia: znaleziono {0}' }
   ].map(p => { try { return { re: new RegExp(p.src), ru: p.ru, en: p.en, pl: p.pl }; } catch (e) { return null; } }).filter(Boolean);
   patterns.unshift(...EXTRA_PATTERNS);
   const patternOverrideByRu = PATTERN_OVERRIDES;
@@ -389,10 +449,10 @@
   function translateSingle(core, depth) {
     if (!core || !CYR.test(core)) return core;
     if (lang === 'ru') return core;
-    // заголовок вкладки браузера: «Раздел — NEPHRO STUDIO»
-    if (core.endsWith(' — NEPHRO STUDIO')) {
-      const head = core.slice(0, -' — NEPHRO STUDIO'.length);
-      return translateSingle(head, depth) + ' — NEPHRO STUDIO';
+    // заголовок вкладки браузера: «Раздел — NEPHRO HUB»
+    if (core.endsWith(' — NEPHRO HUB')) {
+      const head = core.slice(0, -' — NEPHRO HUB'.length);
+      return translateSingle(head, depth) + ' — NEPHRO HUB';
     }
     const exact = lookupExact(core);
     if (exact != null) return exact;

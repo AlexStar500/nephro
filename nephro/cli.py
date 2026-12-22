@@ -1,4 +1,4 @@
-"""Командная строка NEPHRO STUDIO: ASCL, текст, картинки, 3D-модели, утилиты."""
+"""Командная строка NEPHRO HUB: ASCL, текст, картинки, 3D-модели, утилиты."""
 from __future__ import annotations
 
 import argparse

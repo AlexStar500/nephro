@@ -1,4 +1,4 @@
-﻿/* NEPHRO STUDIO — Нейро-чат в браузере: OpenAI-совместимый API, стриминг, ASCL-режим. */
+﻿/* NEPHRO HUB — Нейро-чат в браузере: OpenAI-совместимый API, стриминг, ASCL-режим. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;
@@ -63,7 +63,7 @@
         h('button', { class: 'btn small', onclick: () => { sysText.value = ''; collectCfg(true); } }, 'Очистить')),
       h('div', { class: 'hint', style: { marginTop: '8px' } }, 'ASCL-промпт учит модель рисовать картинки кодом: <img ...> → PNG. Работает с любой текстовой LLM.'));
     const localNote = h('div', { class: 'card soft' },
-      h('div', { class: 'hint' }, h('b', { class: 'cyan' }, 'Нужен API-ключ '), 'выбранного сервиса. Ключ хранится только в localStorage и отправляется только этому сервису. У OpenRouter есть бесплатные модели — добавьте суффикс :free к названию, например deepseek/deepseek-chat-v3-0324:free.'));
+      h('div', { class: 'hint' }, h('b', { class: 'cyan' }, 'Нужен API-ключ '), 'выбранного сервиса. Ключ хранится только в localStorage и отправляется только этому сервису. Доступно 16 сервисов: OpenRouter, OpenAI, Groq, DeepSeek, Gemini, Mistral, Cerebras, Together, Fireworks, xAI, Perplexity, Moonshot, Qwen, GitHub Models, SambaNova и Nebius. У OpenRouter есть бесплатные модели — добавьте суффикс :free к названию.'));
 
     // ---------------- чат ----------------
     const chatLog = h('div', { class: 'chat-log' });
@@ -78,7 +78,16 @@
       h('button', { class: 'btn small', onclick: saveChat }, 'В .md'),
       h('button', { class: 'btn cyan small', onclick: sendAsclFromAnswer }, 'ASCL из ответа → открыть'),
       h('button', { class: 'btn small', onclick: attachImageAscl }, 'Картинка → ASCL'));
-    const chatCard = h('div', { class: 'chat-card' }, bar, chatLog,
+    const formatBar = h('div', { class: 'toolbar chat-format' },
+      h('span', { class: 'small muted' }, 'Формат:'),
+      h('button', { class: 'btn small', title: 'Жирный', onclick: () => applyMd('bold') }, 'Жирный'),
+      h('button', { class: 'btn small', title: 'Курсив', onclick: () => applyMd('italic') }, 'Курсив'),
+      h('button', { class: 'btn small', title: 'Заголовок', onclick: () => applyMd('heading') }, 'Заголовок'),
+      h('button', { class: 'btn small', title: 'Список', onclick: () => applyMd('list') }, 'Список'),
+      h('button', { class: 'btn small', title: 'Цитата', onclick: () => applyMd('quote') }, 'Цитата'),
+      h('button', { class: 'btn small', title: 'Код', onclick: () => applyMd('code') }, 'Код'),
+      h('button', { class: 'btn small cyan', title: 'Стили текста', onclick: openStyleModal }, 'Стиль текста'));
+    const chatCard = h('div', { class: 'chat-card' }, bar, formatBar, chatLog,
       h('div', { class: 'chat-input-row' }, input, h('div', { class: 'chat-btns' }, sendBtn, stopBtn)),
       h('div', { class: 'row between' }, chatStatus, h('span', { class: 'small dim' }, 'Ключ хранится в браузере')));
 
@@ -96,7 +105,9 @@
       txt = esc(txt);
       txt = txt.replace(/`([^`\n]+)`/g, '<code class="inline">$1</code>');
       txt = txt.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      txt = txt.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
       txt = txt.replace(/^#{1,4}\s+(.+)$/gm, '<div class="md-h">$1</div>');
+      txt = txt.replace(/^>\s+(.+)$/gm, '<div class="md-quote">$1</div>');
       txt = txt.replace(/^(\s*)[-*]\s+(.+)$/gm, '$1<span class="md-li">• $2</span>');
       txt = txt.replace(/\u0000FENCE(\d+)\u0000/g, (m, i) => {
         const f = fences[Number(i)];
@@ -115,13 +126,67 @@
       UI.clear(chatLog);
       if (!persist.messages.length) {
         chatLog.appendChild(h('div', { class: 'msg welcome' },
-          h('div', { class: 'body' }, 'Выберите сервис слева, вставьте API-ключ и напишите сообщение. Ключ хранится только в вашем браузере. У OpenRouter есть бесплатные модели с суффиксом :free.\n\nКнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL. Готовый код из ответа открывается кнопкой «ASCL из ответа». Ctrl+Enter — отправить.')));
+          h('div', { class: 'body' }, 'Выберите сервис слева, вставьте API-ключ и напишите сообщение. Доступно 16 облачных провайдеров; ключ хранится только в вашем браузере. У OpenRouter есть бесплатные модели с суффиксом :free.\n\nКнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL. Готовый код из ответа открывается кнопкой «ASCL из ответа». Кнопки «Формат» и «Стиль текста» помогают оформить сообщение. Ctrl+Enter — отправить.')));
       } else {
         for (const m of persist.messages) chatLog.appendChild(msgEl(m));
       }
       chatLog.scrollTop = chatLog.scrollHeight;
     }
     function scrollChat() { chatLog.scrollTop = chatLog.scrollHeight; }
+    function applyMd(action) {
+      if (!NS.TextStyle) return;
+      const start = input.selectionStart == null ? input.value.length : input.selectionStart;
+      const end = input.selectionEnd == null ? start : input.selectionEnd;
+      const sel = input.value.slice(start, end) || 'текст';
+      const wrapped = NS.TextStyle.wrapMarkdown(sel, action);
+      input.value = input.value.slice(0, start) + wrapped + input.value.slice(end);
+      const pos = start + wrapped.length;
+      input.focus();
+      try { input.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function openStyleModal() {
+      const TS = NS.TextStyle;
+      if (!TS) { UI.toast('Стиль текста недоступен', 'err'); return; }
+      const selStart = input.selectionStart == null ? input.value.length : input.selectionStart;
+      const selEnd = input.selectionEnd == null ? selStart : input.selectionEnd;
+      const selected = input.value.slice(selStart, selEnd);
+      const initial = selected || input.value.trim() || 'Привет, мир! 123';
+      let currentKey = 'bold';
+      const ta = h('textarea', { class: 'editor', style: { height: '110px', minHeight: '80px', whiteSpace: 'pre-wrap' } });
+      ta.value = initial;
+      const preview = h('div', { class: 'out-box', 'data-no-i18n': '', style: { minHeight: 'auto', marginTop: '10px', whiteSpace: 'pre-wrap', fontSize: '18px' } });
+      const grid = h('div', { class: 'style-grid' });
+      const btns = [];
+      function update() {
+        preview.textContent = TS.applyStyle(ta.value, currentKey);
+        btns.forEach(([k, b]) => b.classList.toggle('active-toggle', k === currentKey));
+      }
+      for (const st of TS.STYLES) {
+        const b = h('button', { class: 'btn small ghost', onclick: () => { currentKey = st.key; update(); } }, st.label);
+        btns.push([st.key, b]); grid.appendChild(b);
+      }
+      ta.addEventListener('input', update);
+      UI.openModal({
+        title: 'Стиль текста',
+        body: h('div', {},
+          h('div', { class: 'hint', style: { marginBottom: '8px' } }, 'Выберите стиль, отредактируйте текст и вставьте результат в сообщение. Unicode-стили работают для латиницы и цифр; регистр, зачёркивание, подчёркивание, пробелы, перевёрнутый текст и Markdown — для любого текста.'),
+          ta, preview, grid),
+        actions: [
+          h('button', { class: 'btn small', onclick: () => UI.copyText(preview.textContent, 'Стилизованный текст скопирован') }, 'Копировать'),
+          h('button', { class: 'btn small primary', onclick: () => {
+            const text = preview.textContent;
+            input.value = input.value.slice(0, selStart) + text + input.value.slice(selEnd);
+            const pos = selStart + text.length;
+            UI.closeModal(); input.focus();
+            try { input.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          } }, 'Вставить в сообщение'),
+          h('button', { class: 'btn small', onclick: UI.closeModal }, 'Закрыть')
+        ]
+      });
+      update();
+    }
     function setChatStatus(text, color) { chatStatus.textContent = text; chatStatus.style.color = color || ''; }
     function setStreamingUI(on) {
       streaming = on; sendBtn.disabled = on; stopBtn.disabled = !on; input.disabled = false;
@@ -235,7 +300,7 @@
     }
     function saveChat() {
       if (!persist.messages.length) { UI.toast('Диалог пуст — сохранять нечего', 'warn'); return; }
-      const lines = ['# Диалог с нейросетью — NEPHRO STUDIO', '', `- Провайдер: ${cfg.provider}`, `- Модель: ${cfg.model}`, ''];
+      const lines = ['# Диалог с нейросетью — NEPHRO HUB', '', `- Провайдер: ${cfg.provider}`, `- Модель: ${cfg.model}`, ''];
       for (const m of persist.messages) { lines.push(m.role === 'user' ? '## ▸ Ты' : m.role === 'assistant' ? '## ◆ Нейросеть' : '## ⚠ Ошибка', '', m.content, ''); }
       UI.download('nephro_chat.md', lines.join('\n'), 'text/markdown;charset=utf-8');
       UI.setStatus('Диалог сохранён: nephro_chat.md', 'good');

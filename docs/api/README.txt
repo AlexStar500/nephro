@@ -1,4 +1,4 @@
-NEPHRO STUDIO — API
+NEPHRO HUB — API
 ====================
 
 Сайт: https://nephro.rb-o.ru/
@@ -15,4 +15,4 @@ NEPHRO STUDIO — API
 
 Полный список файлов: /api/index.json и страница /#/api на сайте.
 
-NEPHRO STUDIO — (c) R.b.o. 2026 · Apache-2.0
+NEPHRO HUB — (c) R.b.o. 2026 · Apache-2.0

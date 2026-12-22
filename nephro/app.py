@@ -1,4 +1,4 @@
-"""NEPHRO STUDIO — главное окно: сайдбар, шапка, палитра команд, справка, статус-бар."""
+"""NEPHRO HUB — главное окно: сайдбар, шапка, палитра команд, справка, статус-бар."""
 from __future__ import annotations
 
 import os
@@ -156,7 +156,7 @@ class NephroApp(tk.Tk):
         logo.pack(side="left", padx=(0, 10))
         b_txt = tk.Frame(brand, bg=PANEL)
         b_txt.pack(side="left", fill="x", expand=True)
-        tk.Label(b_txt, text="NEPHRO STUDIO", bg=PANEL, fg=TEXT, font=(FONT_UI[0], 13, "bold")).pack(anchor="w")
+        tk.Label(b_txt, text="NEPHRO HUB", bg=PANEL, fg=TEXT, font=(FONT_UI[0], 13, "bold")).pack(anchor="w")
 
         tk.Frame(side, bg=BORDER, height=1).pack(fill="x", padx=14, pady=(0, 10))
         tk.Label(side, text="РАЗДЕЛЫ", bg=PANEL, fg=DIM, font=(FONT_UI_SM[0], 8, "bold")).pack(
@@ -207,7 +207,7 @@ class NephroApp(tk.Tk):
         self.status_lbl = tk.Label(status, text="Готово", bg=PANEL, fg=TEXT_SOFT, font=FONT_UI_SM, anchor="w")
         self.status_lbl.pack(side="left", fill="x", expand=True, padx=14)
         self.progress = ttk.Progressbar(status, mode="indeterminate", length=110, style="TProgressbar")
-        self.status_right = tk.Label(status, text=f"NEPHRO STUDIO {__version__}", bg=PANEL,
+        self.status_right = tk.Label(status, text=f"NEPHRO HUB {__version__}", bg=PANEL,
                                      fg=DIM, font=FONT_UI_SM)
         self.status_right.pack(side="right", padx=14)
 
@@ -475,7 +475,7 @@ class NephroApp(tk.Tk):
                     fn(*args)
             except Exception as exc:  # noqa: BLE001
                 self.set_status(f"Ошибка действия: {exc}", "err")
-                messagebox.showerror("NEPHRO STUDIO", str(exc), parent=self)
+                messagebox.showerror("NEPHRO HUB", str(exc), parent=self)
 
         self.after(60, run)
 
@@ -593,7 +593,7 @@ class NephroApp(tk.Tk):
             cb()
         except Exception as exc:  # noqa: BLE001
             self.set_status(f"Ошибка команды: {exc}", "err")
-            messagebox.showerror("NEPHRO STUDIO", str(exc), parent=self)
+            messagebox.showerror("NEPHRO HUB", str(exc), parent=self)
 
     def open_settings_folder(self) -> None:
         path = config.config_dir()
@@ -609,7 +609,7 @@ class NephroApp(tk.Tk):
                 subprocess.Popen(["xdg-open", path])
             self.set_status(f"Папка настроек: {path}", "info")
         except Exception as exc:  # noqa: BLE001
-            messagebox.showinfo("NEPHRO STUDIO", f"Настройки лежат здесь:\n{path}\n\n({exc})", parent=self)
+            messagebox.showinfo("NEPHRO HUB", f"Настройки лежат здесь:\n{path}\n\n({exc})", parent=self)
 
     # ------------------------------------------------------------- справка
     def open_help(self) -> None:
@@ -622,7 +622,7 @@ class NephroApp(tk.Tk):
                 self._help_win = None
         win = tk.Toplevel(self)
         self._help_win = win
-        win.title(f"NEPHRO STUDIO — справка (v{__version__})")
+        win.title(f"NEPHRO HUB — справка (v{__version__})")
         win.configure(bg=BG)
         win.transient(self)
         win.geometry("1020x760")
@@ -631,7 +631,7 @@ class NephroApp(tk.Tk):
         head = tk.Frame(win, bg=BG)
         head.pack(fill="x", padx=18, pady=(14, 8))
         tk.Label(head, text="Справка", bg=BG, fg=TEXT, font=theme.FONT_H2).pack(side="left")
-        tk.Label(head, text=f"NEPHRO STUDIO · v{__version__}", bg=BG, fg=MUTED,
+        tk.Label(head, text=f"NEPHRO HUB · v{__version__}", bg=BG, fg=MUTED,
                  font=FONT_UI_SM).pack(side="left", padx=12)
 
         body = tk.Frame(win, bg=BG)
@@ -694,7 +694,7 @@ class NephroApp(tk.Tk):
             except OSError:
                 readme_md = ""
         if not readme_md:
-            readme_md = "# NEPHRO STUDIO\n\nASCL, текст, изображения, 3D-модели и чат с нейросетью.\n"
+            readme_md = "# NEPHRO HUB\n\nASCL, текст, изображения, 3D-модели и чат с нейросетью.\n"
         docs.append(("Обзор", readme_md))
         try:
             instruct = ascl_mod.read_text(ascl_mod.INSTRUCT_PATH)
@@ -707,15 +707,15 @@ class NephroApp(tk.Tk):
     def show_help_doc(self, path: str, title: str = "Справка") -> None:
         """Отдельное окно с одним Markdown-документом."""
         if not os.path.isfile(path):
-            messagebox.showinfo("NEPHRO STUDIO", f"Документ не найден:\n{path}", parent=self)
+            messagebox.showinfo("NEPHRO HUB", f"Документ не найден:\n{path}", parent=self)
             return
         try:
             md = ascl_mod.read_text(path)
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось прочитать документ:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось прочитать документ:\n{exc}", parent=self)
             return
         win = tk.Toplevel(self)
-        win.title(f"{title} — NEPHRO STUDIO")
+        win.title(f"{title} — NEPHRO HUB")
         win.configure(bg=BG)
         win.transient(self)
         win.geometry("940x740")

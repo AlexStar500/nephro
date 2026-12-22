@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — UI-помощники: DOM, canvas-превью, модалки, тосты, markdown. */
+/* NEPHRO HUB — UI-помощники: DOM, canvas-превью, модалки, тосты, markdown. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

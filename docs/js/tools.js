@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — утилиты: кодировки, хеши, JSON, пароли, UUID, числа, транслит. */
+/* NEPHRO HUB — утилиты: кодировки, хеши, JSON, пароли, UUID, числа, транслит. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

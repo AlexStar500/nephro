@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — калькулятор выражений. */
+/* NEPHRO HUB — калькулятор выражений. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

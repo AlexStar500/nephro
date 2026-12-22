@@ -1,4 +1,4 @@
-"""Настройки Nephro Studio.
+"""Настройки Nephro Hub.
 
 Файл: %LOCALAPPDATA%\\NephroStudio\\settings.json
 (на других ОС — ~/.config/NephroStudio/settings.json).

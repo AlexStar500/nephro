@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — картинки: сглаживание пиксель-арта, 20 фильтров, ASCII, демо-пейзаж. */
+/* NEPHRO HUB — картинки: сглаживание пиксель-арта, 20 фильтров, ASCII, демо-пейзаж. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

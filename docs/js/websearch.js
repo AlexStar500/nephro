@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — глобальный поиск через DuckDuckGo Instant Answer API. */
+/* NEPHRO HUB — глобальный поиск через DuckDuckGo Instant Answer API. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};
@@ -54,16 +54,16 @@
     }
     if (Array.isArray(data.Results)) {
       for (const item of data.Results) {
-        if (out.results.length >= 6) break;
+        if (out.results.length >= 8) break;
         addItem(out.results, item);
       }
     }
     if (Array.isArray(data.RelatedTopics)) {
       for (const item of data.RelatedTopics) {
-        if (out.related.length >= 10) break;
+        if (out.related.length >= 12) break;
         if (item && Array.isArray(item.Topics)) {
           for (const sub of item.Topics) {
-            if (out.related.length >= 10) break;
+            if (out.related.length >= 12) break;
             addItem(out.related, sub);
           }
         } else {

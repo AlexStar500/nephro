@@ -65,18 +65,21 @@ def make_catalog(now: str = None) -> dict:
         "site_languages": ["ru", "en", "pl"],
         "changelog": VERSIONS,
         "modules": [
-            {"route": "search", "title": "Поиск", "desc": "Поиск по разделам, инструментам, примерам и API"},
+            {"route": "home", "title": "Главная", "desc": "Поиск как на главной поисковика, плитки разделов и статьи"},
+            {"route": "search", "title": "Поиск", "desc": "Поиск по сайту, статьи, DuckDuckGo и Википедия"},
             {"route": "ascl", "title": "ASCL", "desc": "Компилятор и декодер: картинка ⇄ код"},
             {"route": "text", "title": "Текст", "desc": "Цепь Маркова, шаблоны промптов, операции"},
             {"route": "image", "title": "Изображения", "desc": "Сглаживание пиксель-арта, 20 фильтров, ASCII, палитра"},
             {"route": "model", "title": "3D", "desc": "10 генераторов, экспорт OBJ/STL/PLY/GLTF, PNG-рендер"},
-            {"route": "neural", "title": "Нейросеть", "desc": "Чат с OpenAI-совместимым API"},
+            {"route": "neural", "title": "Нейросеть", "desc": "Чат с 16 OpenAI-совместимыми провайдерами и стилем текста"},
+            {"route": "articles", "title": "Статьи", "desc": "Встроенные статьи и руководства"},
+            {"route": "wikipedia", "title": "Википедия", "desc": "Поиск и чтение статей Википедии"},
             {"route": "passwords", "title": "Пароли", "desc": "Проверка надёжности и утечек, генератор паролей и фраз-паролей"},
             {"route": "gradients", "title": "Градиенты", "desc": "CSS-градиенты, пресеты, экспорт PNG"},
             {"route": "translate", "title": "Перевод", "desc": "Перевод текста на 90+ языков"},
             {"route": "calculator", "title": "Калькулятор", "desc": "Выражения, функции, история вычислений"},
-            {"route": "tools", "title": "Утилиты", "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR, шифры, таймер, блокнот"},
-            {"route": "versions", "title": "История версий", "desc": "Что нового в версиях 1.1.0 и 1.0.0"},
+            {"route": "tools", "title": "Утилиты", "desc": "Цвет, палитры, кодировки, JSON, хеши, случайное, даты, единицы, JWT, QR, шифры, таймер, стиль текста, блокнот"},
+            {"route": "versions", "title": "История версий", "desc": "Что нового в версиях 1.2.0, 1.1.0 и 1.0.0"},
         ],
         "ascl": {
             "examples": sorted(A.list_examples()),
@@ -103,10 +106,17 @@ def make_catalog(now: str = None) -> dict:
         "tools": ["search", "color", "harmony", "contrast", "palette", "base64", "url", "hex", "binary", "hash", "json",
                   "password", "password_check", "pwned_check", "passphrase", "uuid", "names", "number",
                   "random_numbers", "dice", "shuffle", "pick", "date", "date_diff", "units", "jwt", "url_parse", "qr",
-                  "caesar", "rot13", "morse", "roman", "html_entities", "calculator", "timer", "stopwatch", "notes", "versions"],
+                  "caesar", "rot13", "morse", "roman", "html_entities", "calculator", "timer", "stopwatch", "text_style", "notes", "versions",
+                  "articles", "wikipedia", "duckduckgo"],
         "gradients": {"types": ["linear", "radial", "conic"], "presets": ["Закат", "Океан", "Неон", "Лес", "Лаванда", "Огонь", "Радуга", "Сияние"]},
         "translate": {"languages": 90, "providers": ["Google Translate (gtx)", "MyMemory"]},
-        "llm": {"presets": ["OpenRouter", "OpenAI", "Groq", "DeepSeek", "Gemini (OpenAI-совместимость)"], "default_provider": "OpenRouter"},
+        "llm": {
+            "presets": ["OpenRouter", "OpenAI", "Groq", "DeepSeek", "Gemini (OpenAI-совместимость)",
+                        "Mistral", "Cerebras", "Together", "Fireworks", "xAI", "Perplexity", "Moonshot",
+                        "Qwen (DashScope)", "GitHub Models", "SambaNova", "Nebius"],
+            "default_provider": "OpenRouter",
+            "desktop_default_provider": "Pollinations (без ключа)",
+        },
         "endpoints": _api_endpoints(),
     }
 
@@ -226,7 +236,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
 
     # ---------- README статического API ----------
     _write_text(os.path.join(api, "README.txt"), (
-        "NEPHRO STUDIO — API\n"
+        "NEPHRO HUB — API\n"
         "====================\n\n"
         "Сайт: https://nephro.rb-o.ru/\n"
         "Базовый адрес файлов: https://nephro.rb-o.ru/api/\n\n"
@@ -239,7 +249,7 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
         "  curl -o demo.png https://nephro.rb-o.ru/api/image/demo.png\n"
         "  curl -o knot.gltf https://nephro.rb-o.ru/api/samples/torus_knot.gltf\n\n"
         "Полный список файлов: /api/index.json и страница /#/api на сайте.\n\n"
-        "NEPHRO STUDIO — (c) R.b.o. 2026 · Apache-2.0\n"
+        "NEPHRO HUB — (c) R.b.o. 2026 · Apache-2.0\n"
     ))
 
     summary = {

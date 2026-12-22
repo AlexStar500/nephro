@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — калькулятор выражений: рекурсивный разбор без eval. */
+/* NEPHRO HUB — калькулятор выражений: рекурсивный разбор без eval. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

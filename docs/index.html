@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NEPHRO STUDIO</title>
-  <meta name="description" content="Nephro Studio: ASCL, текст, изображения, 3D, пароли, градиенты, перевод и утилиты. Работает в браузере.">
+  <title>NEPHRO HUB</title>
+  <meta name="description" content="Nephro Hub: ASCL, текст, изображения, 3D, пароли, градиенты, перевод и утилиты. Работает в браузере.">
   <meta name="theme-color" content="#080b14">
-  <meta property="og:title" content="NEPHRO STUDIO">
+  <meta property="og:title" content="NEPHRO HUB">
   <meta property="og:description" content="ASCL, текст, изображения, 3D и API для curl.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nephro.rb-o.ru/">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
-  <link rel="stylesheet" href="css/style.css?v=1.1.0.2">
+  <link rel="stylesheet" href="css/style.css?v=1.2.0.2">
 </head>
 <body>
   <div id="app">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#/home" aria-label="NEPHRO STUDIO — на главную">
+      <a class="brand" href="#/home" aria-label="NEPHRO HUB — на главную">
         <img src="img/logo.svg" alt="">
-        <span class="brand-name">NEPHRO STUDIO</span>
+        <span class="brand-name">NEPHRO HUB</span>
       </a>
       <div class="side-label">РАЗДЕЛЫ</div>
       <nav id="nav" aria-label="Разделы"></nav>
       <div class="side-bottom">
         <div id="llmStatus" class="llm-dot">нейросеть не настроена</div>
-        <div class="muted small" style="margin-top:8px"><a href="#/versions" style="color:inherit">v1.1.0</a> · (c) R.b.o. 2026</div>
+        <div class="muted small" style="margin-top:8px"><a href="#/versions" style="color:inherit">v1.2.0</a> · (c) R.b.o. 2026</div>
       </div>
     </aside>
     <div class="main">
@@ -47,7 +47,7 @@
       <main id="view" class="view"></main>
       <footer class="statusbar">
         <span id="statusText">Готово</span>
-        <span class="status-right">NEPHRO STUDIO <a href="#/versions" style="color:inherit">1.1.0</a> · (c) R.b.o. 2026 · <a href="#/api" style="color:inherit">API</a></span>
+        <span class="status-right">NEPHRO HUB <a href="#/versions" style="color:inherit">1.2.0</a> · (c) R.b.o. 2026 · <a href="#/api" style="color:inherit">API</a></span>
       </footer>
     </div>
   </div>
@@ -59,34 +59,39 @@
       Статические файлы доступны напрямую: <a href="api/catalog.json">api/catalog.json</a>, <a href="api/ascl/prompt.txt">api/ascl/prompt.txt</a>.</div>
   </noscript>
 
-  <script src="js/tools.js?v=1.1.0.2"></script>
-  <script src="js/palette.js?v=1.1.0.2"></script>
-  <script src="js/extras.js?v=1.1.0.2"></script>
-  <script src="js/calc.js?v=1.1.0.2"></script>
-  <script src="js/data.js?v=1.1.0.2"></script>
-  <script src="js/textgen.js?v=1.1.0.2"></script>
-  <script src="js/ascl.js?v=1.1.0.2"></script>
-  <script src="js/imglab.js?v=1.1.0.2"></script>
-  <script src="js/mesh3d.js?v=1.1.0.2"></script>
-  <script src="js/llm.js?v=1.1.0.2"></script>
-  <script src="js/ui.js?v=1.1.0.2"></script>
-  <script src="js/view_home.js?v=1.1.0.2"></script>
-  <script src="js/view_ascl.js?v=1.1.0.2"></script>
-  <script src="js/view_text.js?v=1.1.0.2"></script>
-  <script src="js/view_image.js?v=1.1.0.2"></script>
-  <script src="js/view_model.js?v=1.1.0.2"></script>
-  <script src="js/view_neural.js?v=1.1.0.2"></script>
-  <script src="js/view_passwords.js?v=1.1.0.2"></script>
-  <script src="js/view_gradients.js?v=1.1.0.2"></script>
-  <script src="js/view_translate.js?v=1.1.0.2"></script>
-  <script src="js/view_tools.js?v=1.1.0.2"></script>
-  <script src="js/websearch.js?v=1.1.0.2"></script>
-  <script src="js/view_search.js?v=1.1.0.2"></script>
-  <script src="js/view_calculator.js?v=1.1.0.2"></script>
-  <script src="js/view_versions.js?v=1.1.0.2"></script>
-  <script src="js/view_api.js?v=1.1.0.2"></script>
-  <script src="js/i18n_data.js?v=1.1.0.2"></script>
-  <script src="js/i18n.js?v=1.1.0.2"></script>
-  <script src="js/app.js?v=1.1.0.2"></script>
+  <script src="js/tools.js?v=1.2.0.2"></script>
+  <script src="js/palette.js?v=1.2.0.2"></script>
+  <script src="js/extras.js?v=1.2.0.2"></script>
+  <script src="js/calc.js?v=1.2.0.2"></script>
+  <script src="js/textstyle.js?v=1.2.0.2"></script>
+  <script src="js/wiki.js?v=1.2.0.2"></script>
+  <script src="js/data.js?v=1.2.0.2"></script>
+  <script src="js/articles.js?v=1.2.0.2"></script>
+  <script src="js/textgen.js?v=1.2.0.2"></script>
+  <script src="js/ascl.js?v=1.2.0.2"></script>
+  <script src="js/imglab.js?v=1.2.0.2"></script>
+  <script src="js/mesh3d.js?v=1.2.0.2"></script>
+  <script src="js/llm.js?v=1.2.0.2"></script>
+  <script src="js/ui.js?v=1.2.0.2"></script>
+  <script src="js/view_home.js?v=1.2.0.2"></script>
+  <script src="js/view_ascl.js?v=1.2.0.2"></script>
+  <script src="js/view_text.js?v=1.2.0.2"></script>
+  <script src="js/view_image.js?v=1.2.0.2"></script>
+  <script src="js/view_model.js?v=1.2.0.2"></script>
+  <script src="js/view_neural.js?v=1.2.0.2"></script>
+  <script src="js/view_passwords.js?v=1.2.0.2"></script>
+  <script src="js/view_gradients.js?v=1.2.0.2"></script>
+  <script src="js/view_translate.js?v=1.2.0.2"></script>
+  <script src="js/view_tools.js?v=1.2.0.2"></script>
+  <script src="js/websearch.js?v=1.2.0.2"></script>
+  <script src="js/view_search.js?v=1.2.0.2"></script>
+  <script src="js/view_articles.js?v=1.2.0.2"></script>
+  <script src="js/view_wikipedia.js?v=1.2.0.2"></script>
+  <script src="js/view_calculator.js?v=1.2.0.2"></script>
+  <script src="js/view_versions.js?v=1.2.0.2"></script>
+  <script src="js/view_api.js?v=1.2.0.2"></script>
+  <script src="js/i18n_data.js?v=1.2.0.2"></script>
+  <script src="js/i18n.js?v=1.2.0.2"></script>
+  <script src="js/app.js?v=1.2.0.2"></script>
 </body>
 </html>

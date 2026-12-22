@@ -275,10 +275,10 @@ class ToolboxView(BaseView):
             img.load()
             img = img.convert("RGBA")
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть картинку:\n{exc}", parent=self)
             return
         if img.width * img.height > 25_000_000:
-            messagebox.showwarning("NEPHRO STUDIO", "Картинка слишком большая для извлечения палитры.", parent=self)
+            messagebox.showwarning("NEPHRO HUB", "Картинка слишком большая для извлечения палитры.", parent=self)
             return
         self.app.remember_dir("images", path)
         self._last_pal_img = img

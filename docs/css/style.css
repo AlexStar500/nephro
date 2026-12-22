@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO · Cortex edition — неоновая кора */
+/* NEPHRO HUB · Cortex edition — неоновая кора */
 :root {
   --bg: #080b14;
   --bg-soft: #0b1020;
@@ -391,6 +391,46 @@ label.check { display: inline-flex; align-items: center; gap: 7px; font-size: 13
 .version-date { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
 .version-changes { margin: 8px 0 0; padding-left: 20px; color: var(--text-soft); font-size: 13.5px; line-height: 1.6; }
 .version-changes li { margin-bottom: 3px; }
+.home-hub { max-width: 1100px; margin: 0 auto; }
+.home-hero { text-align: center; padding: 40px 14px 20px; }
+.home-brand { font-size: clamp(40px, 7vw, 72px); font-weight: 900; letter-spacing: -2px; line-height: 1.05; background: linear-gradient(92deg, #fff 10%, #c4b5fd 45%, #67e8f9 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.home-tagline { color: var(--muted); font-size: 15px; margin-top: 10px; }
+.home-search-form { display: flex; gap: 8px; max-width: 760px; margin: 22px auto 12px; flex-wrap: wrap; justify-content: center; }
+.home-search-input { flex: 1; min-width: 220px; font-size: 18px !important; padding: 14px 18px !important; border-radius: 999px !important; }
+.home-modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.home-mode { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 7px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 13px; transition: all .15s; }
+.home-mode:hover { color: #fff; background: var(--card); }
+.home-mode.active { color: #fff; background: var(--accent-soft); border-color: var(--accent); }
+.home-quick-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 13px; }
+.home-quick-links a { color: var(--muted); }
+.home-quick-links a:hover { color: var(--cyan); }
+.home-section { margin-top: 22px; }
+.home-section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.home-section-head h2 { margin: 0; font-size: 18px; }
+.home-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.home-tile { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--text); cursor: pointer; font-family: inherit; transition: all .15s; }
+.home-tile:hover { border-color: var(--accent); background: var(--card2); transform: translateY(-1px); }
+.home-tile-icon { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--accent-soft); color: var(--cyan); font-size: 16px; }
+.home-tile-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.home-tile-title { font-weight: 700; font-size: 14px; color: #fff; }
+.home-tile-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.article-card { display: flex; flex-direction: column; gap: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; color: var(--text); text-decoration: none; transition: all .15s; }
+.article-card:hover { border-color: var(--accent); background: var(--card2); text-decoration: none; transform: translateY(-1px); }
+.article-meta { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+.article-title { font-weight: 800; font-size: 16px; color: #fff; line-height: 1.3; }
+.article-excerpt { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+.article-read { font-size: 12.5px; color: var(--cyan); font-weight: 700; }
+.article-view { max-width: 860px; }
+.article-view .md { font-size: 15px; line-height: 1.65; }
+.article-view .md h2 { margin-top: 18px; }
+.wiki-article { max-width: 900px; }
+.wiki-thumb { float: right; max-width: 240px; width: 40%; border-radius: 12px; margin: 0 0 12px 16px; border: 1px solid var(--line-hi); }
+.wiki-text { white-space: pre-wrap; font-size: 14.5px; line-height: 1.65; color: var(--text-soft); }
+.style-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chat-format { margin-top: 0; }
+.md-quote { border-left: 3px solid var(--accent); padding-left: 10px; color: var(--muted); margin: 6px 0; }
+@media (max-width: 560px) { .wiki-thumb { float: none; width: 100%; max-width: 100%; margin: 0 0 12px; } }
 
 /* ---------------- API page ---------------- */
 .api-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-bottom: 16px; }

@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — Кухня инструментов (браузер): цвет, утилиты, генератор. */
+/* NEPHRO HUB — Кухня инструментов (браузер): цвет, утилиты, генератор. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;
@@ -10,7 +10,7 @@
     const tabContent = h('div', {});
     const tabs = [['color', 'Цвет'], ['text', 'Кодировки и JSON'], ['gen', 'Генератор'], ['random', 'Случайное'],
       ['dates', 'Даты и время'], ['units', 'Единицы'], ['jwt', 'JWT и URL'], ['qr', 'QR-код'],
-      ['ciphers', 'Шифры и коды'], ['timer', 'Таймер'], ['notes', 'Блокнот']];
+      ['ciphers', 'Шифры и коды'], ['timer', 'Таймер'], ['style', 'Стиль текста'], ['notes', 'Блокнот']];
     const tabBar = h('div', { class: 'tabs' }, tabs.map(([k, l]) => h('button', { class: 'tab', dataset: { tab: k }, onclick: () => select(k) }, l)));
     function select(k) {
       if (tabCleanup) { try { tabCleanup(); } catch (e) { /* ignore */ } tabCleanup = null; }
@@ -27,6 +27,7 @@
       else if (k === 'qr') tabContent.appendChild(buildQr());
       else if (k === 'ciphers') tabContent.appendChild(buildCiphers());
       else if (k === 'timer') tabContent.appendChild(buildTimer());
+      else if (k === 'style') tabContent.appendChild(buildTextStyle());
       else tabContent.appendChild(buildNotes());
     }
     UI.onCleanup(() => { if (tabCleanup) { try { tabCleanup(); } catch (e) { /* ignore */ } tabCleanup = null; } });
@@ -866,6 +867,43 @@
       renderCd(); renderLaps();
       tabCleanup = () => { if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } if (swTimer) { clearInterval(swTimer); swTimer = null; } };
       return h('div', { class: 'grid2' }, countdownCard, stopwatchCard);
+    }
+
+    // ====================================================================== //
+    //  Стиль текста
+    // ====================================================================== //
+    function buildTextStyle() {
+      const TS = NS.TextStyle;
+      const ta = h('textarea', { class: 'editor', placeholder: 'Введите текст для стилизации…', style: { height: '130px', minHeight: '90px', whiteSpace: 'pre-wrap' } });
+      ta.value = 'Nephro Hub 2026';
+      const preview = h('div', { class: 'out-box', 'data-no-i18n': '', style: { minHeight: 'auto', marginTop: '10px', whiteSpace: 'pre-wrap', fontSize: '22px', lineHeight: '1.5' } });
+      const grid = h('div', { class: 'style-grid' });
+      const info = h('div', { class: 'hint', style: { marginTop: '8px' } }, 'Unicode-стили работают для латиницы и цифр; регистр, зачёркивание, подчёркивание, пробелы, перевёрнутый текст и Markdown — для любого текста, включая русский.');
+      let currentKey = 'bold';
+      const btns = [];
+      function update() {
+        if (!TS) { preview.textContent = ta.value; return; }
+        preview.textContent = TS.applyStyle(ta.value, currentKey);
+        btns.forEach(([k, b]) => b.classList.toggle('active-toggle', k === currentKey));
+      }
+      if (TS) {
+        for (const st of TS.STYLES) {
+          const b = h('button', { class: 'btn small ghost', onclick: () => { currentKey = st.key; update(); } }, st.label);
+          btns.push([st.key, b]); grid.appendChild(b);
+        }
+      }
+      ta.addEventListener('input', update);
+      const card = h('div', { class: 'card' },
+        h('div', { class: 'card-title' }, 'Стиль текста'),
+        ta,
+        h('div', { class: 'row', style: { marginTop: '8px' } },
+          h('button', { class: 'btn primary small', onclick: () => UI.copyText(preview.textContent, 'Стилизованный текст скопирован') }, 'Скопировать результат'),
+          h('button', { class: 'btn small', onclick: () => { ta.value = ''; update(); ta.focus(); } }, 'Очистить')),
+        preview,
+        h('div', { class: 'small muted', style: { marginTop: '14px', marginBottom: '6px' } }, 'Выберите стиль'),
+        grid, info);
+      update();
+      return card;
     }
 
     // ====================================================================== //

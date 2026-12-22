@@ -1,4 +1,4 @@
-"""Главная страница NEPHRO STUDIO."""
+"""Главная страница NEPHRO HUB."""
 from __future__ import annotations
 
 import importlib.util
@@ -45,7 +45,7 @@ class HomeView(BaseView):
         logo = tk.Label(head, bg=BG, image=logo_photo(56, self))
         logo.image = logo_photo(56, self)  # type: ignore[attr-defined]
         logo.grid(row=0, column=0, rowspan=2, padx=(0, 16))
-        tk.Label(head, text="NEPHRO STUDIO", bg=BG, fg=TEXT, font=(FONT_UI[0], 18, "bold")).grid(row=0, column=1, sticky="w")
+        tk.Label(head, text="NEPHRO HUB", bg=BG, fg=TEXT, font=(FONT_UI[0], 18, "bold")).grid(row=0, column=1, sticky="w")
         tk.Label(head, text=f"Версия {__version__}", bg=BG, fg=MUTED, font=FONT_UI_SM).grid(row=1, column=1, sticky="w", pady=(2, 0))
 
         tk.Label(wrap, text="Набор инструментов для работы с ASCL, текстом, изображениями и 3D. Все вычисления выполняются локально.",

@@ -200,10 +200,10 @@ class ModelView(BaseView):
             img.load()
             img = img.convert("RGBA")
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть картинку:\n{exc}", parent=self)
             return
         if img.width * img.height > 30_000_000:
-            messagebox.showwarning("NEPHRO STUDIO", "Картинка слишком большая для рельефа (больше 30 Мп).", parent=self)
+            messagebox.showwarning("NEPHRO HUB", "Картинка слишком большая для рельефа (больше 30 Мп).", parent=self)
             return
         self.app.remember_dir("images", path)
         self.relief_img = img
@@ -224,7 +224,7 @@ class ModelView(BaseView):
             else:
                 mesh = mesh3d.make_mesh(key, params)
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось построить модель:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось построить модель:\n{exc}", parent=self)
             return
         self.mesh = mesh
         self._update_stats()
@@ -382,7 +382,7 @@ class ModelView(BaseView):
             mesh3d.export_mesh(self.mesh, path, fmt=fmt)
             size = os.path.getsize(path)
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось экспортировать модель:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось экспортировать модель:\n{exc}", parent=self)
             return
         self.app.remember_dir("models", path)
         self.app.set_status(f"Модель экспортирована: {path} ({size:,} байт)".replace(",", " "), "good")
@@ -404,7 +404,7 @@ class ModelView(BaseView):
                 wireframe=bool(self.wire_var.get()), supersample=2)
             img.save(path, "PNG", optimize=True)
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось сохранить рендер:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось сохранить рендер:\n{exc}", parent=self)
             return
         self.app.remember_dir("models", path)
         self.app.set_status(f"PNG-рендер сохранён: {path}", "good")

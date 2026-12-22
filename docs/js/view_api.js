@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — статические файлы для curl. */
+/* NEPHRO HUB — статические файлы для curl. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

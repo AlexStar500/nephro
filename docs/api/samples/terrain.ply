@@ -1,6 +1,6 @@
 ply
 format ascii 1.0
-comment NEPHRO STUDIO
+comment NEPHRO HUB
 element vertex 1681
 property float x
 property float y

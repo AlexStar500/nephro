@@ -1,8 +1,9 @@
 """Клиент нейросетей на стандартной библиотеке urllib.
 
-Поддерживает Pollinations (без ключа) и OpenAI-совместимые сервисы:
-OpenAI, OpenRouter, Groq, DeepSeek, Gemini. Есть чат, потоковый ответ (SSE)
-и список моделей.
+Поддерживает Pollinations (без ключа) и 16 OpenAI-совместимых облачных сервисов:
+OpenAI, OpenRouter, Groq, DeepSeek, Gemini, Mistral, Cerebras, Together, Fireworks,
+xAI, Perplexity, Moonshot, Qwen, GitHub Models, SambaNova, Nebius. Есть чат,
+потоковый ответ (SSE) и список моделей.
 """
 from __future__ import annotations
 
@@ -29,6 +30,17 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
         "model": "gemini-2.0-flash", "needs_key": True,
     },
+    "Mistral": {"base_url": "https://api.mistral.ai/v1", "model": "mistral-small-latest", "needs_key": True},
+    "Cerebras": {"base_url": "https://api.cerebras.ai/v1", "model": "llama-3.3-70b", "needs_key": True},
+    "Together": {"base_url": "https://api.together.xyz/v1", "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo", "needs_key": True},
+    "Fireworks": {"base_url": "https://api.fireworks.ai/inference/v1", "model": "accounts/fireworks/models/llama-v3p3-70b-instruct", "needs_key": True},
+    "xAI": {"base_url": "https://api.x.ai/v1", "model": "grok-2-latest", "needs_key": True},
+    "Perplexity": {"base_url": "https://api.perplexity.ai", "model": "sonar", "needs_key": True},
+    "Moonshot": {"base_url": "https://api.moonshot.ai/v1", "model": "moonshot-v1-8k", "needs_key": True},
+    "Qwen (DashScope)": {"base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "model": "qwen-plus", "needs_key": True},
+    "GitHub Models": {"base_url": "https://models.inference.ai.azure.com", "model": "gpt-4o-mini", "needs_key": True},
+    "SambaNova": {"base_url": "https://api.sambanova.ai/v1", "model": "Meta-Llama-3.3-70B-Instruct", "needs_key": True},
+    "Nebius": {"base_url": "https://api.studio.nebius.ai/v1", "model": "meta-llama/Meta-Llama-3.1-70B-Instruct", "needs_key": True},
 }
 
 DEFAULT_PROVIDER = "Pollinations (без ключа)"
@@ -120,7 +132,7 @@ def _headers(cfg: LLMConfig, stream: bool = False) -> Dict[str, str]:
         h["Authorization"] = f"Bearer {cfg.api_key}"
     if "openrouter" in (cfg.base_url or "").lower():
         h["HTTP-Referer"] = "https://nephro.studio"
-        h["X-Title"] = "NEPHRO STUDIO"
+        h["X-Title"] = "NEPHRO HUB"
     return h
 
 

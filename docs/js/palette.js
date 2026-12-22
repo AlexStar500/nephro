@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — цвет, палитры, гармонии, контраст WCAG, медианное разбиение. */
+/* NEPHRO HUB — цвет, палитры, гармонии, контраст WCAG, медианное разбиение. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NEPHRO STUDIO — ASCL, текст, изображения, 3D и REST API.
+"""NEPHRO HUB — ASCL, текст, изображения, 3D, поиск, статьи, Википедия и утилиты.
 
 Запуск:
     python main.py                     # графическое окно

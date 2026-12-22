@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — ASCL (A Script Capture Language): компилятор .asc → пиксели и декодер пиксели → .asc. */
+/* NEPHRO HUB — ASCL (A Script Capture Language): компилятор .asc → пиксели и декодер пиксели → .asc. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

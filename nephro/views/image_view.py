@@ -196,7 +196,7 @@ class ImageView(BaseView):
     def _check_size(self, img: Image.Image) -> bool:
         if img.width * img.height > MAX_PIXELS:
             messagebox.showwarning(
-                "NEPHRO STUDIO",
+                "NEPHRO HUB",
                 f"Картинка слишком большая: {img.width}×{img.height} ({img.width * img.height / 1_000_000:.1f} Мп).\n"
                 f"Предел — {MAX_PIXELS // 1_000_000} Мп. Уменьши её или используй CLI.",
                 parent=self)
@@ -214,7 +214,7 @@ class ImageView(BaseView):
             img.load()
             img = img.convert("RGBA")
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть картинку:\n{exc}", parent=self)
             return
         if not self._check_size(img):
             return
@@ -422,7 +422,7 @@ class ImageView(BaseView):
             else:
                 img.save(path, "PNG", optimize=True)
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось сохранить картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось сохранить картинку:\n{exc}", parent=self)
             return
         self.app.remember_dir("images", path)
         self.app.set_status(f"Результат сохранён: {path}", "good")

@@ -1,4 +1,4 @@
-# NEPHRO STUDIO — зависимости
+# NEPHRO HUB — зависимости
 # Обязательное: Pillow (картинки, ASCL, превью, рендер)
 pillow>=9.0
 

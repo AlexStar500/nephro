@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — дополнительные инструменты: пароли, градиенты, перевод, даты, единицы, JWT, QR. */
+/* NEPHRO HUB — дополнительные инструменты: пароли, градиенты, перевод, даты, единицы, JWT, QR. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

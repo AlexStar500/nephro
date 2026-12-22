@@ -1,23 +1,25 @@
-/* NEPHRO STUDIO — роутер, палитра команд, справка. */
+/* NEPHRO HUB — роутер, палитра команд, справка. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};
   const UI = NS.UI, h = UI.h;
 
   const NAV = [
-    { route: 'home', icon: '⌂', label: 'Главная', title: 'Главная', sub: 'ASCL, текст, изображения, 3D, поиск и утилиты' },
-    { route: 'search', icon: '🔍', label: 'Поиск', title: 'Поиск по сайту', sub: 'Разделы, инструменты, примеры, шаблоны, команды и API' },
+    { route: 'home', icon: '⌂', label: 'Главная', title: 'Главная', sub: 'Поиск, статьи, Википедия и все инструменты Nephro Hub' },
+    { route: 'search', icon: '🔍', label: 'Поиск', title: 'Поиск по сайту', sub: 'Сайт, DuckDuckGo, Википедия и статьи' },
     { route: 'ascl', icon: '◈', label: 'ASCL', title: 'ASCL', sub: 'Компилятор и декодер: картинка ⇄ код' },
     { route: 'text', icon: '✦', label: 'Текст', title: 'Текст', sub: 'Генератор текста, шаблоны промптов, операции' },
     { route: 'image', icon: '◐', label: 'Изображения', title: 'Изображения', sub: 'Сглаживание пиксель-арта, фильтры, палитра, ASCII' },
     { route: 'model', icon: '⬢', label: '3D', title: '3D', sub: 'Процедурные модели, экспорт OBJ / STL / PLY / GLTF' },
-    { route: 'neural', icon: '✹', label: 'Нейросеть', title: 'Чат с нейросетью', sub: 'OpenAI-совместимый API, потоковый ответ' },
+    { route: 'neural', icon: '✹', label: 'Нейросеть', title: 'Чат с нейросетью', sub: '16 провайдеров, потоковый ответ, стиль текста' },
+    { route: 'articles', icon: '✎', label: 'Статьи', title: 'Статьи и руководства', sub: 'Обзоры, инструкции и советы по Nephro Hub' },
+    { route: 'wikipedia', icon: '📖', label: 'Википедия', title: 'Википедия', sub: 'Поиск и чтение статей Википедии' },
     { route: 'passwords', icon: '⚿', label: 'Пароли', title: 'Пароли', sub: 'Проверка надёжности, генератор и проверка утечек' },
     { route: 'gradients', icon: '◩', label: 'Градиенты', title: 'Градиенты', sub: 'CSS-градиенты и экспорт в PNG' },
     { route: 'translate', icon: '⇄', label: 'Перевод', title: 'Перевод', sub: 'Перевод текста на 90+ языков' },
     { route: 'calculator', icon: '∑', label: 'Калькулятор', title: 'Калькулятор', sub: 'Выражения, функции, проценты и история вычислений' },
-    { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR, шифры, таймер, блокнот' },
-    { route: 'versions', icon: '◷', label: 'Версии', title: 'История версий', sub: 'Что нового в 1.1.0 и 1.0.0' },
+    { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, случайное, даты, единицы, JWT, QR, шифры, таймер, стиль текста, блокнот' },
+    { route: 'versions', icon: '◷', label: 'Версии', title: 'История версий', sub: 'Что нового в 1.2.0, 1.1.0 и 1.0.0' },
     { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'статические файлы для curl' }
   ];
   const ROUTES = {};
@@ -74,7 +76,7 @@
     const meta = ROUTES[route];
     document.getElementById('pageTitle').textContent = meta.title;
     document.getElementById('pageSub').textContent = meta.sub;
-    document.title = (route === 'home' ? '' : meta.title + ' — ') + 'NEPHRO STUDIO';
+    document.title = (route === 'home' ? '' : meta.title + ' — ') + 'NEPHRO HUB';
     UI.$$('#nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.route === route));
     const mount = document.getElementById('view');
     UI.clear(mount);
@@ -105,6 +107,8 @@
     const list = NAV.map(n => ({ title: 'Перейти: ' + n.title, hint: '', run: () => navigate(n.route) }));
     list.push(
       { title: 'Поиск по сайту', hint: '/', run: () => navigate('search') },
+      { title: 'Статьи и руководства', hint: '', run: () => navigate('articles') },
+      { title: 'Википедия: поиск статей', hint: '', run: () => navigate('wikipedia') },
       { title: 'Калькулятор: открыть', hint: '', run: () => navigate('calculator') },
       { title: 'История версий', hint: '', run: () => navigate('versions') },
       { title: 'ASCL: пример heart.asc', hint: '', run: () => action('ascl', 'loadExample', 'heart.asc') },
@@ -134,6 +138,7 @@
       { title: 'Утилиты: QR-код', hint: '', run: () => action('tools', 'openQr') },
       { title: 'Утилиты: шифры и коды', hint: '', run: () => action('tools', 'toolsTab', 'ciphers') },
       { title: 'Утилиты: таймер', hint: '', run: () => action('tools', 'toolsTab', 'timer') },
+      { title: 'Утилиты: стиль текста', hint: '', run: () => action('tools', 'toolsTab', 'style') },
       { title: 'Утилиты: блокнот', hint: '', run: () => action('tools', 'toolsTab', 'notes') },
       { title: 'Справка', hint: 'F1', run: openHelp }
     );
@@ -215,22 +220,24 @@
         h('td', { style: { padding: '6px 10px 6px 0', whiteSpace: 'nowrap', verticalAlign: 'top' } }, h('span', { class: 'kbd' }, k)),
         h('td', { style: { padding: '6px 0', color: 'var(--text-soft)' } }, v)))));
     const body = h('div', { class: 'md' },
-      h('p', {}, 'Nephro Studio работает в браузере: данные не отправляются на сервер, кроме запросов к нейросети, переводчику, проверке утечек и QR-сервису.'),
+      h('p', {}, 'Nephro Hub работает в браузере: данные не отправляются на сервер, кроме запросов к нейросети, переводчику, проверке утечек и QR-сервису.'),
       h('h3', {}, 'Горячие клавиши'), table,
       h('h3', { style: { marginTop: '16px' } }, 'Разделы'),
       h('ul', {},
-        h('li', {}, h('b', {}, 'Поиск'), ' — поиск по разделам, инструментам, примерам ASCL, шаблонам, командам и API (строка вверху или клавиша /).'),
+        h('li', {}, h('b', {}, 'Поиск'), ' — поиск по разделам, инструментам, примерам ASCL, шаблонам, командам, API, DuckDuckGo и Википедии (строка вверху или клавиша /).'),
         h('li', {}, h('b', {}, 'ASCL'), ' — компилятор и декодер ASCL, примеры, промпт для LLM.'),
         h('li', {}, h('b', {}, 'Текст'), ' — цепь Маркова, шаблоны промптов, операции.'),
         h('li', {}, h('b', {}, 'Изображения'), ' — сглаживание пиксель-арта, фильтры, палитра, ASCII.'),
         h('li', {}, h('b', {}, '3D'), ' — генераторы форм, экспорт OBJ / STL / PLY / GLTF, PNG-рендер.'),
-        h('li', {}, h('b', {}, 'Нейросеть'), ' — чат с OpenAI-совместимым API.'),
+        h('li', {}, h('b', {}, 'Нейросеть'), ' — чат с OpenAI-совместимым API, 16 провайдеров, стиль текста и Markdown.'),
+        h('li', {}, h('b', {}, 'Статьи'), ' — руководства по возможностям Nephro Hub.'),
+        h('li', {}, h('b', {}, 'Википедия'), ' — поиск и чтение статей Википедии.'),
         h('li', {}, h('b', {}, 'Пароли'), ' — проверка надёжности, генератор, фразы-пароли, проверка утечек.'),
         h('li', {}, h('b', {}, 'Градиенты'), ' — CSS-градиенты, пресеты, экспорт PNG.'),
         h('li', {}, h('b', {}, 'Перевод'), ' — перевод текста на 90+ языков.'),
         h('li', {}, h('b', {}, 'Калькулятор'), ' — выражения, функции, проценты, факториал и история.'),
         h('li', {}, h('b', {}, 'Язык интерфейса'), ' — переключатель RU / EN / PL в верхней панели.'),
-        h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, случайное, даты, единицы, JWT, URL, QR, шифры, таймер, блокнот.'),
+        h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, случайное, даты, единицы, JWT, URL, QR, шифры, таймер, стиль текста, блокнот.'),
         h('li', {}, h('b', {}, 'Версии'), ' — история изменений.'),
         h('li', {}, h('b', {}, 'API'), ' — статические файлы для curl.')));
     UI.openModal({

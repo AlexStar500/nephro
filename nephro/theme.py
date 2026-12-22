@@ -1,4 +1,4 @@
-"""Тема NEPHRO STUDIO: палитра, шрифты, ttk-стили, логотип и общие виджеты."""
+"""Тема NEPHRO HUB: палитра, шрифты, ttk-стили, логотип и общие виджеты."""
 from __future__ import annotations
 
 import math

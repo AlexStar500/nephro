@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — поиск по сайту и глобальный поиск через DuckDuckGo. */
+/* NEPHRO HUB — поиск по сайту и глобальный поиск через DuckDuckGo. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;
@@ -56,6 +56,11 @@
       entries.push({ type: 'Шаблон', title: t.title || 'Шаблон', desc: t.hint || '', keywords: ['промпт', 'шаблон', 'текст', t.title || ''],
         run: () => app.action('text', 'template', i) });
     });
+    const articles = (NS.ARTICLES || []);
+    for (const a of articles) {
+      entries.push({ type: 'Статья', title: a.title || 'Статья', desc: a.excerpt || '', keywords: ['статья', a.category || '', (a.keywords || []).join(' '), a.title || ''],
+        run: () => { location.hash = '#/articles?id=' + encodeURIComponent(a.id); } });
+    }
     for (const [path, desc] of API_ENDPOINTS) {
       entries.push({ type: 'API', title: path, desc, keywords: ['api', 'curl', 'get', path], run: () => app.navigate('api') });
     }
@@ -201,47 +206,74 @@
       if (mode === 'site' || !q) return;
       const full = NS.WebSearch.fullSearchUrl(q);
       webBox.appendChild(h('div', { class: 'row between', style: { marginTop: '18px', marginBottom: '10px' } },
-        h('h2', { style: { margin: '0' } }, tr('В интернете · DuckDuckGo')),
+        h('h2', { style: { margin: '0' } }, tr('В интернете · DuckDuckGo и Википедия')),
         h('a', { class: 'btn small cyan', href: full, target: '_blank', rel: 'noopener' }, tr('Открыть в DuckDuckGo') + ' ↗')));
       const body = h('div', { 'data-no-i18n': '' });
       webBox.appendChild(body);
       if (webState.loading) {
-        body.appendChild(h('div', { class: 'hint' }, tr('Ищу в DuckDuckGo…')));
+        body.appendChild(h('div', { class: 'hint' }, tr('Ищу в DuckDuckGo и Википедии…')));
         return;
       }
-      if (webState.error) {
+      if (webState.error && !webState.data) {
         body.appendChild(h('div', { class: 'hint err', style: { marginBottom: '8px' } }, '⚠ ' + tr(webState.error)));
         body.appendChild(h('div', { class: 'hint' }, tr('Можно открыть полный поиск DuckDuckGo по кнопке выше.')));
         return;
       }
       const data = webState.data;
       if (!data) return;
-      let count = 0;
-      if (data.answer) {
+      const ddg = data.ddg || {};
+      const wiki = Array.isArray(data.wiki) ? data.wiki : [];
+      const wikiLang = data.wikiLang || 'ru';
+      if (data.wikiError && ddg && !wiki.length) {
+        // нет википедии — не критично
+      }
+      let cardCount = 0;
+      if (ddg.answer) {
         body.appendChild(h('div', { class: 'card soft', style: { marginBottom: '10px' } },
           h('div', { class: 'card-title' }, tr('Мгновенный ответ')),
-          h('div', { class: 'out-box', style: { minHeight: 'auto' } }, data.answer)));
-        count++;
+          h('div', { class: 'out-box', style: { minHeight: 'auto' } }, ddg.answer)));
+        cardCount++;
       }
-      if (data.abstract) {
+      if (ddg.abstract) {
         body.appendChild(h('div', { class: 'card soft', style: { marginBottom: '10px' } },
-          data.abstract.source ? h('div', { class: 'small muted' }, data.abstract.source) : null,
-          h('div', { style: { marginTop: '6px', color: 'var(--text-soft)', lineHeight: '1.55' } }, data.abstract.text),
-          data.abstract.url ? h('a', { class: 'btn small ghost', style: { marginTop: '10px' }, href: data.abstract.url, target: '_blank', rel: 'noopener' }, tr('Открыть источник') + ' ↗') : null));
-        count++;
+          ddg.abstract.source ? h('div', { class: 'small muted' }, ddg.abstract.source) : null,
+          h('div', { style: { marginTop: '6px', color: 'var(--text-soft)', lineHeight: '1.55' } }, ddg.abstract.text),
+          ddg.abstract.url ? h('a', { class: 'btn small ghost', style: { marginTop: '10px' }, href: ddg.abstract.url, target: '_blank', rel: 'noopener' }, tr('Открыть источник') + ' ↗') : null));
+        cardCount++;
       }
-      const addLink = (item) => {
-        body.appendChild(h('a', { class: 'search-item', href: item.url, target: '_blank', rel: 'noopener' },
-          h('span', { class: 'search-type' }, 'DuckDuckGo'),
-          h('span', {},
-            h('div', { class: 'search-title' }, item.text),
-            h('div', { class: 'search-desc' }, domainOf(item.url))),
-          h('span', { class: 'search-arrow' }, '↗')));
-        count++;
-      };
-      for (const item of (data.results || [])) addLink(item);
-      for (const item of (data.related || [])) addLink(item);
-      if (!count) {
+      const ddgLinks = [];
+      const wikiLinks = [];
+      const makeLink = (item) => h('a', { class: 'search-item', href: item.url, target: item.internal ? null : '_blank', rel: item.internal ? null : 'noopener' },
+        h('span', { class: 'search-type' }, item.type || 'DuckDuckGo'),
+        h('span', {},
+          h('div', { class: 'search-title' }, item.title),
+          h('div', { class: 'search-desc' }, item.desc || '')),
+        h('span', { class: 'search-arrow' }, item.internal ? '→' : '↗'));
+      for (const item of (ddg.results || [])) ddgLinks.push(makeLink({ title: item.text, desc: domainOf(item.url), url: item.url, type: 'DuckDuckGo' }));
+      for (const item of (ddg.related || [])) ddgLinks.push(makeLink({ title: item.text, desc: domainOf(item.url), url: item.url, type: 'DuckDuckGo' }));
+      for (const item of wiki.slice(0, 5)) {
+        const href = '#/wikipedia?lang=' + encodeURIComponent(wikiLang) + '&title=' + encodeURIComponent(item.title) + '&q=' + encodeURIComponent(q);
+        wikiLinks.push(makeLink({ title: item.title, desc: item.snippet, url: href, type: tr('Википедия'), internal: true }));
+      }
+      // Гарантируем минимум 5 результатов DuckDuckGo в глобальном блоке.
+      const fallbackLabels = [
+        ['Все результаты DuckDuckGo', full],
+        ['Картинки DuckDuckGo', 'https://duckduckgo.com/?q=' + encodeURIComponent(q) + '&iax=images&ia=images'],
+        ['Видео DuckDuckGo', 'https://duckduckgo.com/?q=' + encodeURIComponent(q) + '&iax=videos&ia=videos'],
+        ['Новости DuckDuckGo', 'https://duckduckgo.com/?q=' + encodeURIComponent(q) + '&iar=news&ia=news'],
+        ['Карты DuckDuckGo', 'https://duckduckgo.com/?q=' + encodeURIComponent(q) + '&ia=maps']
+      ];
+      let fi = 0;
+      while (ddgLinks.length < 5 && fi < fallbackLabels.length) {
+        const [label, url] = fallbackLabels[fi++];
+        ddgLinks.push(makeLink({ title: tr(label) + ': ' + q, desc: 'duckduckgo.com', url, type: 'DuckDuckGo' }));
+      }
+      const links = ddgLinks.concat(wikiLinks);
+      for (const el of links) body.appendChild(el);
+      if (data.ddgError && !ddg.abstract && !ddg.answer && !(ddg.results || []).length && !(ddg.related || []).length) {
+        body.appendChild(h('div', { class: 'hint', style: { marginTop: '8px' } }, tr('DuckDuckGo временно недоступен — показаны результаты Википедии и ссылки на поиск.')));
+      }
+      if (!links.length && !cardCount) {
         body.appendChild(h('div', { class: 'hint' }, tr('DuckDuckGo не вернул мгновенных ответов. Откройте полный поиск по кнопке выше.')));
       }
     }
@@ -255,8 +287,10 @@
         renderWeb();
         return;
       }
-      if (webCache.has(q)) {
-        webState = { query: q, loading: false, error: '', data: webCache.get(q) };
+      const wikiLang = (NS.I18N && NS.I18N.lang) || 'ru';
+      const cacheKey = q + '|' + wikiLang;
+      if (webCache.has(cacheKey)) {
+        webState = { query: q, loading: false, error: '', data: webCache.get(cacheKey) };
         renderWeb();
         return;
       }
@@ -266,25 +300,38 @@
     }
 
     async function fetchWeb(q) {
-      if (!NS.WebSearch) {
+      if (!NS.WebSearch && !NS.Wiki) {
         webState = { query: q, loading: false, error: 'Глобальный поиск недоступен', data: null };
         renderWeb();
         return;
       }
+      const wikiLang = (NS.I18N && NS.I18N.lang) || 'ru';
+      const cacheKey = q + '|' + wikiLang;
       webCtrl = new AbortController();
       const ctrl = webCtrl;
-      try {
-        const data = await NS.WebSearch.search(q, { signal: ctrl.signal, timeout: 20 });
-        if (ctrl.signal.aborted || query.trim() !== q) return;
-        webCache.set(q, data);
-        webState = { query: q, loading: false, error: '', data };
+      const opts = { signal: ctrl.signal, timeout: 20 };
+      const tasks = [
+        NS.WebSearch ? NS.WebSearch.search(q, opts).catch(e => ({ __error: e })) : Promise.resolve({ __error: new Error('DuckDuckGo недоступен') }),
+        NS.Wiki ? NS.Wiki.search(wikiLang, q, 5, opts).catch(e => ({ __error: e })) : Promise.resolve({ __error: new Error('Википедия недоступна') })
+      ];
+      const [ddgRes, wikiRes] = await Promise.all(tasks);
+      if (ctrl.signal.aborted || query.trim() !== q) return;
+      const isAbort = (e) => e && e.name === 'AbortError';
+      if ((isAbort(ddgRes && ddgRes.__error) || isAbort(wikiRes && wikiRes.__error))) return;
+      const ddg = (ddgRes && ddgRes.__error) ? null : ddgRes;
+      const wiki = (wikiRes && wikiRes.__error) ? [] : wikiRes;
+      const ddgError = !!(ddgRes && ddgRes.__error);
+      const wikiError = !!(wikiRes && wikiRes.__error);
+      if (!ddg && !wiki.length) {
+        const msg = ddgError ? ddgRes.__error.message : (wikiError ? wikiRes.__error.message : 'Ошибка поиска');
+        webState = { query: q, loading: false, error: msg, data: null };
         renderWeb();
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-        if (ctrl.signal.aborted || query.trim() !== q) return;
-        webState = { query: q, loading: false, error: (err && err.message) ? err.message : 'Ошибка DuckDuckGo', data: null };
-        renderWeb();
+        return;
       }
+      const data = { ddg: ddg || {}, wiki, wikiLang, ddgError, wikiError };
+      webCache.set(cacheKey, data);
+      webState = { query: q, loading: false, error: '', data };
+      renderWeb();
     }
 
     const quick = ['пароль', 'градиент', 'QR', 'ASCL', 'JSON', 'калькулятор', 'таймер', 'перевод', 'блокнот'];
@@ -317,7 +364,7 @@
       h('div', { class: 'card-title' }, 'Поиск по сайту и в интернете'),
       h('div', { class: 'search-box' }, input,
         h('button', { class: 'btn small', onclick: () => { input.value = ''; setQuery('', true); input.focus(); } }, 'Очистить')),
-      h('div', { class: 'hint' }, 'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям и файлам API. Глобальный поиск — через DuckDuckGo: мгновенные ответы, связанные темы и переход к полному поиску.'),
+      h('div', { class: 'hint' }, 'Ищет по разделам, вкладкам утилит, примерам ASCL, шаблонам промптов, командам палитры, версиям, статьям и файлам API. Глобальный поиск — через DuckDuckGo и Википедию: мгновенные ответы, связанные темы, минимум 5 результатов и переход к полному поиску.'),
       modeBox, chips));
     mount.appendChild(h('div', {}, meta, results, webBox));
 

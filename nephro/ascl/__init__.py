@@ -1,4 +1,4 @@
-"""ASCL (A Script Capture Language) — встроенный модуль Nephro Studio.
+"""ASCL (A Script Capture Language) — встроенный модуль Nephro Hub.
 
 Компилятор `.asc -> картинка` и обратный конвертер `картинка -> .asc` перенесены
 из проекта ASCL без изменения логики и собраны под одним удобным фасадом.

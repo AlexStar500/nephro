@@ -542,7 +542,7 @@ class AsclView(BaseView):
             img.load()
             img = img.convert("RGBA")
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть картинку:\n{exc}", parent=self)
             return
         self.app.remember_dir("images", path)
         self.set_source_image(img, os.path.basename(path))
@@ -583,7 +583,7 @@ class AsclView(BaseView):
         try:
             opts = self._build_options()
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Некорректные параметры:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Некорректные параметры:\n{exc}", parent=self)
             return
         img = self.source_image
         name = self.source_name
@@ -618,7 +618,7 @@ class AsclView(BaseView):
         try:
             code = ascl_mod.example_code(name)
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось прочитать пример:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось прочитать пример:\n{exc}", parent=self)
             return
         self._set_code(code)
         self.colorize()
@@ -646,7 +646,7 @@ class AsclView(BaseView):
         try:
             code = ascl_mod.read_text(path)
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось открыть файл:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось открыть файл:\n{exc}", parent=self)
             return
         self.app.remember_dir("ascl", path)
         self._set_code(code)
@@ -666,7 +666,7 @@ class AsclView(BaseView):
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(code)
         except OSError as exc:
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось сохранить:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось сохранить:\n{exc}", parent=self)
             return
         self.app.remember_dir("ascl", path)
         self.app.set_status(f"ASCL: код сохранён — {path}", "good")
@@ -696,7 +696,7 @@ class AsclView(BaseView):
             doc.quality = q if q > 0 and ext in ("jpg", "webp") else None
             written, pil_fmt = ascl_mod.save_image(self.last_compiled, doc, path, ext)
         except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("NEPHRO STUDIO", f"Не удалось сохранить картинку:\n{exc}", parent=self)
+            messagebox.showerror("NEPHRO HUB", f"Не удалось сохранить картинку:\n{exc}", parent=self)
             return
         self.app.remember_dir("ascl", path)
         self.app.set_status(f"ASCL: картинка сохранена — {written} [{pil_fmt}]", "good")
@@ -712,7 +712,7 @@ class AsclView(BaseView):
     # ------------------------------------------------------- окна-помощники
     def show_prompt(self) -> None:
         win = tk.Toplevel(self)
-        win.title("ASCL-промпт для нейросети — NEPHRO STUDIO")
+        win.title("ASCL-промпт для нейросети — NEPHRO HUB")
         win.configure(bg=BG)
         win.transient(self.app)
         win.geometry("820x700")

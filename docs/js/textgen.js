@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — текст: цепь Маркова, промпт-кузница, статистика, операции. */
+/* NEPHRO HUB — текст: цепь Маркова, промпт-кузница, статистика, операции. */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};

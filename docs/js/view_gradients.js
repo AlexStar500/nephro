@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — генератор CSS-градиентов и экспорт в PNG. */
+/* NEPHRO HUB — генератор CSS-градиентов и экспорт в PNG. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

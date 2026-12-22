@@ -51,7 +51,7 @@
     {
       "name": "terrain.ply",
       "url": "samples/terrain.ply",
-      "bytes": 110395
+      "bytes": 110392
     },
     {
       "name": "terrain.png",
@@ -66,12 +66,12 @@
     {
       "name": "torus_knot.gltf",
       "url": "samples/torus_knot.gltf",
-      "bytes": 47097
+      "bytes": 47094
     },
     {
       "name": "torus_knot.obj",
       "url": "samples/torus_knot.obj",
-      "bytes": 46303
+      "bytes": 46300
     },
     {
       "name": "torus_knot.png",

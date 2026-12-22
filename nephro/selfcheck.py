@@ -1,4 +1,4 @@
-"""Самопроверка NEPHRO STUDIO: python main.py --self."""
+"""Самопроверка NEPHRO HUB: python main.py --self."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ from typing import Callable, List, Tuple
 
 def run_selfcheck() -> int:
     from . import __version__
-    print(f"NEPHRO STUDIO {__version__} — самопроверка\n")
+    print(f"NEPHRO HUB {__version__} — самопроверка\n")
     results: List[Tuple[str, bool, str]] = []
 
     def check(name: str, fn: Callable[[], None]) -> None:

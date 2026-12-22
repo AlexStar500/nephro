@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — пароли: проверка надёжности, генератор, фразы, проверка утечек. */
+/* NEPHRO HUB — пароли: проверка надёжности, генератор, фразы, проверка утечек. */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

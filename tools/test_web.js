@@ -1,13 +1,13 @@
-/* Тесты браузерных движков NEPHRO STUDIO (Node 18+): node tools/test_web.js */
+/* Тесты браузерных движков NEPHRO HUB (Node 18+): node tools/test_web.js */
 'use strict';
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-for (const f of ['tools.js', 'palette.js', 'extras.js', 'calc.js', 'websearch.js', 'i18n_data.js', 'data.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
+for (const f of ['tools.js', 'palette.js', 'extras.js', 'calc.js', 'textstyle.js', 'websearch.js', 'wiki.js', 'i18n_data.js', 'data.js', 'articles.js', 'textgen.js', 'ascl.js', 'imglab.js', 'mesh3d.js', 'llm.js']) {
   require(path.join(ROOT, 'docs', 'js', f));
 }
 const N = globalThis.Nephro;
-const { Tools, Palette, Extras, Calc, WebSearch, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA } = N;
+const { Tools, Palette, Extras, Calc, TextStyle, WebSearch, Wiki, I18N_DATA, TextGen, ASCL, ImgLab, Mesh3D, LLM, DATA, ARTICLES } = N;
 
 let passed = 0, failed = 0;
 function check(name, cond, extra) {
@@ -20,7 +20,7 @@ function threw(fn, re) {
 const md5 = (bytes) => Tools.md5Hex(bytes);
 
 (async () => {
-  console.log('NEPHRO STUDIO — тесты веб-движков\n');
+  console.log('NEPHRO HUB — тесты веб-движков\n');
 
   // ================= Tools =================
   check('Tools: MD5("abc")', md5(Tools.utf8Encode('abc')) === '900150983cd24fb0d6963f7d28e17f72', md5(Tools.utf8Encode('abc')));
@@ -189,7 +189,7 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   const relief = Mesh3D.makeMesh('relief', { resolution: 24 }, { image: demo });
   check('Mesh3D: рельеф 25×25 вершин', relief.vertices.length === 625 && relief.faces.length === 576);
   const obj = Mesh3D.toOBJ(t1);
-  check('Mesh3D: OBJ содержит v/f', obj.startsWith('# NEPHRO STUDIO') && obj.split('\n').filter(l => l.startsWith('v ')).length === t1.vertices.length && obj.split('\n').filter(l => l.startsWith('f ')).length === t1.faces.length);
+  check('Mesh3D: OBJ содержит v/f', obj.startsWith('# NEPHRO HUB') && obj.split('\n').filter(l => l.startsWith('v ')).length === t1.vertices.length && obj.split('\n').filter(l => l.startsWith('f ')).length === t1.faces.length);
   const stl = Mesh3D.toSTLBytes(t1);
   check('Mesh3D: STL binary размер и счётчик', stl.length === 84 + 50 * Mesh3D.triangles(t1).length && new DataView(stl.buffer).getUint32(80, true) === Mesh3D.triangles(t1).length);
   const ply = Mesh3D.toPLY(t1);
@@ -210,7 +210,7 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   const blocks = LLM.extractAscBlocks(ans);
   check('LLM: поиск ASCL-блока в ответе', blocks.length === 1 && blocks[0].startsWith('<type=4px4px>') && ASCL.compileCode(blocks[0]).width === 8);
   check('LLM: нет блока — пусто', LLM.extractAscBlocks('просто текст').length === 0);
-  check('LLM: пресеты и пресет-применение', Object.keys(LLM.PRESETS).length === 5 && LLM.applyPreset(LLM.defaultConfig(), 'OpenAI').baseUrl === 'https://api.openai.com/v1');
+  check('LLM: пресеты и пресет-применение', Object.keys(LLM.PRESETS).length === 16 && LLM.applyPreset(LLM.defaultConfig(), 'OpenAI').baseUrl === 'https://api.openai.com/v1' && LLM.PRESETS.Mistral.baseUrl === 'https://api.mistral.ai/v1' && LLM.PRESETS.Cerebras.baseUrl === 'https://api.cerebras.ai/v1' && LLM.PRESETS.Nebius.needsKey === true);
   const pcfg = LLM.defaultConfig();
   check('LLM: по умолчанию OpenRouter и требуется ключ', pcfg.provider === 'OpenRouter' && pcfg.baseUrl === 'https://openrouter.ai/api/v1' && LLM.PRESETS[pcfg.provider].needsKey === true);
   check('LLM: в пресетах нет локальных адресов', Object.values(LLM.PRESETS).every(p => !/localhost|127\.0\.0\.1/.test(p.baseUrl)));
@@ -309,13 +309,14 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   check('Calc: неявное умножение и mod', Calc.evaluate('2pi') > 6.28 && Calc.evaluate('10 mod 3') === 1 && Calc.evaluate('2(3+4)') === 14);
   check('Calc: ошибки выражений', threw(() => Calc.evaluate('1/0'), /Деление на ноль/) && threw(() => Calc.evaluate('abc'), /Неизвестная/) && threw(() => Calc.evaluate(''), /Введите/));
   check('Calc: форматирование результата', Calc.format(2) === '2' && Calc.format(1 / 3) === '0.333333333333' && Calc.format(1e20) === '1e+20');
-  check('Версия 1.1.0 и история версий', DATA.version === '1.1.0' && Array.isArray(DATA.changelog) && DATA.changelog[0].version === '1.1.0' && DATA.changelog.some(v => v.version === '1.0.0'));
+  check('Версия 1.2.0 и история версий', DATA.version === '1.2.0' && Array.isArray(DATA.changelog) && DATA.changelog[0].version === '1.2.0' && DATA.changelog.some(v => v.version === '1.1.0') && DATA.changelog.some(v => v.version === '1.0.0'));
   check('Extras: 90+ языков перевода, включая польский', Extras.TRANSLATE_LANGS.length >= 90 && Extras.TRANSLATE_LANGS.some(([c]) => c === 'pl') && Extras.TRANSLATE_LANGS.some(([c]) => c === 'zh-CN'));
   check('i18n: словари EN/PL и шаблоны загружены', Object.keys(I18N_DATA.en).length >= 1700 && Object.keys(I18N_DATA.pl).length >= 1700 && I18N_DATA.patterns.length >= 70);
   check('i18n: ключевые строки переведены', I18N_DATA.en['Пароли'] === 'Passwords' && I18N_DATA.pl['Пароли'] === 'Hasła' && I18N_DATA.en['Статические файлы'] === 'Static files' && I18N_DATA.pl['Статические файлы'] === 'Pliki statyczne');
   check('i18n: шаблоны с плейсхолдерами', I18N_DATA.patterns.every(p => p.src && p.en && p.pl && p.ru));
   const idxHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
   check('Сайт: (c) R.b.o. 2026 в подвале и NOTICE', idxHtml.includes('(c) R.b.o. 2026') && fs.existsSync(path.join(ROOT, 'NOTICE')));
+  check('Сайт: бренд NEPHRO HUB и версия 1.2.0', idxHtml.includes('NEPHRO HUB') && idxHtml.includes('1.2.0') && idxHtml.includes('textstyle.js') && idxHtml.includes('view_wikipedia.js') && idxHtml.includes('view_articles.js'));
   const ddgUrl = WebSearch.buildUrl('привет мир');
   check('WebSearch: URL DuckDuckGo', ddgUrl.startsWith('https://api.duckduckgo.com/?') && ddgUrl.includes('format=json') && ddgUrl.includes('no_html=1') && ddgUrl.includes('skip_disambig=1') && WebSearch.fullSearchUrl('a b') === 'https://duckduckgo.com/?q=a%20b&ia=web');
   const ddgParsed = WebSearch.parseInstantAnswer({
@@ -335,6 +336,29 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   try { await WebSearch.search('x'); } catch (e) { ddgErr = e.message; }
   check('WebSearch: ошибка DuckDuckGo', /DuckDuckGo/.test(ddgErr) && ddgErr.includes('503'));
   globalThis.fetch = keepFetch2;
+  check('TextStyle: Unicode-шрифты', TextStyle.applyStyle('Hi', 'bold') === '𝐇𝐢' && TextStyle.applyStyle('abc', 'italic') === '𝑎𝑏𝑐' && TextStyle.applyStyle('A1', 'fullwidth') === 'Ａ１' && TextStyle.applyStyle('abc', 'smallCaps') === 'ᴀʙᴄ');
+  check('TextStyle: регистр, декор и Markdown', TextStyle.applyStyle('привет', 'upper') === 'ПРИВЕТ' && TextStyle.applyStyle('ab', 'strike').includes('\u0336') && TextStyle.applyStyle('ab', 'underline').includes('\u0332') && TextStyle.applyStyle('a b', 'spaced') === 'a   b' && TextStyle.applyStyle('abc', 'markdownBold') === '**abc**' && TextStyle.applyStyle('abc', 'markdownHeading') === '## abc');
+  check('TextStyle: перевёрнутый текст и неизвестный стиль', TextStyle.applyStyle('abc', 'upsideDown') === 'ɔqɐ' && TextStyle.applyStyle('abc', 'nope') === 'abc' && TextStyle.wrapMarkdown('x', 'codeblock') === '```\nx\n```');
+  const wikiApi = Wiki.apiUrl('ru', { list: 'search', srsearch: 'кофе' });
+  check('Wiki: URL API, страницы и поиска', wikiApi.startsWith('https://ru.wikipedia.org/w/api.php?') && wikiApi.includes('origin=*') && wikiApi.includes('format=json') && Wiki.pageUrl('ru', 'Кофе') === 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%84%D0%B5' && Wiki.searchUrl('en', 'python').includes('search=python'));
+  check('Wiki: очистка HTML и сущностей', Wiki.stripHtml('<span class="searchmatch">Кофе</span> &amp; <b>напиток</b>') === 'Кофе & напиток');
+  const keepFetch3 = globalThis.fetch;
+  let wikiUrl = '';
+  globalThis.fetch = async (url) => {
+    wikiUrl = String(url);
+    if (wikiUrl.includes('list=search')) return { ok: true, text: async () => JSON.stringify({ query: { search: [{ title: 'Кофе', snippet: '<span>Кофе</span> — напиток', pageid: 1 }] } }) };
+    return { ok: true, text: async () => JSON.stringify({ query: { pages: { 1: { pageid: 1, title: 'Кофе', extract: 'Кофе — напиток.', fullurl: 'https://ru.wikipedia.org/wiki/Кофе', thumbnail: { source: 'https://upload.wikimedia.org/x.jpg' } } } } }) };
+  };
+  const wikiRes = await Wiki.search('ru', 'кофе', 5);
+  check('Wiki: поиск (mock)', wikiRes.length === 1 && wikiRes[0].title === 'Кофе' && wikiRes[0].snippet === 'Кофе — напиток' && wikiUrl.includes('srsearch=%D0%BA%D0%BE%D1%84%D0%B5'));
+  const wikiPage = await Wiki.getPage('ru', 'Кофе');
+  check('Wiki: чтение статьи (mock)', wikiPage.title === 'Кофе' && wikiPage.extract === 'Кофе — напиток.' && wikiPage.thumbnail.startsWith('https://upload.wikimedia.org/'));
+  globalThis.fetch = async () => ({ ok: false, status: 500, text: async () => '' });
+  let wikiErr = '';
+  try { await Wiki.search('ru', 'x'); } catch (e) { wikiErr = e.message; }
+  check('Wiki: ошибка API', /Википедия/.test(wikiErr) && wikiErr.includes('500'));
+  globalThis.fetch = keepFetch3;
+  check('Статьи: встроенные руководства', Array.isArray(ARTICLES) && ARTICLES.length >= 5 && ARTICLES.every(a => a.id && a.title && a.excerpt && a.content && a.content.length > 100) && ARTICLES.some(a => a.id === 'ascl-guide') && ARTICLES.some(a => a.id === 'ai-chat'));
 
   console.log(`\nИтого: ${passed} пройдено, ${failed} провалено`);
   process.exit(failed ? 1 : 0);

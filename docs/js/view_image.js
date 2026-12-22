@@ -1,4 +1,4 @@
-/* NEPHRO STUDIO — Сглаживание пиксель-арта и 20 фильтров (браузер). */
+/* NEPHRO HUB — Сглаживание пиксель-арта и 20 фильтров (браузер). */
 (function (root) {
   'use strict';
   const NS = root.Nephro, UI = NS.UI, h = UI.h;

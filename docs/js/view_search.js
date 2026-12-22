@@ -61,7 +61,7 @@
     }
     const versions = (NS.DATA && NS.DATA.changelog) || [];
     for (const v of versions) {
-      entries.push({ type: 'Версия', title: 'v' + v.version + ' — ' + (v.title || ''), desc: v.date || '', keywords: ['версия', 'история', 'обновление', 'changelog', v.version || ''],
+      entries.push({ type: 'Версия', title: 'v' + v.version, desc: v.title || '', keywords: ['версия', 'история', 'обновление', 'changelog', v.version || '', v.date || ''],
         run: () => app.navigate('versions') });
     }
     if (typeof app.commands === 'function') {

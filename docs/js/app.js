@@ -12,7 +12,7 @@
     { route: 'model', icon: '⬢', label: '3D', title: '3D', sub: 'Процедурные модели, экспорт OBJ / STL / PLY / GLTF' },
     { route: 'neural', icon: '✹', label: 'Нейросеть', title: 'Чат с нейросетью', sub: 'OpenAI-совместимый API, потоковый ответ' },
     { route: 'tools', icon: '⚙', label: 'Утилиты', title: 'Утилиты', sub: 'Цвет, кодировки, JSON, хеши, пароли' },
-    { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'curl: статические файлы и локальный REST-сервер' }
+    { route: 'api', icon: '⌘', label: 'API', title: 'API', sub: 'статические файлы для curl' }
   ];
   const ROUTES = {};
   NAV.forEach(n => { ROUTES[n.route] = n; });
@@ -24,7 +24,16 @@
   function getLLMConfig() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(LLM_KEY) || 'null'); } catch (e) { saved = null; }
-    return NS.LLM.normalizeConfig(saved || {});
+    if (!saved || typeof saved !== 'object') return NS.LLM.normalizeConfig({});
+    const known = saved.provider && NS.LLM.PRESETS[saved.provider];
+    const local = /localhost|127\.0\.0\.1/i.test(String(saved.baseUrl || '')) || /Ollama|LM Studio|Свой сервер/i.test(String(saved.provider || ''));
+    if (!known || local) {
+      // старые настройки с локальным сервером больше не используются — переходим на сервис по умолчанию
+      const cfg = NS.LLM.normalizeConfig(Object.assign({}, NS.LLM.defaultConfig(), { systemPrompt: saved.systemPrompt || '' }));
+      try { localStorage.setItem(LLM_KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ }
+      return cfg;
+    }
+    return NS.LLM.normalizeConfig(saved);
   }
   function saveLLMConfig(cfg) {
     const c = NS.LLM.normalizeConfig(cfg);
@@ -35,9 +44,11 @@
   function updateLLMStatus(cfg) {
     const el = document.getElementById('llmStatus'); if (!el) return;
     cfg = cfg || getLLMConfig();
+    const info = NS.LLM.PRESETS[cfg.provider] || {};
     if (cfg.baseUrl) {
-      el.textContent = cfg.provider + '\n' + (cfg.model || 'модель не указана') + (cfg.apiKey ? '' : ' · без ключа');
-      el.classList.add('on');
+      const needKey = info.needsKey !== false && !cfg.apiKey;
+      el.textContent = cfg.provider + '\n' + (needKey ? 'ключ не указан' : (cfg.model || 'модель не указана'));
+      el.classList.toggle('on', !needKey);
     } else {
       el.textContent = 'нейросеть не настроена';
       el.classList.remove('on');
@@ -191,7 +202,7 @@
         h('li', {}, h('b', {}, '3D'), ' — генераторы форм, экспорт OBJ / STL / PLY / GLTF, PNG-рендер.'),
         h('li', {}, h('b', {}, 'Нейросеть'), ' — чат с OpenAI-совместимым API.'),
         h('li', {}, h('b', {}, 'Утилиты'), ' — цвет, кодировки, JSON, хеши, пароли, UUID, числа.'),
-        h('li', {}, h('b', {}, 'API'), ' — статические файлы и команды для локального REST-сервера.')));
+        h('li', {}, h('b', {}, 'API'), ' — статические файлы для curl.')));
     UI.openModal({
       title: 'Справка', body, actions: [
         h('a', { class: 'btn small ghost', href: 'https://github.com/AlexStar500/nephro', target: '_blank', rel: 'noopener' }, 'GitHub'),

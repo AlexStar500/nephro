@@ -432,7 +432,6 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=(
             "примеры:\n"
             "  python main.py                                                   открыть окно\n"
-            "  python main.py serve --port 8765                                 сайт + REST API для curl\n"
             "  python main.py build-site                                        пересобрать статический API\n"
             "  python main.py ascl compile examples/heart.asc -o heart.png\n"
             "  python main.py ascl decode photo.png -o photo.asc --form custom --max-colors 16\n"
@@ -450,13 +449,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--self", action="store_true", help="самопроверка всех модулей")
     sub = ap.add_subparsers(dest="cmd")
 
-    # ---- gui / сайт / сервер ---- #
+    # ---- gui / сайт ---- #
     sub.add_parser("gui", help="открыть графическое окно (то же, что без аргументов)")
-    p = sub.add_parser("serve", help="запустить REST API + сайт (docs/) для curl и браузера")
-    p.add_argument("--host", default="127.0.0.1", help="адрес (127.0.0.1 или 0.0.0.0 для сети)")
-    p.add_argument("--port", type=int, default=8765, help="порт (по умолчанию 8765)")
-    p.add_argument("--verbose", action="store_true", help="логировать запросы")
-    p.add_argument("--docs", default=None, help="папка со статическим сайтом (по умолчанию docs/)")
     sub.add_parser("build-site", help="пересобрать статические API-файлы для GitHub Pages (docs/api, docs/js/data.js)")
 
     # ---- ascl ---- #
@@ -620,9 +614,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.cmd in (None, "gui"):
         from .app import run_gui
         return run_gui()
-    if args.cmd == "serve":
-        from .server import DOCS_DIR, run_server
-        return run_server(args.host, args.port, args.verbose, args.docs or DOCS_DIR)
     if args.cmd == "build-site":
         from .build_site import build_site
         build_site()

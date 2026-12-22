@@ -22,8 +22,8 @@ from .base import BaseView
 
 IMAGE_TYPES = [("Картинки", "*.png *.jpg *.jpeg *.bmp *.gif *.webp"), ("Все файлы", "*.*")]
 WELCOME = (
-    "Выберите провайдера слева и напишите сообщение. Для локальных моделей подходят Ollama и LM Studio,\n"
-    "для облачных сервисов нужен API-ключ.\n\n"
+    "Выберите сервис слева и напишите сообщение. По умолчанию используется Pollinations — он работает без ключа.\n"
+    "Можно выбрать OpenAI, OpenRouter, Groq, DeepSeek или Gemini и указать свой API-ключ.\n\n"
     "Кнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL.\n"
     "Готовый код из ответа открывается кнопкой «ASCL из ответа → в ASCL». Ctrl+Enter — отправить сообщение.\n"
 )
@@ -33,7 +33,7 @@ class NeuralView(BaseView):
     route = "neural"
     icon = "✹"
     title = "Чат с нейросетью"
-    subtitle = "OpenAI-совместимый API: Ollama, LM Studio, OpenRouter, OpenAI…"
+    subtitle = "Pollinations без ключа или OpenAI-совместимый API по ключу"
 
     # ------------------------------------------------------------------ build
     def build(self) -> None:
@@ -80,7 +80,7 @@ class NeuralView(BaseView):
 
         self.key_var = tk.StringVar(value=self.cfg.api_key)
         self.key_entry = ttk.Entry(s_in, textvariable=self.key_var, show="•")
-        add_field("API-ключ (хранится только локально)", self.key_entry)
+        add_field("API-ключ (не нужен для Pollinations)", self.key_entry)
 
         self.model_var = tk.StringVar(value=self.cfg.model)
         mrow = tk.Frame(s_in, bg=CARD)
@@ -115,8 +115,8 @@ class NeuralView(BaseView):
         make_button(c_row, "Проверить связь", self.test_connection, kind="small").pack(side="left", padx=(0, 6))
         make_button(c_row, "Сохранить", self.save_config, kind="accent_small").pack(side="left")
 
-        self.conn_lbl = tk.Label(s_in, text="", bg=CARD, fg=MUTED, font=FONT_UI_SM, anchor="w",
-                                 justify="left", wraplength=300)
+        self.conn_lbl = tk.Label(s_in, text="Pollinations работает без ключа. Для остальных сервисов нужен API-ключ.",
+                                 bg=CARD, fg=MUTED, font=FONT_UI_SM, anchor="w", justify="left", wraplength=300)
         self.conn_lbl.pack(fill="x", pady=(8, 0))
 
         # --- системный промпт --- #
@@ -252,7 +252,7 @@ class NeuralView(BaseView):
             self._models = models
             self.model_combo.configure(values=models)
             cur = self.model_var.get().strip()
-            if models and cur not in models and (not cur or cur in ("llama3.1", "local-model", "gpt-4o-mini")):
+            if models and (not cur or (cur not in models and not llm.is_pollinations(cfg))):
                 self.model_var.set(models[0])
             self.conn_lbl.configure(text=f"✓ Связь есть · моделей: {len(models)}", fg=GOOD)
             self._collect_cfg(save=True)
@@ -326,7 +326,7 @@ class NeuralView(BaseView):
             return
         cfg = self._collect_cfg(save=True)
         if not cfg.base_url:
-            self.set_status_chat("Укажи Base URL сервера (например, http://localhost:11434/v1).", ERR)
+            self.set_status_chat("Укажи адрес сервиса (Base URL).", ERR)
             return
         if not cfg.model:
             self.set_status_chat("Укажи модель: нажми ↻ для списка или впиши название вручную.", ERR)

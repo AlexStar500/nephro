@@ -1,7 +1,7 @@
 {
   "name": "NEPHRO STUDIO",
   "version": "1.0.0",
-  "time": "2026-12-15 23:23:00",
+  "time": "2026-12-22 21:39:08",
   "modules": [
     {
       "route": "ascl",
@@ -905,227 +905,84 @@
   ],
   "llm": {
     "presets": [
-      "Ollama (локально)",
-      "LM Studio (локально)",
-      "OpenAI",
       "OpenRouter",
+      "OpenAI",
       "Groq",
       "DeepSeek",
-      "Gemini (OpenAI-совместимость)",
-      "Свой сервер"
+      "Gemini (OpenAI-совместимость)"
     ],
-    "default_provider": "Ollama (локально)"
+    "default_provider": "OpenRouter"
   },
   "endpoints": [
     {
       "method": "GET",
-      "path": "/api/health",
-      "static": true,
+      "path": "/api/health.json",
       "desc": "статус и версия"
     },
     {
       "method": "GET",
-      "path": "/api/catalog",
-      "static": true,
-      "desc": "каталог всех модулей: фильтры, генераторы, шаблоны, пресеты, примеры"
+      "path": "/api/catalog.json",
+      "desc": "каталог: разделы, фильтры, генераторы, шаблоны, примеры"
     },
     {
       "method": "GET",
-      "path": "/api/ascl/prompt",
-      "static": true,
-      "desc": "ASCL-промпт для нейросети (text/plain)"
+      "path": "/api/ascl/prompt.txt",
+      "desc": "ASCL-промпт для нейросети (text/plain; есть prompt.json)"
     },
     {
       "method": "GET",
-      "path": "/api/ascl/examples",
-      "static": true,
-      "desc": "список встроенных примеров"
+      "path": "/api/ascl/examples/index.json",
+      "desc": "список встроенных примеров ASCL"
     },
     {
       "method": "GET",
       "path": "/api/ascl/examples/{name}.asc",
-      "static": true,
-      "desc": "код примера"
+      "desc": "код примера (+ .png рядом)"
     },
     {
       "method": "GET",
-      "path": "/api/image/ops",
-      "static": true,
+      "path": "/api/image/ops.json",
       "desc": "список фильтров и их параметров"
     },
     {
       "method": "GET",
-      "path": "/api/image/demo",
-      "static": true,
-      "desc": "демо-картинка «Закат над морем» (PNG)"
+      "path": "/api/image/demo.png",
+      "desc": "демо-картинка «Закат над морем» 36x28 (demo_x8.png, demo_smooth.png)"
     },
     {
       "method": "GET",
-      "path": "/api/model/generators",
-      "static": true,
+      "path": "/api/model/generators.json",
       "desc": "3D-генераторы и параметры"
     },
     {
       "method": "GET",
-      "path": "/api/text/templates",
-      "static": true,
+      "path": "/api/model/samples.json",
+      "desc": "список 3D-сэмплов"
+    },
+    {
+      "method": "GET",
+      "path": "/api/samples/{file}",
+      "desc": "PNG-рендеры и модели: gltf, obj, stl, ply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/text/templates.json",
       "desc": "шаблоны промптов"
     },
     {
       "method": "GET",
-      "path": "/api/samples/",
-      "static": true,
-      "desc": "готовые 3D-сэмплы: PNG-рендеры, GLTF, OBJ"
-    },
-    {
-      "method": "POST",
-      "path": "/api/ascl/compile",
-      "static": false,
-      "desc": "ASCL-код → PNG/картинка (raw body или JSON {code})"
-    },
-    {
-      "method": "POST",
-      "path": "/api/ascl/decode",
-      "static": false,
-      "desc": "картинка → .asc (raw image body или JSON {image})"
-    },
-    {
-      "method": "POST",
-      "path": "/api/ascl/validate",
-      "static": false,
-      "desc": "проверка ASCL-кода"
-    },
-    {
-      "method": "POST",
-      "path": "/api/text/generate",
-      "static": false,
-      "desc": "текст цепью Маркова"
-    },
-    {
-      "method": "POST",
-      "path": "/api/text/prompt",
-      "static": false,
-      "desc": "сборка промпта из шаблона/полей"
-    },
-    {
-      "method": "POST",
-      "path": "/api/text/transform?op=snake",
-      "static": false,
-      "desc": "текстовая операция"
-    },
-    {
-      "method": "POST",
-      "path": "/api/text/stats",
-      "static": false,
-      "desc": "статистика текста"
+      "path": "/api/text/operations.json",
+      "desc": "текстовые операции"
     },
     {
       "method": "GET",
-      "path": "/api/text/names",
-      "static": false,
-      "desc": "случайные имена"
+      "path": "/api/text/sample_generate.json",
+      "desc": "пример ответа генератора текста (seed 42)"
     },
     {
       "method": "GET",
-      "path": "/api/text/lorem",
-      "static": false,
-      "desc": "lorem ipsum"
-    },
-    {
-      "method": "POST",
-      "path": "/api/image/smooth",
-      "static": false,
-      "desc": "сгладить пиксель-арт → PNG"
-    },
-    {
-      "method": "POST",
-      "path": "/api/image/filter?op=gaussian&radius=2",
-      "static": false,
-      "desc": "применить фильтр → PNG"
-    },
-    {
-      "method": "POST",
-      "path": "/api/image/ascii?width=80",
-      "static": false,
-      "desc": "ASCII-арт"
-    },
-    {
-      "method": "POST",
-      "path": "/api/image/palette?colors=8",
-      "static": false,
-      "desc": "палитра из картинки"
-    },
-    {
-      "method": "POST",
-      "path": "/api/model/make?generator=torus_knot&format=gltf",
-      "static": false,
-      "desc": "создать 3D-модель (obj/stl/ply/gltf/png)"
-    },
-    {
-      "method": "POST",
-      "path": "/api/model/render?generator=terrain&seed=42",
-      "static": false,
-      "desc": "PNG-рендер модели"
-    },
-    {
-      "method": "GET",
-      "path": "/api/tool/color?value=%238b5cf6&scheme=triadic",
-      "static": false,
-      "desc": "цвет, гармония, контраст"
-    },
-    {
-      "method": "POST",
-      "path": "/api/tool/base64/encode|decode",
-      "static": false,
-      "desc": "Base64"
-    },
-    {
-      "method": "POST",
-      "path": "/api/tool/url/encode|decode",
-      "static": false,
-      "desc": "URL-кодирование"
-    },
-    {
-      "method": "POST",
-      "path": "/api/tool/hash?algo=sha256",
-      "static": false,
-      "desc": "MD5/SHA1/SHA256/SHA512"
-    },
-    {
-      "method": "POST",
-      "path": "/api/tool/json/format|minify|validate",
-      "static": false,
-      "desc": "JSON"
-    },
-    {
-      "method": "GET",
-      "path": "/api/tool/password?length=20&count=5",
-      "static": false,
-      "desc": "пароли"
-    },
-    {
-      "method": "GET",
-      "path": "/api/tool/uuid?count=5",
-      "static": false,
-      "desc": "UUID v4"
-    },
-    {
-      "method": "GET",
-      "path": "/api/tool/names?count=12",
-      "static": false,
-      "desc": "имена"
-    },
-    {
-      "method": "GET",
-      "path": "/api/tool/number?value=0xFF",
-      "static": false,
-      "desc": "системы счисления"
-    },
-    {
-      "method": "POST",
-      "path": "/api/chat",
-      "static": false,
-      "desc": "запрос к OpenAI-совместимой нейросети (JSON)"
+      "path": "/api/README.txt",
+      "desc": "краткая справка по файлам"
     }
   ]
 }

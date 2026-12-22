@@ -210,7 +210,10 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   const blocks = LLM.extractAscBlocks(ans);
   check('LLM: поиск ASCL-блока в ответе', blocks.length === 1 && blocks[0].startsWith('<type=4px4px>') && ASCL.compileCode(blocks[0]).width === 8);
   check('LLM: нет блока — пусто', LLM.extractAscBlocks('просто текст').length === 0);
-  check('LLM: пресеты и пресет-применение', Object.keys(LLM.PRESETS).length === 8 && LLM.applyPreset(LLM.defaultConfig(), 'OpenAI').baseUrl === 'https://api.openai.com/v1');
+  check('LLM: пресеты и пресет-применение', Object.keys(LLM.PRESETS).length === 5 && LLM.applyPreset(LLM.defaultConfig(), 'OpenAI').baseUrl === 'https://api.openai.com/v1');
+  const pcfg = LLM.defaultConfig();
+  check('LLM: по умолчанию OpenRouter и требуется ключ', pcfg.provider === 'OpenRouter' && pcfg.baseUrl === 'https://openrouter.ai/api/v1' && LLM.PRESETS[pcfg.provider].needsKey === true);
+  check('LLM: в пресетах нет локальных адресов', Object.values(LLM.PRESETS).every(p => !/localhost|127\.0\.0\.1/.test(p.baseUrl)));
   const fakeRes = { ok: false, status: 401, text: async () => JSON.stringify({ error: { message: 'Incorrect API key provided' } }) };
   const origFetch = globalThis.fetch;
   globalThis.fetch = async () => fakeRes;
@@ -219,8 +222,8 @@ const md5 = (bytes) => Tools.md5Hex(bytes);
   check('LLM: 401 → понятная ошибка с ответом сервера', err401.includes('401') && err401.includes('Incorrect API key'));
   globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); };
   let errNet = '';
-  try { await LLM.chat({ baseUrl: 'http://localhost:1/v1', model: 'x' }, [{ role: 'user', content: 'hi' }]); } catch (e) { errNet = e.message; }
-  check('LLM: сетевая ошибка → подсказка про CORS/Ollama', errNet.includes('CORS') && errNet.includes('OLLAMA_ORIGINS'));
+  try { await LLM.chat({ baseUrl: 'https://example.invalid/v1', model: 'x' }, [{ role: 'user', content: 'hi' }]); } catch (e) { errNet = e.message; }
+  check('LLM: сетевая ошибка → понятное сообщение без локальных сервисов', errNet.includes('CORS') && errNet.includes('Не удалось подключиться') && !/Ollama|LM Studio|localhost/i.test(errNet));
   globalThis.fetch = origFetch;
 
   console.log(`\nИтого: ${passed} пройдено, ${failed} провалено`);

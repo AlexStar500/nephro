@@ -1,21 +1,26 @@
-"""Клиент нейросетей: любой OpenAI-совместимый API (OpenAI, OpenRouter, Ollama,
-LM Studio, Groq, DeepSeek, Gemini) на стандартной библиотеке urllib.
+"""Клиент нейросетей на стандартной библиотеке urllib.
 
-Без внешних SDK: чат, потоковый ответ (SSE), список моделей, понятные ошибки.
+Поддерживает Pollinations (без ключа) и OpenAI-совместимые сервисы:
+OpenAI, OpenRouter, Groq, DeepSeek, Gemini. Есть чат, потоковый ответ (SSE)
+и список моделей.
 """
 from __future__ import annotations
 
 import json
 import re
 import socket
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 PRESETS: Dict[str, Dict[str, Any]] = {
-    "Ollama (локально)": {"base_url": "http://localhost:11434/v1", "model": "llama3.1", "needs_key": False},
-    "LM Studio (локально)": {"base_url": "http://localhost:1234/v1", "model": "local-model", "needs_key": False},
+    "Pollinations (без ключа)": {
+        "base_url": "https://text.pollinations.ai", "model": "openai-fast", "needs_key": False,
+        "hint": "Работает сразу, без ключа. Ограничение: один запрос в 45 секунд.",
+    },
     "OpenAI": {"base_url": "https://api.openai.com/v1", "model": "gpt-4o-mini", "needs_key": True},
     "OpenRouter": {"base_url": "https://openrouter.ai/api/v1", "model": "openai/gpt-4o-mini", "needs_key": True},
     "Groq": {"base_url": "https://api.groq.com/openai/v1", "model": "llama-3.3-70b-versatile", "needs_key": True},
@@ -24,10 +29,9 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
         "model": "gemini-2.0-flash", "needs_key": True,
     },
-    "Свой сервер": {"base_url": "http://localhost:8000/v1", "model": "local-model", "needs_key": False},
 }
 
-DEFAULT_PROVIDER = "Ollama (локально)"
+DEFAULT_PROVIDER = "Pollinations (без ключа)"
 
 
 class LLMError(Exception):
@@ -37,8 +41,8 @@ class LLMError(Exception):
 @dataclass
 class LLMConfig:
     provider: str = DEFAULT_PROVIDER
-    base_url: str = "http://localhost:11434/v1"
-    model: str = "llama3.1"
+    base_url: str = "https://text.pollinations.ai"
+    model: str = "openai-fast"
     api_key: str = ""
     system_prompt: str = ""
     temperature: float = 0.7
@@ -94,11 +98,11 @@ def apply_preset(cfg: LLMConfig, provider: str, keep_key: bool = True) -> LLMCon
 def chat_endpoint(cfg: LLMConfig) -> str:
     base = (cfg.base_url or "").strip().rstrip("/")
     if not base:
-        raise LLMError("Не указан адрес сервера (Base URL). Например: http://localhost:11434/v1")
+        raise LLMError("Не указан адрес сервиса (Base URL).")
     if base.endswith("/chat/completions"):
         base = base[: -len("/chat/completions")]
     if not base.startswith(("http://", "https://")):
-        base = "http://" + base
+        base = "https://" + base
     return base + "/chat/completions"
 
 
@@ -145,6 +149,8 @@ def _friendly_http_error(exc: urllib.error.HTTPError) -> LLMError:
     server = _server_message(body)
     if code in (401, 403):
         base = f"Доступ запрещён (код {code}). Проверь API-ключ и его права."
+    elif code == 402:
+        base = "Нужна оплата или закончился бесплатный лимит (402)."
     elif code == 404:
         base = "Не найдено (404). Проверь Base URL и название модели."
     elif code == 429:
@@ -165,10 +171,7 @@ def _friendly_url_error(exc: Exception, cfg: LLMConfig) -> LLMError:
     reason = getattr(exc, "reason", exc)
     text = str(reason).lower()
     if isinstance(reason, ConnectionRefusedError) or "refused" in text or "10061" in text:
-        return LLMError(
-            f"Не удалось подключиться к {base}: сервер не отвечает.\n"
-            "Если это Ollama или LM Studio — запусти их и проверь адрес и порт."
-        )
+        return LLMError(f"Не удалось подключиться к {base}: сервис не отвечает. Проверь адрес и интернет-соединение.")
     if isinstance(reason, socket.gaierror) or "getaddrinfo" in text or "name or service" in text:
         return LLMError(f"Не удалось найти сервер {base}. Проверь адрес (Base URL) и интернет.")
     if isinstance(reason, (TimeoutError, socket.timeout)) or "timed out" in text:
@@ -186,9 +189,139 @@ def _read_json(resp: Any) -> Dict[str, Any]:
         raise LLMError("Сервер вернул не JSON — возможно, это не OpenAI-совместимый API.")
 
 
+def is_pollinations(cfg: LLMConfig) -> bool:
+    return "text.pollinations.ai" in (cfg.base_url or "")
+
+
+def _pollinations_base(cfg: LLMConfig) -> str:
+    base = (cfg.base_url or "https://text.pollinations.ai").strip().rstrip("/")
+    if not base:
+        base = "https://text.pollinations.ai"
+    if not base.startswith(("http://", "https://")):
+        base = "https://" + base
+    if base.endswith("/openai"):
+        base = base[: -len("/openai")]
+    if base.endswith("/v1"):
+        base = base[: -len("/v1")]
+    return base
+
+
+def _pollinations_prompt(cfg: LLMConfig, messages: List[Dict[str, str]]) -> str:
+    """Однострочный промпт: Pollinations принимает его в пути URL (переводы строк ломают маршрут)."""
+    parts: List[str] = []
+    sys_prompt = " ".join((cfg.system_prompt or "").split())
+    if sys_prompt:
+        parts.append("Инструкция: " + sys_prompt[:700])
+    msgs = [m for m in messages if m.get("role") in ("user", "assistant")][-6:]
+    for m in msgs:
+        content = " ".join(str(m.get("content", "")).split())
+        if len(content) > 600:
+            content = content[:600] + "…"
+        parts.append(("Пользователь: " if m.get("role") == "user" else "Ассистент: ") + content)
+    if not msgs:
+        parts.append("Пользователь: Привет!")
+    text = " | ".join(parts) + " | Ассистент:"
+    if len(text) > 1900:
+        tail = text[-1900:]
+        cut = tail.find(" | ")
+        if 0 < cut < 300:
+            tail = tail[cut + 3:]
+        text = tail
+    return text
+
+
+def _pollinations_limit_error(status: int, body: bytes) -> LLMError:
+    text = body.decode("utf-8", errors="replace").strip()
+    message = text
+    try:
+        obj = json.loads(text)
+        err = obj.get("error") if isinstance(obj, dict) else None
+        if isinstance(err, dict):
+            message = str(err.get("message") or text)
+        elif isinstance(err, str):
+            message = err
+        elif isinstance(obj, dict) and obj.get("message"):
+            message = str(obj["message"])
+    except (ValueError, AttributeError):
+        pass
+    low = message.lower()
+    if status in (402, 429) or "free_limit" in low or "free limit" in low or "retry after" in low:
+        m = re.search(r"Retry after\s+(\d+)\s*s", message, re.I)
+        wait = f" Повторите через {m.group(1)} с" if m else " Повторите чуть позже"
+        return LLMError("Бесплатный лимит Pollinations: один ответ в 45 секунд." + wait +
+                        " или выберите другой сервис с API-ключом.")
+    return LLMError(f"Pollinations вернул ошибку {status}: {message[:240]}")
+
+
+def _pollinations_request(cfg: LLMConfig, messages: List[Dict[str, str]]) -> str:
+    prompt = _pollinations_prompt(cfg, messages)
+    model = cfg.model if cfg.model and cfg.model != "openai" else "openai-fast"
+    url = _pollinations_base(cfg) + "/" + urllib.parse.quote(prompt, safe="") + "?model=" + urllib.parse.quote(model)
+    req = urllib.request.Request(url, headers={"Accept": "text/plain", "User-Agent": "NephroStudio/1.0"}, method="GET")
+    last_error: Optional[LLMError] = None
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=cfg.timeout) as resp:
+                text = resp.read().decode("utf-8", errors="replace").strip()
+            if not text:
+                raise LLMError("Сервис вернул пустой ответ.")
+            return text
+        except urllib.error.HTTPError as exc:
+            code = int(getattr(exc, "code", 0) or 0)
+            try:
+                body = exc.read()[:4000]
+            except Exception:  # noqa: BLE001
+                body = b""
+            if code in (402, 429):
+                raise _pollinations_limit_error(code, body)
+            if code in (401,):
+                raise _friendly_http_error(exc)
+            if code == 403:
+                last_error = LLMError("Pollinations отклонил запрос (403). Попробуйте ещё раз или выберите другой сервис с API-ключом.")
+            elif 400 <= code < 500:
+                last_error = LLMError(f"Сервис Pollinations временно недоступен (ошибка {code}). Попробуйте ещё раз через несколько секунд или выберите другой сервис с API-ключом.")
+            else:
+                last_error = _friendly_http_error(exc)
+            if attempt == 0:
+                time.sleep(0.35)
+        except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as exc:
+            last_error = _friendly_url_error(exc, cfg)
+            if attempt == 0:
+                time.sleep(0.35)
+    raise last_error or LLMError("Не удалось получить ответ от Pollinations.")
+
+
+def _pollinations_models(cfg: LLMConfig, timeout: Optional[int] = None) -> List[str]:
+    req = urllib.request.Request(_pollinations_base(cfg) + "/models",
+                                 headers={"Accept": "application/json", "User-Agent": "NephroStudio/1.0"}, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout or min(cfg.timeout, 30)) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        raise _friendly_http_error(exc)
+    except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as exc:
+        raise _friendly_url_error(exc, cfg)
+    try:
+        obj = json.loads(raw)
+    except ValueError:
+        raise LLMError("Сервис вернул не JSON.")
+    items = obj if isinstance(obj, list) else (obj.get("data") if isinstance(obj, dict) else [])
+    out: List[str] = []
+    for it in items or []:
+        if isinstance(it, dict):
+            mid = it.get("name") or it.get("id")
+            if mid:
+                out.append(str(mid))
+        elif isinstance(it, str):
+            out.append(it)
+    return sorted(set(out)) or ["openai-fast"]
+
+
 def list_models(cfg: LLMConfig, timeout: Optional[int] = None) -> List[str]:
     """GET /models — список доступных моделей (проверка связи)."""
     cfg = cfg.normalized()
+    if is_pollinations(cfg):
+        return _pollinations_models(cfg, timeout)
     req = urllib.request.Request(models_endpoint(cfg), headers=_headers(cfg), method="GET")
     try:
         with urllib.request.urlopen(req, timeout=timeout or min(cfg.timeout, 30)) as resp:
@@ -241,6 +374,8 @@ def _content_text(content: Any) -> str:
 def chat(cfg: LLMConfig, messages: List[Dict[str, str]]) -> Tuple[str, Dict[str, Any]]:
     """Обычный (не потоковый) запрос. Возвращает (текст_ответа, usage)."""
     cfg = cfg.normalized()
+    if is_pollinations(cfg):
+        return _pollinations_request(cfg, messages), {}
     if not cfg.model:
         raise LLMError("Не указана модель. Нажми «Обновить список» или впиши название вручную.")
     body = {
@@ -273,6 +408,14 @@ def chat(cfg: LLMConfig, messages: List[Dict[str, str]]) -> Tuple[str, Dict[str,
 def stream_chat(cfg: LLMConfig, messages: List[Dict[str, str]], stop_event: Any = None) -> Iterator[str]:
     """Потоковый запрос (SSE): отдаёт кусочки текста по мере генерации."""
     cfg = cfg.normalized()
+    if is_pollinations(cfg):
+        text = _pollinations_request(cfg, messages)
+        step = max(2, len(text) // 80)
+        for i in range(0, len(text), step):
+            if stop_event is not None and stop_event.is_set():
+                break
+            yield text[i:i + step]
+        return
     if not cfg.model:
         raise LLMError("Не указана модель. Нажми «Обновить список» или впиши название вручную.")
     body = {

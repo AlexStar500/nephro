@@ -31,42 +31,22 @@ def _write_json(path: str, obj) -> None:
 
 
 def _api_endpoints() -> list:
+    """Статические файлы, доступные на сайте по GET."""
     return [
-        {"method": "GET", "path": "/api/health", "static": True, "desc": "статус и версия"},
-        {"method": "GET", "path": "/api/catalog", "static": True, "desc": "каталог всех модулей: фильтры, генераторы, шаблоны, пресеты, примеры"},
-        {"method": "GET", "path": "/api/ascl/prompt", "static": True, "desc": "ASCL-промпт для нейросети (text/plain)"},
-        {"method": "GET", "path": "/api/ascl/examples", "static": True, "desc": "список встроенных примеров"},
-        {"method": "GET", "path": "/api/ascl/examples/{name}.asc", "static": True, "desc": "код примера"},
-        {"method": "GET", "path": "/api/image/ops", "static": True, "desc": "список фильтров и их параметров"},
-        {"method": "GET", "path": "/api/image/demo", "static": True, "desc": "демо-картинка «Закат над морем» (PNG)"},
-        {"method": "GET", "path": "/api/model/generators", "static": True, "desc": "3D-генераторы и параметры"},
-        {"method": "GET", "path": "/api/text/templates", "static": True, "desc": "шаблоны промптов"},
-        {"method": "GET", "path": "/api/samples/", "static": True, "desc": "готовые 3D-сэмплы: PNG-рендеры, GLTF, OBJ"},
-        {"method": "POST", "path": "/api/ascl/compile", "static": False, "desc": "ASCL-код → PNG/картинка (raw body или JSON {code})"},
-        {"method": "POST", "path": "/api/ascl/decode", "static": False, "desc": "картинка → .asc (raw image body или JSON {image})"},
-        {"method": "POST", "path": "/api/ascl/validate", "static": False, "desc": "проверка ASCL-кода"},
-        {"method": "POST", "path": "/api/text/generate", "static": False, "desc": "текст цепью Маркова"},
-        {"method": "POST", "path": "/api/text/prompt", "static": False, "desc": "сборка промпта из шаблона/полей"},
-        {"method": "POST", "path": "/api/text/transform?op=snake", "static": False, "desc": "текстовая операция"},
-        {"method": "POST", "path": "/api/text/stats", "static": False, "desc": "статистика текста"},
-        {"method": "GET", "path": "/api/text/names", "static": False, "desc": "случайные имена"},
-        {"method": "GET", "path": "/api/text/lorem", "static": False, "desc": "lorem ipsum"},
-        {"method": "POST", "path": "/api/image/smooth", "static": False, "desc": "сгладить пиксель-арт → PNG"},
-        {"method": "POST", "path": "/api/image/filter?op=gaussian&radius=2", "static": False, "desc": "применить фильтр → PNG"},
-        {"method": "POST", "path": "/api/image/ascii?width=80", "static": False, "desc": "ASCII-арт"},
-        {"method": "POST", "path": "/api/image/palette?colors=8", "static": False, "desc": "палитра из картинки"},
-        {"method": "POST", "path": "/api/model/make?generator=torus_knot&format=gltf", "static": False, "desc": "создать 3D-модель (obj/stl/ply/gltf/png)"},
-        {"method": "POST", "path": "/api/model/render?generator=terrain&seed=42", "static": False, "desc": "PNG-рендер модели"},
-        {"method": "GET", "path": "/api/tool/color?value=%238b5cf6&scheme=triadic", "static": False, "desc": "цвет, гармония, контраст"},
-        {"method": "POST", "path": "/api/tool/base64/encode|decode", "static": False, "desc": "Base64"},
-        {"method": "POST", "path": "/api/tool/url/encode|decode", "static": False, "desc": "URL-кодирование"},
-        {"method": "POST", "path": "/api/tool/hash?algo=sha256", "static": False, "desc": "MD5/SHA1/SHA256/SHA512"},
-        {"method": "POST", "path": "/api/tool/json/format|minify|validate", "static": False, "desc": "JSON"},
-        {"method": "GET", "path": "/api/tool/password?length=20&count=5", "static": False, "desc": "пароли"},
-        {"method": "GET", "path": "/api/tool/uuid?count=5", "static": False, "desc": "UUID v4"},
-        {"method": "GET", "path": "/api/tool/names?count=12", "static": False, "desc": "имена"},
-        {"method": "GET", "path": "/api/tool/number?value=0xFF", "static": False, "desc": "системы счисления"},
-        {"method": "POST", "path": "/api/chat", "static": False, "desc": "запрос к OpenAI-совместимой нейросети (JSON)"},
+        {"method": "GET", "path": "/api/health.json", "desc": "статус и версия"},
+        {"method": "GET", "path": "/api/catalog.json", "desc": "каталог: разделы, фильтры, генераторы, шаблоны, примеры"},
+        {"method": "GET", "path": "/api/ascl/prompt.txt", "desc": "ASCL-промпт для нейросети (text/plain; есть prompt.json)"},
+        {"method": "GET", "path": "/api/ascl/examples/index.json", "desc": "список встроенных примеров ASCL"},
+        {"method": "GET", "path": "/api/ascl/examples/{name}.asc", "desc": "код примера (+ .png рядом)"},
+        {"method": "GET", "path": "/api/image/ops.json", "desc": "список фильтров и их параметров"},
+        {"method": "GET", "path": "/api/image/demo.png", "desc": "демо-картинка «Закат над морем» 36x28 (demo_x8.png, demo_smooth.png)"},
+        {"method": "GET", "path": "/api/model/generators.json", "desc": "3D-генераторы и параметры"},
+        {"method": "GET", "path": "/api/model/samples.json", "desc": "список 3D-сэмплов"},
+        {"method": "GET", "path": "/api/samples/{file}", "desc": "PNG-рендеры и модели: gltf, obj, stl, ply"},
+        {"method": "GET", "path": "/api/text/templates.json", "desc": "шаблоны промптов"},
+        {"method": "GET", "path": "/api/text/operations.json", "desc": "текстовые операции"},
+        {"method": "GET", "path": "/api/text/sample_generate.json", "desc": "пример ответа генератора текста (seed 42)"},
+        {"method": "GET", "path": "/api/README.txt", "desc": "краткая справка по файлам"},
     ]
 
 
@@ -110,7 +90,7 @@ def make_catalog(now: str = None) -> dict:
             "export_formats": ["obj", "stl", "ply", "gltf", "png"],
         },
         "tools": ["color", "harmony", "contrast", "palette", "base64", "url", "hash", "json", "password", "uuid", "names", "number"],
-        "llm": {"presets": list(llm.PRESETS.keys()), "default_provider": llm.DEFAULT_PROVIDER},
+        "llm": {"presets": ["OpenRouter", "OpenAI", "Groq", "DeepSeek", "Gemini (OpenAI-совместимость)"], "default_provider": "OpenRouter"},
         "endpoints": _api_endpoints(),
     }
 
@@ -149,15 +129,12 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
     _write_json(os.path.join(api, "health.json"), {
         "ok": True, "name": APP_NAME, "version": __version__,
         "mode": "static-github-pages", "time": now,
-        "note": "Статический хостинг GitHub Pages: доступны GET-файлы и браузерное приложение. "
-                "Для POST-запросов запустите `python main.py serve`.",
+        "note": "Статический хостинг GitHub Pages: доступны GET-файлы и браузерное приложение.",
     })
 
     catalog = make_catalog(now)
     _write_json(os.path.join(api, "catalog.json"), catalog)
-    _write_json(os.path.join(api, "index.json"), {"ok": True, "static": [e for e in _api_endpoints() if e["static"]],
-                                                  "dynamic": [e for e in _api_endpoints() if not e["static"]],
-                                                  "site": "https://nephro.rb-o.ru/"})
+    _write_json(os.path.join(api, "index.json"), {"ok": True, "files": _api_endpoints(), "site": "https://nephro.rb-o.ru/"})
 
     # ---------- ASCL ----------
     _write_text(os.path.join(api, "ascl", "prompt.txt"), A.ASCL_SYSTEM_PROMPT + "\n")
@@ -232,22 +209,16 @@ def build_site(root: str = ROOT, verbose: bool = True) -> dict:
     _write_text(os.path.join(api, "README.txt"), (
         "NEPHRO STUDIO — API\n"
         "====================\n\n"
-        "Сайт (GitHub Pages): https://nephro.rb-o.ru/\n"
-        "Базовый URL статических GET-ресурсов: https://nephro.rb-o.ru/api/\n\n"
-        "GitHub Pages — статический хостинг, поэтому здесь доступны только GET-файлы:\n"
+        "Сайт: https://nephro.rb-o.ru/\n"
+        "Базовый адрес файлов: https://nephro.rb-o.ru/api/\n\n"
+        "Все ресурсы статические и доступны обычным GET-запросом (CORS: *):\n"
         "  curl https://nephro.rb-o.ru/api/health.json\n"
         "  curl https://nephro.rb-o.ru/api/catalog.json\n"
         "  curl https://nephro.rb-o.ru/api/ascl/prompt.txt\n"
         "  curl https://nephro.rb-o.ru/api/ascl/examples/heart.asc\n"
         "  curl -o demo.png https://nephro.rb-o.ru/api/image/demo.png\n"
         "  curl -o knot.gltf https://nephro.rb-o.ru/api/samples/torus_knot.gltf\n\n"
-        "Все POST-операции (компиляция ASCL, декодирование картинок, сглаживание, 3D,\n"
-        "генерация текста, утилиты, чат) выполняет локальный/свой REST-сервер из этого же репозитория:\n\n"
-        "  python main.py serve --port 8765\n"
-        "  curl http://localhost:8765/api/health\n"
-        "  curl -X POST --data-binary @code.asc 'http://localhost:8765/api/ascl/compile?format=png' -o out.png\n"
-        "  curl -X POST --data-binary @photo.png 'http://localhost:8765/api/ascl/decode?form=custom&max_colors=12'\n\n"
-        "Полный список эндпоинтов: /api/index.json, /api/catalog.json и страница /#api на сайте.\n"
+        "Полный список файлов: /api/index.json и страница /#/api на сайте.\n"
     ))
 
     summary = {

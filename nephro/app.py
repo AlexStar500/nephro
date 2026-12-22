@@ -10,7 +10,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PIL import Image
 
-from . import APP_CODENAME, APP_NAME, APP_TAGLINE, __version__
+from . import APP_NAME, APP_TAGLINE, __version__
 from . import ascl as ascl_mod
 from . import config
 from . import theme
@@ -322,7 +322,11 @@ class NephroApp(tk.Tk):
         return ok
 
     def get_llm_config(self) -> LLMConfig:
-        return LLMConfig.from_dict(self.settings.get("llm") or {})
+        from .engines import llm
+        cfg = LLMConfig.from_dict(self.settings.get("llm") or {})
+        if cfg.provider not in llm.PRESETS or "localhost" in (cfg.base_url or "") or "127.0.0.1" in (cfg.base_url or ""):
+            cfg = LLMConfig(system_prompt=cfg.system_prompt)
+        return cfg
 
     def refresh_llm_status(self) -> None:
         try:

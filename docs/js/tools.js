@@ -117,7 +117,7 @@
     const algos = { sha1: 'SHA-1', sha256: 'SHA-256', sha384: 'SHA-384', sha512: 'SHA-512' };
     for (const key of Object.keys(algos)) {
       if (want !== 'all' && want !== key) continue;
-      if (!subtle) throw new Error('WebCrypto (crypto.subtle) недоступен: открой сайт по HTTPS или localhost');
+      if (!subtle) throw new Error('WebCrypto (crypto.subtle) недоступен: открой сайт по HTTPS');
       const buf = await subtle.digest(algos[key], bytes);
       out[key] = toHex(new Uint8Array(buf));
     }

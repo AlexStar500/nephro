@@ -1,21 +1,22 @@
-/* NEPHRO STUDIO — нейро-чат: OpenAI-совместимый API, SSE-стриминг, поиск ASCL-блоков. */
+/* NEPHRO STUDIO — чат с нейросетью: OpenAI-совместимый API по ключу (OpenRouter, OpenAI, Groq, DeepSeek, Gemini). */
 (function (root) {
   'use strict';
   const NS = root.Nephro = root.Nephro || {};
 
   const PRESETS = {
-    'Ollama (локально)': { baseUrl: 'http://localhost:11434/v1', model: 'llama3.1', needsKey: false,
-      hint: 'Запусти Ollama и разреши браузеру обращаться к ней: OLLAMA_ORIGINS=* ollama serve' },
-    'LM Studio (локально)': { baseUrl: 'http://localhost:1234/v1', model: 'local-model', needsKey: false,
-      hint: 'В LM Studio включи Local Server → Start и CORS' },
-    'OpenAI': { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', needsKey: true },
-    'OpenRouter': { baseUrl: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', needsKey: true },
-    'Groq': { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', needsKey: true },
-    'DeepSeek': { baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat', needsKey: true },
-    'Gemini (OpenAI-совместимость)': { baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', needsKey: true },
-    'Свой сервер': { baseUrl: 'http://localhost:8000/v1', model: 'local-model', needsKey: false }
+    'OpenRouter': {
+      baseUrl: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', needsKey: true,
+      hint: 'Ключ создаётся на openrouter.ai. Для бесплатных моделей добавьте суффикс :free к названию модели.'
+    },
+    'OpenAI': { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', needsKey: true, hint: 'Нужен API-ключ из личного кабинета OpenAI.' },
+    'Groq': { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', needsKey: true, hint: 'Бесплатный API-ключ можно получить в консоли Groq.' },
+    'DeepSeek': { baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat', needsKey: true, hint: 'Нужен API-ключ из личного кабинета DeepSeek.' },
+    'Gemini (OpenAI-совместимость)': {
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', needsKey: true,
+      hint: 'API-ключ из Google AI Studio; используется OpenAI-совместимый адрес Gemini.'
+    }
   };
-  const DEFAULT_PROVIDER = 'Ollama (локально)';
+  const DEFAULT_PROVIDER = 'OpenRouter';
 
   class LLMError extends Error {
     constructor(message, status) { super(message); this.name = 'LLMError'; this.status = status || 0; }
@@ -49,9 +50,9 @@
 
   function chatEndpoint(cfg) {
     let base = String(cfg.baseUrl || '').trim().replace(/\/+$/, '');
-    if (!base) throw new LLMError('Не указан адрес сервера (Base URL). Например: http://localhost:11434/v1');
+    if (!base) throw new LLMError('Не указан адрес сервиса (Base URL).');
     if (base.endsWith('/chat/completions')) base = base.slice(0, -'/chat/completions'.length);
-    if (!/^https?:\/\//i.test(base)) base = 'http://' + base;
+    if (!/^https?:\/\//i.test(base)) base = 'https://' + base;
     return base + '/chat/completions';
   }
   function modelsEndpoint(cfg) { return chatEndpoint(cfg).replace('/chat/completions', '/models'); }
@@ -79,28 +80,24 @@
     let base;
     if (status === 401 || status === 403) base = `Доступ запрещён (код ${status}). Проверь API-ключ и его права.`;
     else if (status === 404) base = 'Не найдено (404). Проверь Base URL и название модели.';
+    else if (status === 402) base = 'Нужна оплата или закончился бесплатный лимит (402).';
     else if (status === 429) base = 'Слишком много запросов или закончилась квота (429). Попробуй позже.';
-    else if (status === 400) base = 'Сервер отклонил запрос (400). Проверь название модели и параметры.';
-    else if (status >= 500) base = `Ошибка на стороне сервера (код ${status}). Попробуй ещё раз.`;
-    else base = `Сервер вернул ошибку ${status}.`;
+    else if (status === 400) base = 'Сервис отклонил запрос (400). Проверь название модели и параметры.';
+    else if (status >= 500) base = `Ошибка на стороне сервиса (код ${status}). Попробуй ещё раз.`;
+    else base = `Сервис вернул ошибку ${status}.`;
     const server = serverMessage(bodyText);
-    if (server) base += '\nОтвет сервера: ' + server;
+    if (server) base += '\nОтвет сервиса: ' + server;
     return new LLMError(base, status);
   }
 
   function friendlyNetwork(err, cfg) {
     if (err && err.name === 'AbortError') return err;
-    const base = cfg.baseUrl || 'адрес';
+    const base = cfg.baseUrl || 'сервис';
     const msg = String((err && err.message) || err || '');
     if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
-      return new LLMError(
-        `Не удалось подключиться к ${base}.\n` +
-        'Причины: сервер не запущен, неверный адрес или браузер заблокировал запрос (CORS).\n' +
-        '• Ollama: запусти `OLLAMA_ORIGINS=* ollama serve` (или задай переменную окружения перед запуском Ollama).\n' +
-        '• LM Studio: Local Server → Start, включи CORS.\n' +
-        '• Облачный API: проверь интернет и адрес.');
+      return new LLMError(`Не удалось подключиться к ${base}.\nПроверьте интернет-соединение и адрес сервиса. Если запрос блокирует браузер (CORS), выберите другой сервис.`);
     }
-    if (/timeout|timed out|aborted/i.test(msg)) return new LLMError(`Сервер ${base} не ответил вовремя. Увеличь таймаут или попробуй другую модель.`);
+    if (/timeout|timed out|aborted/i.test(msg)) return new LLMError(`Сервис ${base} не ответил вовремя. Увеличьте таймаут или попробуйте позже.`);
     return new LLMError(`Ошибка сети при обращении к ${base}: ${msg}`);
   }
 
@@ -113,8 +110,7 @@
       options.signal.addEventListener('abort', onAbort, { once: true });
     }
     try {
-      const res = await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
-      return res;
+      return await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
     } finally {
       clearTimeout(timer);
       if (options.signal) options.signal.removeEventListener('abort', onAbort);
@@ -123,15 +119,14 @@
 
   async function listModels(cfg) {
     cfg = normalizeConfig(cfg);
-    const url = modelsEndpoint(cfg);
     let res;
     try {
-      res = await fetchWithTimeout(url, { method: 'GET', headers: headersFor(cfg, false) }, Math.min(cfg.timeout, 30));
+      res = await fetchWithTimeout(modelsEndpoint(cfg), { method: 'GET', headers: headersFor(cfg, false) }, Math.min(cfg.timeout, 30));
     } catch (err) { throw friendlyNetwork(err, cfg); }
     const text = await res.text();
     if (!res.ok) throw friendlyHttp(res.status, text);
     let obj;
-    try { obj = JSON.parse(text); } catch (e) { throw new LLMError('Сервер вернул не JSON — возможно, это не OpenAI-совместимый API.'); }
+    try { obj = JSON.parse(text); } catch (e) { throw new LLMError('Сервис вернул не JSON — возможно, это не OpenAI-совместимый API.'); }
     const items = Array.isArray(obj && obj.data) ? obj.data : (Array.isArray(obj && obj.models) ? obj.models : []);
     const out = [];
     for (const it of items) {
@@ -157,7 +152,7 @@
 
   async function chat(cfg, messages) {
     cfg = normalizeConfig(cfg);
-    if (!cfg.model) throw new LLMError('Не указана модель. Нажми ↻ или впиши название вручную.');
+    if (!cfg.model) throw new LLMError('Не указана модель. Нажмите ↻ или впишите название вручную.');
     const body = { model: cfg.model, messages: withSystem(cfg, messages), temperature: cfg.temperature, max_tokens: cfg.maxTokens, stream: false };
     let res;
     try {
@@ -166,22 +161,21 @@
     const text = await res.text();
     if (!res.ok) throw friendlyHttp(res.status, text);
     let obj;
-    try { obj = JSON.parse(text); } catch (e) { throw new LLMError('Сервер вернул не JSON.'); }
+    try { obj = JSON.parse(text); } catch (e) { throw new LLMError('Сервис вернул не JSON.'); }
     const choices = obj.choices || [];
-    if (!choices.length) throw new LLMError('Сервер не вернул ответ. ' + (obj.error ? JSON.stringify(obj.error) : ''));
+    if (!choices.length) throw new LLMError('Сервис не вернул ответ. ' + (obj.error ? JSON.stringify(obj.error) : ''));
     const msg = choices[0].message || choices[0].delta || {};
     return { content: contentText(msg.content) || contentText(choices[0].text), usage: obj.usage || {} };
   }
 
-  /** Потоковый чат: onDelta(text) вызывается по мере поступления кусочков. */
+  /** Потоковый чат: onDelta(text) вызывается по мере поступления текста. */
   async function streamChat(cfg, messages, onDelta, signal) {
     cfg = normalizeConfig(cfg);
-    if (!cfg.model) throw new LLMError('Не указана модель. Нажми ↻ или впиши название вручную.');
+    if (!cfg.model) throw new LLMError('Не указана модель. Нажмите ↻ или впишите название вручную.');
     const body = { model: cfg.model, messages: withSystem(cfg, messages), temperature: cfg.temperature, max_tokens: cfg.maxTokens, stream: true };
-    const url = chatEndpoint(cfg);
     let res;
     try {
-      res = await fetchWithTimeout(url, { method: 'POST', headers: headersFor(cfg, true), body: JSON.stringify(body), signal }, cfg.timeout);
+      res = await fetchWithTimeout(chatEndpoint(cfg), { method: 'POST', headers: headersFor(cfg, true), body: JSON.stringify(body), signal }, cfg.timeout);
     } catch (err) {
       if (err && err.name === 'AbortError' && signal && signal.aborted) return { content: '', aborted: true };
       throw friendlyNetwork(err, cfg);
@@ -193,7 +187,6 @@
     const ctype = (res.headers.get('content-type') || '').toLowerCase();
     let content = '';
     if (!res.body || !res.body.getReader || ctype.includes('application/json')) {
-      // сервер проигнорировал stream и вернул обычный JSON
       const text = await res.text();
       let obj = null;
       try { obj = JSON.parse(text); } catch (e) { /* ignore */ }
@@ -203,7 +196,7 @@
         return { content, aborted: false };
       }
       if (obj && obj.error) throw new LLMError('Ошибка генерации: ' + serverMessage(text));
-      throw new LLMError('Сервер вернул неожиданный ответ (не SSE и не JSON).');
+      throw new LLMError('Сервис вернул неожиданный ответ (не SSE и не JSON).');
     }
     const reader = res.body.getReader();
     const decoder = new TextDecoder('utf-8');
@@ -285,6 +278,6 @@
     return out;
   }
 
-  NS.LLM = { PRESETS, DEFAULT_PROVIDER, LLMError, defaultConfig, normalizeConfig, applyPreset, chatEndpoint,
-    modelsEndpoint, listModels, chat, streamChat, extractAscBlocks, extractCodeBlocks };
+  NS.LLM = { PRESETS, DEFAULT_PROVIDER, LLMError, defaultConfig, normalizeConfig, applyPreset,
+    chatEndpoint, modelsEndpoint, listModels, chat, streamChat, extractAscBlocks, extractCodeBlocks };
 })(typeof window !== 'undefined' ? window : globalThis);

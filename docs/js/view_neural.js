@@ -13,9 +13,9 @@
     // ---------------- левая панель ----------------
     const providerSel = h('select', {}, Object.keys(L.PRESETS).map(k => h('option', { value: k, selected: cfg.provider === k }, k)));
     const presetHint = h('div', { class: 'hint', style: { marginTop: '6px' } }, (L.PRESETS[cfg.provider] || {}).hint || '');
-    const baseInput = h('input', { type: 'text', value: cfg.baseUrl, placeholder: 'http://localhost:11434/v1', spellcheck: 'false' });
-    const keyInput = h('input', { type: 'password', value: cfg.apiKey, placeholder: 'необязательно для локальных моделей', autocomplete: 'off' });
-    const modelInput = h('input', { type: 'text', value: cfg.model, placeholder: 'например, llama3.1', list: 'nephroModelList', spellcheck: 'false' });
+    const baseInput = h('input', { type: 'text', value: cfg.baseUrl, placeholder: 'https://…', spellcheck: 'false' });
+    const keyInput = h('input', { type: 'password', value: cfg.apiKey, placeholder: 'вставьте API-ключ', autocomplete: 'off' });
+    const modelInput = h('input', { type: 'text', value: cfg.model, placeholder: 'openai/gpt-4o-mini', list: 'nephroModelList', spellcheck: 'false' });
     const modelList = h('datalist', { id: 'nephroModelList' });
     const tempInput = h('input', { type: 'number', value: cfg.temperature, min: 0, max: 2, step: 0.1 });
     const tokensInput = h('input', { type: 'number', value: cfg.maxTokens, min: 64, max: 32000, step: 128 });
@@ -63,7 +63,7 @@
         h('button', { class: 'btn small', onclick: () => { sysText.value = ''; collectCfg(true); } }, 'Очистить')),
       h('div', { class: 'hint', style: { marginTop: '8px' } }, 'ASCL-промпт учит модель рисовать картинки кодом: <img ...> → PNG. Работает с любой текстовой LLM.'));
     const localNote = h('div', { class: 'card soft' },
-      h('div', { class: 'hint' }, h('b', { class: 'cyan' }, 'Локальные модели (Ollama / LM Studio): '), 'браузер обращается к localhost напрямую. Для Ollama запусти сервер с ', h('span', { class: 'kbd' }, 'OLLAMA_ORIGINS=*'), ' (PowerShell: ', h('span', { class: 'kbd' }, '$env:OLLAMA_ORIGINS="*"; ollama serve'), '), иначе браузер заблокирует запрос (CORS). Облачные API (OpenRouter, OpenAI, Groq, DeepSeek, Gemini) обычно работают с CORS из браузера. Ключ хранится только в localStorage.'));
+      h('div', { class: 'hint' }, h('b', { class: 'cyan' }, 'Нужен API-ключ '), 'выбранного сервиса. Ключ хранится только в localStorage и отправляется только этому сервису. У OpenRouter есть бесплатные модели — добавьте суффикс :free к названию, например deepseek/deepseek-chat-v3-0324:free.'));
 
     // ---------------- чат ----------------
     const chatLog = h('div', { class: 'chat-log' });
@@ -80,7 +80,7 @@
       h('button', { class: 'btn small', onclick: attachImageAscl }, 'Картинка → ASCL'));
     const chatCard = h('div', { class: 'chat-card' }, bar, chatLog,
       h('div', { class: 'chat-input-row' }, input, h('div', { class: 'chat-btns' }, sendBtn, stopBtn)),
-      h('div', { class: 'row between' }, chatStatus, h('span', { class: 'small dim' }, 'Ключ хранится локально')));
+      h('div', { class: 'row between' }, chatStatus, h('span', { class: 'small dim' }, 'Ключ хранится в браузере')));
 
     mount.appendChild(h('div', { class: 'neural-layout' }, h('div', { class: 'control-stack' }, settingsCard, systemCard, localNote), chatCard));
 
@@ -115,7 +115,7 @@
       UI.clear(chatLog);
       if (!persist.messages.length) {
         chatLog.appendChild(h('div', { class: 'msg welcome' },
-          h('div', { class: 'body' }, 'Выберите провайдера слева и напишите сообщение. Для локальных моделей подойдут Ollama или LM Studio, для облачных — API-ключ.\n\nКнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL. Готовый код из ответа открывается кнопкой «ASCL из ответа». Ctrl+Enter — отправить.')));
+          h('div', { class: 'body' }, 'Выберите сервис слева, вставьте API-ключ и напишите сообщение. Ключ хранится только в вашем браузере. У OpenRouter есть бесплатные модели с суффиксом :free.\n\nКнопка «ASCL-промпт» добавляет в системный промпт инструкцию, по которой модель рисует картинки кодом ASCL. Готовый код из ответа открывается кнопкой «ASCL из ответа». Ctrl+Enter — отправить.')));
       } else {
         for (const m of persist.messages) chatLog.appendChild(msgEl(m));
       }
@@ -129,8 +129,10 @@
 
     // ---------------- связь ----------------
     async function testConnection() {
-      if (streaming) { UI.toast('Дождись конца ответа или нажми «Стоп»', 'warn'); return; }
+      if (streaming) { UI.toast('Дождитесь конца ответа или нажмите «Стоп»', 'warn'); return; }
       collectCfg(true);
+      const info = L.PRESETS[cfg.provider] || {};
+      if (info.needsKey !== false && !cfg.apiKey) { connLbl.style.color = 'var(--warn)'; connLbl.textContent = 'Укажите API-ключ выбранного сервиса.'; keyInput.focus(); return; }
       connLbl.textContent = 'Проверяю связь…'; connLbl.style.color = 'var(--warn)';
       UI.setStatus('Проверяю связь с сервером нейросети…', 'busy');
       try {
@@ -138,7 +140,7 @@
         UI.clear(modelList);
         for (const m of models) modelList.appendChild(h('option', { value: m }));
         const cur = modelInput.value.trim();
-        const defaults = ['llama3.1', 'local-model', 'gpt-4o-mini', ''];
+        const defaults = ['openai', 'gpt-4o-mini', ''];
         if (models.length && !models.includes(cur) && defaults.includes(cur)) { modelInput.value = models[0]; collectCfg(true); }
         connLbl.style.color = 'var(--good)';
         connLbl.textContent = models.length ? `✓ Связь есть · моделей: ${models.length}\n${models.slice(0, 6).join(', ')}${models.length > 6 ? '…' : ''}` : '✓ Сервер отвечает, но список моделей пуст — впиши название вручную';
@@ -156,8 +158,10 @@
       const text = input.value.trim();
       if (!text) { setChatStatus('Сообщение пустое — напиши что-нибудь.', 'var(--warn)'); return; }
       collectCfg(true);
-      if (!cfg.baseUrl) { setChatStatus('Укажи Base URL сервера (например, http://localhost:11434/v1).', 'var(--err)'); return; }
-      if (!cfg.model) { setChatStatus('Укажи модель: нажми ↻ для списка или впиши название вручную.', 'var(--err)'); return; }
+      if (!cfg.baseUrl) { setChatStatus('Укажите адрес сервиса (Base URL).', 'var(--err)'); return; }
+      if (!cfg.model) { setChatStatus('Укажите модель: нажмите ↻ для списка или впишите название вручную.', 'var(--err)'); return; }
+      const pinfo = L.PRESETS[cfg.provider] || {};
+      if (pinfo.needsKey !== false && !cfg.apiKey) { setChatStatus('Вставьте API-ключ выбранного сервиса в поле слева.', 'var(--warn)'); keyInput.focus(); return; }
       pendingUser = text;
       persist.messages.push({ role: 'user', content: text });
       input.value = ''; lastAssistantText = ''; currentAssistant = '';
